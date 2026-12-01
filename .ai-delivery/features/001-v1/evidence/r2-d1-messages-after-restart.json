@@ -1,0 +1,30 @@
+{
+  "messages": [
+    {
+      "id": 23,
+      "attemptNo": 1,
+      "partNo": 1,
+      "partTotal": 1,
+      "status": "failed",
+      "errorCode": "UNREACHABLE",
+      "wecomErrcode": null,
+      "contractIds": [],
+      "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-C 合同**｜R2-丁方｜负责人：王敏｜到期：2242-05-10｜<font color=\"comment\">快到期（还剩 0 天）</font>\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+    },
+    {
+      "id": 24,
+      "attemptNo": 2,
+      "partNo": 1,
+      "partTotal": 1,
+      "status": "sent",
+      "errorCode": null,
+      "wecomErrcode": 0,
+      "contractIds": [
+        64,
+        65,
+        69
+      ],
+      "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+    }
+  ]
+}

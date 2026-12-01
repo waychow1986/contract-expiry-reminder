@@ -1,0 +1,74 @@
+{
+  "date": "2242-05-10",
+  "weekday": "周二",
+  "checkTime": "09:00",
+  "totalContracts": 6,
+  "run": {
+    "generatedAt": "2242-05-10T09:00:00+08:00",
+    "counts": {
+      "total": 4,
+      "overdue": 1,
+      "dueSoon": 3
+    },
+    "items": [
+      {
+        "contractId": 65,
+        "name": "R2-F 合同",
+        "counterparty": "R2-乙方",
+        "owner": "李雷",
+        "dueDate": "2242-04-30",
+        "category": "overdue",
+        "days": 10,
+        "statusText": "已过期（已过 10 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 67,
+        "name": "R2-C 合同",
+        "counterparty": "R2-丁方",
+        "owner": "王敏",
+        "dueDate": "2242-05-10",
+        "category": "due_soon",
+        "days": 0,
+        "statusText": "快到期（还剩 0 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 64,
+        "name": "R2-A 合同",
+        "counterparty": "R2-甲方",
+        "owner": "王敏",
+        "dueDate": "2242-05-12",
+        "category": "due_soon",
+        "days": 2,
+        "statusText": "快到期（还剩 2 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 69,
+        "name": "R2-K 合同",
+        "counterparty": "R2-己方",
+        "owner": "钱七",
+        "dueDate": "2242-05-13",
+        "category": "due_soon",
+        "days": 3,
+        "statusText": "快到期（还剩 3 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      }
+    ]
+  },
+  "delivery": {
+    "status": "retrying",
+    "sentAt": null,
+    "sentCount": 0,
+    "attemptCount": 1,
+    "lastAttemptAt": "2242-05-10T09:00:00+08:00",
+    "failureReason": "UNREACHABLE",
+    "failureReasonText": "群机器人地址暂时无法访问",
+    "nextRetryAt": "2242-05-10T09:10:00+08:00"
+  }
+}

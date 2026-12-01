@@ -1,0 +1,409 @@
+[
+  {
+    "t": "2026-12-01T18:13:21.160Z",
+    "step": "clock 2242-05-12",
+    "data": {
+      "now": "2242-05-12T09:00:00+08:00",
+      "today": "2242-05-12"
+    }
+  },
+  {
+    "t": "2026-12-01T18:13:21.248Z",
+    "step": "race 2242-05-12",
+    "data": {
+      "delayMs": 40,
+      "exit": 202,
+      "tick": {
+        "status": 200,
+        "delivery": {
+          "status": "sent",
+          "sentAt": "2242-05-12T09:00:00+08:00",
+          "sentCount": 3,
+          "attemptCount": 1,
+          "lastAttemptAt": "2242-05-12T09:00:00+08:00",
+          "failureReason": null,
+          "failureReasonText": null,
+          "nextRetryAt": null
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:13:48.993Z",
+    "step": "restart",
+    "data": {
+      "down": 134,
+      "ms": 27744
+    }
+  },
+  {
+    "t": "2026-12-01T18:13:49.000Z",
+    "step": "today right after restart",
+    "data": {
+      "run": true,
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-12T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-12T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:13:49.005Z",
+    "step": "messages right after restart",
+    "data": [
+      {
+        "id": 26,
+        "attemptNo": 1,
+        "status": "sent",
+        "errorCode": null,
+        "wecomErrcode": 0,
+        "contractIds": [
+          65,
+          66,
+          69
+        ]
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:14:29.087Z",
+    "step": "tick",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-12T09:00:00+08:00",
+      "sentCount": 3,
+      "attemptCount": 1,
+      "lastAttemptAt": "2242-05-12T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:14:29.096Z",
+    "step": "after 40s+tick 2242-05-12",
+    "data": {
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-12T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-12T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      },
+      "runItems": [
+        65,
+        69,
+        66
+      ],
+      "messages": [
+        {
+          "id": 26,
+          "attemptNo": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            65,
+            66,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:14:29.102Z",
+    "step": "clock 2242-05-13",
+    "data": {
+      "now": "2242-05-13T09:00:00+08:00",
+      "today": "2242-05-13"
+    }
+  },
+  {
+    "t": "2026-12-01T18:14:29.188Z",
+    "step": "race 2242-05-13",
+    "data": {
+      "delayMs": 80,
+      "exit": 202,
+      "tick": {
+        "status": 200,
+        "delivery": {
+          "status": "sent",
+          "sentAt": "2242-05-13T09:00:00+08:00",
+          "sentCount": 3,
+          "attemptCount": 1,
+          "lastAttemptAt": "2242-05-13T09:00:00+08:00",
+          "failureReason": null,
+          "failureReasonText": null,
+          "nextRetryAt": null
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:15:26.973Z",
+    "step": "restart",
+    "data": {
+      "down": 281,
+      "ms": 57785
+    }
+  },
+  {
+    "t": "2026-12-01T18:15:26.980Z",
+    "step": "today right after restart",
+    "data": {
+      "run": true,
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-13T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-13T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:15:26.985Z",
+    "step": "messages right after restart",
+    "data": [
+      {
+        "id": 27,
+        "attemptNo": 1,
+        "status": "sent",
+        "errorCode": null,
+        "wecomErrcode": 0,
+        "contractIds": [
+          65,
+          66,
+          69
+        ]
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:16:07.058Z",
+    "step": "tick",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-13T09:00:00+08:00",
+      "sentCount": 3,
+      "attemptCount": 1,
+      "lastAttemptAt": "2242-05-13T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:16:07.067Z",
+    "step": "after 40s+tick 2242-05-13",
+    "data": {
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-13T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-13T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      },
+      "runItems": [
+        65,
+        69,
+        66
+      ],
+      "messages": [
+        {
+          "id": 27,
+          "attemptNo": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            65,
+            66,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:16:07.073Z",
+    "step": "clock 2242-05-14",
+    "data": {
+      "now": "2242-05-14T09:00:00+08:00",
+      "today": "2242-05-14"
+    }
+  },
+  {
+    "t": "2026-12-01T18:16:07.197Z",
+    "step": "race 2242-05-14",
+    "data": {
+      "delayMs": 120,
+      "exit": 202,
+      "tick": {
+        "status": 200,
+        "delivery": {
+          "status": "sent",
+          "sentAt": "2242-05-14T09:00:00+08:00",
+          "sentCount": 3,
+          "attemptCount": 1,
+          "lastAttemptAt": "2242-05-14T09:00:00+08:00",
+          "failureReason": null,
+          "failureReasonText": null,
+          "nextRetryAt": null
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:17:29.046Z",
+    "step": "restart",
+    "data": {
+      "down": 398,
+      "ms": 81848
+    }
+  },
+  {
+    "t": "2026-12-01T18:17:29.055Z",
+    "step": "today right after restart",
+    "data": {
+      "run": true,
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-14T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-14T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:17:29.059Z",
+    "step": "messages right after restart",
+    "data": [
+      {
+        "id": 28,
+        "attemptNo": 1,
+        "status": "sent",
+        "errorCode": null,
+        "wecomErrcode": 0,
+        "contractIds": [
+          65,
+          66,
+          69
+        ]
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:18:09.132Z",
+    "step": "tick",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-14T09:00:00+08:00",
+      "sentCount": 3,
+      "attemptCount": 1,
+      "lastAttemptAt": "2242-05-14T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:18:09.140Z",
+    "step": "after 40s+tick 2242-05-14",
+    "data": {
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-14T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-14T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      },
+      "runItems": [
+        65,
+        69,
+        66
+      ],
+      "messages": [
+        {
+          "id": 28,
+          "attemptNo": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            65,
+            66,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:18:09.146Z",
+    "step": "clock 2242-05-15",
+    "data": {
+      "now": "2242-05-15T09:00:00+08:00",
+      "today": "2242-05-15"
+    }
+  },
+  {
+    "t": "2026-12-01T18:18:09.330Z",
+    "step": "race 2242-05-15",
+    "data": {
+      "delayMs": 180,
+      "exit": 202,
+      "tick": {
+        "status": 200,
+        "delivery": {
+          "status": "sent",
+          "sentAt": "2242-05-15T09:00:00+08:00",
+          "sentCount": 3,
+          "attemptCount": 1,
+          "lastAttemptAt": "2242-05-15T09:00:00+08:00",
+          "failureReason": null,
+          "failureReasonText": null,
+          "nextRetryAt": null
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:20:09.440Z",
+    "step": "restart",
+    "data": {
+      "down": 584,
+      "ms": 120110
+    }
+  },
+  {
+    "t": "2026-12-01T18:20:09.444Z",
+    "step": "today right after restart",
+    "data": {
+      "run": false
+    }
+  }
+]
