@@ -508,3 +508,12 @@ AC5 中“群中收到”的最终确认需要有人在测试群里看到消息�
 | AC9 | §5.2 重试、`retrying` 状态与失败原因、页面横幅 | `retry-schedule.test.ts`、`wecom-errors.test.ts`、`wecom-send.test.ts` ③④、e2e 失败与自动重试 |
 | AC10 | `GET /api/contracts?q=&status=&page=` | `contracts-list.test.ts`、e2e 搜索与筛选 |
 | AC11 | 无身份校验的接口与页面 | `contracts-api.test.ts`、e2e 全程不登录 |
+
+## 14. 实现中的非实质调整（编码会话追加）
+
+不改变范围、字段级接口契约、数据模型字段、依赖与部署声明、风险判断与证明方式：
+
+- 顺序：先完成服务端（§2 第 5–7 组），再写页面（第 4 组），因为今日提醒页依赖 `/api/today`。
+- 文件拆分：另有 `src/http/context.ts`、`src/http/errors.ts`、`src/time/hookable-clock.ts`（测试钩子的冻结时钟）、`src/wecom/wecom-errors.ts`（发送结果归类）、`src/daily/retry-schedule.ts`、`public/favicon.svg`、`test/integration/helpers.ts`、`test/integration/test-hooks.test.ts`、`e2e/support.ts`。
+- 迁移：`schema_migrations` 由 `src/db/migrate.ts` 以 `CREATE TABLE IF NOT EXISTS` 建立（不写在 `001_init.sql` 中）；`001_init.sql` 另加两个索引（`outbound_messages(run_date, id)`、`daily_run_items(contract_id)`），`daily_run_items.message_id` 外键加 `ON DELETE SET NULL`。字段不变。
+- 发送锁的键按 `hashtext(current_schema() || ':send')` 取，使各集成测试 schema 互不影响；单实例部署下效果与固定键相同。

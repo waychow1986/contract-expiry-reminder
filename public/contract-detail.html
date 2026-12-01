@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合同详情 - 合同到期提醒</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="chrome"></div>
+<main id="main">
+  <nav class="sub crumb" aria-label="路径"><a href="/contracts.html">合同列表</a> / 合同详情</nav>
+  <div id="content"><div class="card"><div class="loading">加载中…</div></div></div>
+</main>
+<footer>合同到期提醒 · 内部系统</footer>
+<div class="mask" id="mask" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<script src="/common.js"></script>
+<script src="/contract-detail.js"></script>
+</body>
+</html>
