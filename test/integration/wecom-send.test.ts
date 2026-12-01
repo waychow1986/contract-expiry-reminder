@@ -89,6 +89,27 @@ describe('发到企业微信群（AC5、AC8、AC9）', () => {
     expect(ms[1].body).toContain('今日共 2 份合同需要处理');
   });
 
+  it('③ 重试只发部分合同时，群消息小标题的数字等于下面实际列出的条数（验收退回意见 2）', async () => {
+    const e = await env('2026-12-01T09:00:00+08:00');
+    const ids: number[] = [];
+    for (const [i, due] of ['2026-12-02', '2026-12-03', '2026-12-04'].entries()) {
+      ids.push(await create(e, { name: `集成测试-小标题${i + 1}`, counterparty: `小标题单位${i + 1}`, dueDate: due, remindDays: 5 }));
+    }
+    await e.built.app.inject({ method: 'PUT', url: '/api/test/wecom-fault', headers: H, payload: { mode: 'unreachable' } });
+    await e.built.scheduler.tick();
+    await e.built.app.inject({ method: 'POST', url: `/api/contracts/${ids[0]}/handled` });
+    await e.built.app.inject({ method: 'PUT', url: '/api/test/wecom-fault', headers: H, payload: { mode: 'none' } });
+    e.clock.advanceMinutes(10);
+    await e.built.scheduler.tick();
+    const ms = await messages(e, '2026-12-01');
+    expect(ms[1]).toMatchObject({ status: 'sent', wecomErrcode: 0, contractIds: [ids[1], ids[2]] });
+    const lines = ms[1].body.split('\n');
+    expect(lines[1]).toBe('今日共 3 份合同需要处理：已过期 0 份，快到期 3 份');
+    expect(lines).toContain('**快到期（2）**');
+    expect(lines.filter((l) => l.startsWith('• '))).toHaveLength(2);
+    expect(ms[1].body).not.toContain('**快到期（3）**');
+  });
+
   it('③ 重试前清单中的合同都已处理 → 无需发送', async () => {
     const e = await env('2026-12-01T09:00:00+08:00');
     const a = await create(e, { name: '集成测试-全部处理', counterparty: '单位X', dueDate: '2026-11-30', remindDays: 3 });

@@ -4,6 +4,8 @@
   var el = App.el;
   var FIELDS = ['name', 'counterparty', 'owner', 'dueDate', 'remindDays'];
   var LABELS = { name: '合同名称', counterparty: '对方单位', owner: '负责人', dueDate: '到期日期', remindDays: '提前提醒天数' };
+  // 与服务端一致（FR-003）：超出不截断，在该项处提示上限，保存由服务端拒绝
+  var MAX = { name: 100, counterparty: 100, owner: 20 };
   var id = App.param('id');
   var original = null;
   var dupWarned = false;
@@ -118,7 +120,7 @@
 
   FIELDS.forEach(function (k) {
     input(k).addEventListener('input', function () {
-      setFieldError(k, '');
+      setFieldError(k, MAX[k] && Array.from(val(k)).length > MAX[k] ? LABELS[k] + '最多 ' + MAX[k] + ' 字' : '');
       if (dupWarned) { dupWarned = false; App.clear(document.getElementById('topErr')); }
       preview();
     });

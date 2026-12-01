@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "修复两条验收退回意见：① 根因是表单输入框的 maxlength 让浏览器静默截断，已去掉，超出上限时在该项处提示上限，并由服务端拒绝保存（FR-003）；② 根因是群消息小标题用了整份清单的计数，已改为本条实际列出的条数（重试与拆分时同样）。修改前，新写的测试按报告症状失败（单元 2 failed / 3 passed，集成 1 failed / 9 passed，新端到端用例 1 failed）；修改后 lint、typecheck、build 通过（约 1.2/2.0/1.6 秒），单元测试 51 passed（约 0.6 秒），集成测试 40 passed（约 7.5 秒，真实 dev PostgreSQL 与 dev 企业微信群机器人），新增端到端用例对本机 localhost 1 passed（约 1 秒）。既有 8 条端到端用例按规定未在本会话运行，也未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "public/contract-form.html",
+    "public/contract-form.js",
+    "src/wecom/format-message.ts",
+    "test/unit/format-message.test.ts",
+    "test/integration/wecom-send.test.ts",
+    "e2e/contracts.spec.ts",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md"
+  ]
+}

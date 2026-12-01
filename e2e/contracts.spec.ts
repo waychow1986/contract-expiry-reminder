@@ -43,6 +43,49 @@ test('登记：不登录即可登记，缺项不能保存并提示缺少哪几�
   be.track(Number(await row.getAttribute('data-contract-id')));
 });
 
+test('超长：合同名称、对方单位、负责人超过上限时不截断、不能保存，并在该项处提示上限（AC1、FR-003）', async ({ page }) => {
+  const longName = `${PREFIX}超长合同` + '名'.repeat(100);
+  const longParty = '超长对方单位' + '司'.repeat(100);
+  const longOwner = '超长负责人' + '人'.repeat(20);
+  const countBefore = (await (await page.request.get(`/api/contracts?q=${encodeURIComponent(PREFIX + '超长合同')}`)).json()).total;
+
+  await page.goto('/contract-form.html');
+  await expect(page.getByRole('heading', { level: 1, name: '登记合同' })).toBeVisible();
+  await page.getByLabel('合同名称').fill(longName);
+  await page.getByLabel('对方单位').fill(longParty);
+  await page.getByLabel('负责人').fill(longOwner);
+  await page.getByLabel('到期日期').fill('2031-06-30');
+  await page.getByLabel('提前多少天提醒').fill('30');
+  // 输入框保留完整内容，不被静默截断
+  await expect(page.getByLabel('合同名称')).toHaveValue(longName);
+  await expect(page.getByLabel('对方单位')).toHaveValue(longParty);
+  await expect(page.getByLabel('负责人')).toHaveValue(longOwner);
+
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.locator('#name-msg')).toHaveText('合同名称最多 100 字');
+  await expect(page.locator('#counterparty-msg')).toHaveText('对方单位最多 100 字');
+  await expect(page.locator('#owner-msg')).toHaveText('负责人最多 20 字');
+  for (const label of ['合同名称', '对方单位', '负责人']) {
+    await expect(page.getByLabel(label)).toHaveAttribute('aria-invalid', 'true');
+  }
+  await expect(page).toHaveURL(/\/contract-form\.html/);
+  const countAfter = (await (await page.request.get(`/api/contracts?q=${encodeURIComponent(PREFIX + '超长合同')}`)).json()).total;
+  expect(countAfter).toBe(countBefore);
+
+  // 改到上限以内后可以保存
+  const okName = `${PREFIX}超长合同已改短`;
+  await page.getByLabel('合同名称').fill(okName);
+  await page.getByLabel('对方单位').fill('司'.repeat(100));
+  await page.getByLabel('负责人').fill('人'.repeat(20));
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page).toHaveURL(/\/contracts\.html/);
+  await page.getByRole('searchbox', { name: '搜索合同名称、对方单位或负责人' }).fill(okName);
+  const row = page.getByRole('table', { name: '合同列表' }).locator('tbody tr').first();
+  await expect(row.locator('td').nth(0)).toHaveText(okName);
+  await expect(row.locator('td').nth(1)).toHaveText('司'.repeat(100));
+  be.track(Number(await row.getAttribute('data-contract-id')));
+});
+
 test('修改与删除：修改后列表与详情显示新值；删除后不在列表与之后的提醒清单中（AC2）', async ({ page }) => {
   const D = nextSimDate();
   await be.freeze(D, '08:00:00');

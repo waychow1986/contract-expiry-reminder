@@ -51,8 +51,9 @@ function render(date: string, totals: Totals, part: MessageItem[], partLabel: st
   const out = [`## 📅 合同到期提醒 · ${date}${partLabel}`, `今日共 ${totals.total} 份合同需要处理：已过期 ${totals.overdue} 份，快到期 ${totals.dueSoon} 份`];
   const over = part.filter((i) => i.category === 'overdue');
   const soon = part.filter((i) => i.category === 'due_soon');
-  if (over.length) out.push(`**已过期（${totals.overdue}）**`, ...over.map(line));
-  if (soon.length) out.push(`**快到期（${totals.dueSoon}）**`, ...soon.map(line));
+  // 汇总行写当天整份清单；小标题写本条下面实际列出的条数（重试或拆分时只列出一部分）
+  if (over.length) out.push(`**已过期（${over.length}）**`, ...over.map(line));
+  if (soon.length) out.push(`**快到期（${soon.length}）**`, ...soon.map(line));
   out.push(FOOTER);
   return out.join('\n');
 }

@@ -57,10 +57,28 @@ describe('群消息格式（AC5、FR-028、LF-011）', () => {
     const all = msgs.flatMap((m) => m.contractIds);
     expect(all).toEqual(many.map((x) => x.contractId));
     expect(new Set(all).size).toBe(60);
-    // 组标题只在本条含该组时出现
+    // 组标题只在本条含该组时出现，括号中的数字等于本条下面实际列出的条数（验收退回意见 2）
     for (const m of msgs) {
-      const hasOver = m.content.includes('已过期（已过');
-      expect(m.content.includes('**已过期（30）**')).toBe(hasOver);
+      const ls = m.content.split('\n');
+      const nOver = ls.filter((l) => l.includes('已过期（已过')).length;
+      const nSoon = ls.filter((l) => l.includes('快到期（还剩')).length;
+      expect(ls.includes(`**已过期（${nOver}）**`)).toBe(nOver > 0);
+      expect(ls.includes(`**快到期（${nSoon}）**`)).toBe(nSoon > 0);
+      expect(ls.filter((l) => /^\*\*(已过期|快到期)（\d+）\*\*$/.test(l))).toHaveLength((nOver > 0 ? 1 : 0) + (nSoon > 0 ? 1 : 0));
     }
+  });
+
+  it('重试只发清单的一部分时：小标题数字等于下面列出的条数，汇总行仍写整份清单（验收退回意见 2）', () => {
+    const soon: MessageItem[] = [
+      { contractId: 11, name: '快到期甲', counterparty: '甲公司', owner: '王敏', dueDate: '2026-12-03', category: 'due_soon', days: 2 },
+      { contractId: 12, name: '快到期乙', counterparty: '乙公司', owner: '李娜', dueDate: '2026-12-05', category: 'due_soon', days: 4 },
+    ];
+    const msgs = buildMessages('2026-12-01', [items[1], ...soon], { total: 5, overdue: 2, dueSoon: 3 });
+    const ls = msgs[0].content.split('\n');
+    expect(ls[1]).toBe('今日共 5 份合同需要处理：已过期 2 份，快到期 3 份');
+    expect(ls).toContain('**已过期（1）**');
+    expect(ls).toContain('**快到期（2）**');
+    expect(msgs[0].content).not.toContain('**快到期（3）**');
+    expect(msgs[0].content).not.toContain('**已过期（2）**');
   });
 });
