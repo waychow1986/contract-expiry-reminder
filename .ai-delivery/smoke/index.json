@@ -1,0 +1,12 @@
+{
+  "schemaVersion" : 2,
+  "cases" : [ {
+    "id" : "SMK-001",
+    "title" : "合同到期提醒 V1 端到端用例（登记、每日生成、发送、不重复发送等主路径）",
+    "command" : "npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261201-5A1ECA80BD2B"
+    },
+    "lastSeconds" : null
+  } ]
+}
