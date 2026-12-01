@@ -1,20 +1,20 @@
 // 原型数据：全部写死，不连后端。原型中的“今天”固定为 2026-12-01（北京时间）。
 var TODAY = '2026-12-01';
 var RULES = {
-  R1:'提前提醒天数可填 0–365 的整数（待定）',
-  R2:'字段长度：合同名称、对方单位最多 100 字，负责人最多 20 字（待定）',
-  R3:'到期日期允许早于今天，保存后立即为“已过期”，并给出提示（待定）',
-  R4:'合同名称 + 对方单位与已有合同相同时允许保存，但提示可能重复（待定）',
-  R5:'删除需二次确认，删除后不可恢复（待定）',
-  R6:'“已处理”可以撤销，撤销后按当前到期日期恢复提醒（待定）',
-  R7:'只有“快到期 / 已过期”状态的合同可以标记已处理；今日清单、合同列表、合同详情均可操作（待定）',
-  R8:'当天标记已处理后，该条仍保留在今日清单中并显示为“已处理”，不从当天清单移除（待定）',
-  R9:'当天检查（09:00）之后新登记或修改的合同不加入当天已生成的清单，次日检查时纳入（待定）',
-  R10:'发送失败后每 10 分钟自动重试一次，直到当天 23:59；重试时去掉期间已标记已处理或已删除的合同（待定）',
-  R11:'页面发送状态除“已发送 / 发送失败”外，还显示“待检查（09:00 前）”“今日无提醒，不发送”“发送失败，等待重试”（待定）',
-  R12:'群消息为 Markdown 格式，按“已过期 / 快到期”分组，不 @ 负责人、不附系统页面链接；超过企业微信单条长度时拆成多条连续发送（待定）',
-  R13:'排序：今日清单已过期在前（过期天数多的在前），快到期在后（剩余天数少的在前）；合同列表默认按到期日期从近到远，每页 20 条（待定）',
-  R14:'合同列表用一个搜索框同时匹配合同名称、对方单位、负责人，与状态筛选同时生效（待定）'
+  R1:'提前提醒天数可填 0–365 的整数（已定：全部按推荐，第 2 轮）',
+  R2:'字段长度：合同名称、对方单位最多 100 字，负责人最多 20 字（已定：全部按推荐，第 2 轮）',
+  R3:'到期日期允许早于今天，保存后立即为“已过期”，并给出提示（已定：全部按推荐，第 2 轮）',
+  R4:'合同名称 + 对方单位与已有合同相同时允许保存，但提示可能重复（已定：全部按推荐，第 2 轮）',
+  R5:'删除需二次确认，删除后不可恢复（已定：全部按推荐，第 2 轮）',
+  R6:'“已处理”可以撤销，撤销后按当前到期日期恢复提醒（已定：全部按推荐，第 2 轮）',
+  R7:'只有“快到期 / 已过期”状态的合同可以标记已处理；今日清单、合同列表、合同详情均可操作（已定：全部按推荐，第 2 轮）',
+  R8:'当天标记已处理后，该条仍保留在今日清单中并显示为“已处理”，不从当天清单移除（已定：全部按推荐，第 2 轮）',
+  R9:'当天检查（09:00）之后新登记或修改的合同不加入当天已生成的清单，次日检查时纳入（已定：全部按推荐，第 2 轮）',
+  R10:'发送失败后每 10 分钟自动重试一次，直到当天 23:59；重试时去掉期间已标记已处理或已删除的合同（已定：全部按推荐，第 2 轮）',
+  R11:'页面发送状态除“已发送 / 发送失败”外，还显示“待检查（09:00 前）”“今日无提醒，不发送”“发送失败，等待重试”（已定：全部按推荐，第 2 轮）',
+  R12:'群消息为 Markdown 格式，按“已过期 / 快到期”分组，不 @ 负责人、不附系统页面链接；超过企业微信单条长度时拆成多条连续发送（已定：全部按推荐，第 2 轮）',
+  R13:'排序：今日清单已过期在前（过期天数多的在前），快到期在后（剩余天数少的在前）；合同列表默认按到期日期从近到远，每页 20 条（已定：全部按推荐，第 2 轮）',
+  R14:'合同列表用一个搜索框同时匹配合同名称、对方单位、负责人，与状态筛选同时生效（已定：全部按推荐，第 2 轮）'
 };
 var BASE = [
   {id:1,name:'办公楼租赁合同',party:'上海华茂置业有限公司',owner:'王敏',due:'2026-11-20',days:30,handled:false},
@@ -58,7 +58,7 @@ function todayList(){
 }
 function byId(id){for(var i=0;i<CONTRACTS.length;i++)if(CONTRACTS[i].id==id)return CONTRACTS[i];return BASE[0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
-function tbd(r){return '<span class="tbd" title="'+esc(r+'：'+RULES[r])+'">待定 '+r+'</span>'}
+function tbd(r){return '<span class="tbd" title="'+esc(r+'：'+RULES[r])+'">已定 '+r+'</span>'}
 function tag(c){var s=status(c);return '<span class="tag '+s.k+'">'+s.t+'</span>'}
 function link(href){return href+(href.indexOf('?')>=0?'&':'?')+'s='+SCN}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},2200)}
@@ -74,7 +74,7 @@ var SCENES={index:[['normal','正常（已发送）'],['fail','发送失败'],['
 function chrome(active){
   var sc=SCENES[active]||SCENES.contracts;
   var bar='<div class="proto-bar"><b>原型场景：</b>'+sc.map(function(s){return '<a href="?s='+s[0]+'" class="'+(SCN===s[0]?'on':'')+'">'+s[1]+'</a>'}).join('')+
-    '<span class="spacer"></span><span>原型数据写死；“今天”= '+TODAY+'；虚线框“待定 R#”为意图未定的规则，见 <a href="'+link('rules.html')+'" style="border:0;padding:0">待定规则清单</a></span></div>';
+    '<span class="spacer"></span><span>原型数据写死；“今天”= '+TODAY+'；绿框“已定 R#”为意图之外、已由产品负责人确定的规则，见 <a href="'+link('rules.html')+'" style="border:0;padding:0">补充规则清单</a></span></div>';
   var nav='<header class="top"><div class="logo">📅 合同到期提醒</div><nav>'+
     '<a href="'+link('index.html')+'" class="'+(active==='index'?'active':'')+'">今日提醒</a>'+
     '<a href="'+link('contracts.html')+'" class="'+(active==='contracts'?'active':'')+'">合同列表</a>'+

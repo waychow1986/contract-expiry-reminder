@@ -29,7 +29,7 @@ tr.done td{color:#a9aeb8}tr.done td .name{text-decoration:line-through}
 .tag.soon{background:#fff7e6;color:#d46b08;border:1px solid #ffd591}
 .tag.normal{background:#f2f3f5;color:#4e5969;border:1px solid #e5e6eb}
 .tag.handled{background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f}
-.tbd{display:inline-block;background:#fffbe6;border:1px dashed #faad14;color:#ad6800;font-size:11px;padding:0 5px;border-radius:3px;margin-left:6px;cursor:help;line-height:18px;vertical-align:middle;font-weight:normal}
+.tbd{display:inline-block;background:#f6ffed;border:1px solid #95de64;color:#389e0d;font-size:11px;padding:0 5px;border-radius:3px;margin-left:6px;cursor:help;line-height:18px;vertical-align:middle;font-weight:normal}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .stat{background:#fff;border:1px solid #e5e6eb;border-radius:6px;padding:16px 20px}
 .stat .n{font-size:28px;font-weight:600}.stat .l{color:#86909c;font-size:13px}
