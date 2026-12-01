@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>合同列表 - 合同到期提醒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <div id="savedTip"></div>
+  <div class="row" style="margin-bottom:16px">
+    <div><h1>合同列表</h1><div class="sub">登记、查看、修改、删除合同；修改到期日期或提前提醒天数后按新值重新计算提醒</div></div>
+    <span class="spacer"></span><a class="btn primary" id="addBtn">+ 登记合同</a>
+  </div>
+  <div class="card">
+    <div class="row filters" style="margin-bottom:14px">
+      <input id="kw" placeholder="搜索合同名称 / 对方单位 / 负责人">
+      <select id="st"><option value="">全部状态</option><option value="normal">未到提醒期</option><option value="soon">快到期</option><option value="overdue">已过期</option><option value="handled">已处理</option></select>
+      <button class="btn" id="reset">重置</button><span id="r14"></span>
+      <span class="spacer"></span><span class="sub" id="count"></span>
+    </div>
+    <div id="table"></div>
+  </div>
+</main>
+<footer>合同到期提醒 · 内部系统</footer>
+<div class="mask" id="mask"></div><div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+chrome('contracts');
+document.getElementById('addBtn').href=link('contract-form.html');
+document.getElementById('r14').innerHTML=tbd('R14');
+if(param('saved')) document.getElementById('savedTip').innerHTML='<div class="alert info">✔ 合同已保存（原型演示：数据为写死样例，不会真正写入）。</div>';
+var data=CONTRACTS.slice().sort(function(a,b){return a.due<b.due?-1:1});
+var page=1;
+function render(){
+  var kw=document.getElementById('kw').value.trim(), st=document.getElementById('st').value;
+  var f=data.filter(function(c){
+    if(kw && (c.name+'\n'+c.party+'\n'+c.owner).indexOf(kw)<0) return false;
+    if(st && status(c).k!==st) return false; return true;
+  });
+  var el=document.getElementById('table');
+  document.getElementById('count').textContent='共 '+f.length+' 份';
+  if(!data.length){el.innerHTML='<div class="empty"><div class="big">📄</div><div>还没有登记任何合同</div><div style="margin-top:12px"><a class="btn primary" href="'+link('contract-form.html')+'">登记第一份合同</a></div></div>';return}
+  if(!f.length){el.innerHTML='<div class="empty"><div class="big">🔍</div><div>没有符合条件的合同</div><div class="sub">换个关键字或状态试试，或 <a href="javascript:resetF()">清除筛选</a></div></div>';return}
+  var pages=Math.ceil(f.length/20); if(page>pages) page=1;
+  var rows=f.slice((page-1)*20,page*20).map(function(c){
+    var k=status(c).k, canMark=k==='soon'||k==='overdue';
+    return '<tr><td><a href="'+link('contract-detail.html?id='+c.id)+'">'+esc(c.name)+'</a></td><td>'+esc(c.party)+'</td><td>'+esc(c.owner)+'</td><td>'+c.due+'</td><td>'+c.days+' 天</td><td>'+tag(c)+'</td><td style="white-space:nowrap">'+
+      '<a class="link" href="'+link('contract-detail.html?id='+c.id)+'">查看</a><a class="link" href="'+link('contract-form.html?id='+c.id)+'">修改</a>'+
+      (canMark?'<button class="link" onclick="mark('+c.id+')">标记已处理</button>':'')+
+      (k==='handled'?'<button class="link" onclick="undo('+c.id+')">撤销已处理</button>':'')+
+      '<button class="link danger" onclick="del('+c.id+')">删除</button></td></tr>';
+  }).join('');
+  var pg='';for(var i=1;i<=pages;i++)pg+='<span class="p '+(i===page?'on':'')+'" style="cursor:pointer" onclick="page='+i+';render()">'+i+'</span>';
+  el.innerHTML='<table><thead><tr><th>合同名称</th><th>对方单位</th><th>负责人</th><th>到期日期 ↑ '+tbd('R13')+'</th><th>提前提醒</th><th>状态</th><th>操作</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="pager"><span>每页 20 条</span><span>'+pg+'</span></div>';
+}
+function resetF(){document.getElementById('kw').value='';document.getElementById('st').value='';page=1;render()}
+function mark(id){var c=byId(id);confirmBox('标记为已处理','确认「'+esc(c.name)+'」已处理？到期日期不变时之后不再提醒。','标记已处理',false,function(){c.handled=true;render();toast('已标记为已处理')})}
+function undo(id){var c=byId(id);confirmBox('撤销已处理 '+tbd('R6'),'撤销后「'+esc(c.name)+'」按当前到期日期 '+c.due+' 恢复提醒。','撤销',false,function(){c.handled=false;render();toast('已撤销')})}
+function del(id){var c=byId(id);confirmBox('删除合同 '+tbd('R5'),'确定删除「'+esc(c.name)+'」（'+esc(c.party)+'）？<br><span class="sub">删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。</span>','删除',true,function(){data=data.filter(function(x){return x.id!==id});render();toast('已删除')})}
+document.getElementById('kw').oninput=function(){page=1;render()};document.getElementById('st').onchange=function(){page=1;render()};
+document.getElementById('reset').onclick=resetF;
+if(param('st')) document.getElementById('st').value=param('st');
+render();
+</script>
+</body></html>
