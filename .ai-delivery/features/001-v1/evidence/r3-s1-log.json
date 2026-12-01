@@ -1,0 +1,131 @@
+[
+  {
+    "t": "2026-12-01T18:37:20.400Z",
+    "step": "today 1440",
+    "data": {
+      "status": "pending_check",
+      "text": "今日提醒清单\n2026-12-02（周三）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\n⏳\n待检查\n今日检查将在 09:00 自动执行，执行后生成清单并发到企业微信群。若 09:00 时系统未运行，恢复后当天会补做一次检查。\n—\n今日提醒\n—\n已过期\n—\n快到期\n0\n已登记合同\n📄\n还没有登记任何合同\n登记第一份合同",
+      "nav": [
+        "今日提醒"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:20.437Z",
+    "step": "shot r3-s1-today-empty-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:21.992Z",
+    "step": "contracts 1440",
+    "data": {
+      "text": "合同列表\n登记、查看、修改、删除合同；修改到期日期或提前提醒天数后按新值重新计算提醒\n+ 登记合同\n全部状态\n未到提醒期\n快到期\n已过期\n已处理\n重置\n共 0 份\n📄\n还没有登记任何合同\n登记第一份合同",
+      "nav": [
+        "合同列表"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:22.024Z",
+    "step": "shot r3-s1-contracts-empty-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:23.343Z",
+    "step": "today 390",
+    "data": {
+      "status": "pending_check",
+      "text": "今日提醒清单\n2026-12-02（周三）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\n⏳\n待检查\n今日检查将在 09:00 自动执行，执行后生成清单并发到企业微信群。若 09:00 时系统未运行，恢复后当天会补做一次检查。\n—\n今日提醒\n—\n已过期\n—\n快到期\n0\n已登记合同\n📄\n还没有登记任何合同\n登记第一份合同",
+      "nav": [
+        "今日提醒"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:23.395Z",
+    "step": "shot r3-s1-today-empty-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:24.955Z",
+    "step": "contracts 390",
+    "data": {
+      "text": "合同列表\n登记、查看、修改、删除合同；修改到期日期或提前提醒天数后按新值重新计算提醒\n+ 登记合同\n全部状态\n未到提醒期\n快到期\n已过期\n已处理\n重置\n共 0 份\n📄\n还没有登记任何合同\n登记第一份合同",
+      "nav": [
+        "合同列表"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:24.975Z",
+    "step": "shot r3-s1-contracts-empty-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:37:25.053Z",
+    "step": "no-login GETs",
+    "data": [
+      {
+        "path": "/",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      },
+      {
+        "path": "/contracts.html",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      },
+      {
+        "path": "/contract-form.html",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      },
+      {
+        "path": "/api/contracts",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      },
+      {
+        "path": "/api/today",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      },
+      {
+        "path": "/api/clock",
+        "status": 200,
+        "wwwAuth": null,
+        "setCookie": null
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:37:25.053Z",
+    "step": "leaks",
+    "data": []
+  }
+]

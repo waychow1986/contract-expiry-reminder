@@ -1,0 +1,98 @@
+{
+  "date": "2243-06-10",
+  "weekday": "周六",
+  "checkTime": "09:00",
+  "totalContracts": 11,
+  "run": {
+    "generatedAt": "2243-06-10T09:00:00+08:00",
+    "counts": {
+      "total": 6,
+      "overdue": 2,
+      "dueSoon": 4
+    },
+    "items": [
+      {
+        "contractId": 95,
+        "name": "R3-F 合同",
+        "counterparty": "R3-丁方",
+        "owner": "钱七",
+        "dueDate": "2243-05-11",
+        "category": "overdue",
+        "days": 30,
+        "statusText": "已过期（已过 30 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 94,
+        "name": "R3-E 合同",
+        "counterparty": "R3-丙方",
+        "owner": "王敏",
+        "dueDate": "2243-06-09",
+        "category": "overdue",
+        "days": 1,
+        "statusText": "已过期（已过 1 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 93,
+        "name": "R3-C 合同",
+        "counterparty": "R3-物业公司",
+        "owner": "韩梅",
+        "dueDate": "2243-06-10",
+        "category": "due_soon",
+        "days": 0,
+        "statusText": "快到期（还剩 0 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 100,
+        "name": "R3-K 合同",
+        "counterparty": "R3-壬方",
+        "owner": "王敏",
+        "dueDate": "2243-06-13",
+        "category": "due_soon",
+        "days": 3,
+        "statusText": "快到期（还剩 3 天）",
+        "handledNow": true,
+        "canMarkHandled": false
+      },
+      {
+        "contractId": 91,
+        "name": "R3-A 合同",
+        "counterparty": "R3-甲方",
+        "owner": "王敏",
+        "dueDate": "2243-06-15",
+        "category": "due_soon",
+        "days": 5,
+        "statusText": "快到期（还剩 5 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 102,
+        "name": "R3-S <b>粗</b>*星*_下_",
+        "counterparty": "R3-&amp;单位 [链接]",
+        "owner": "冯二",
+        "dueDate": "2243-06-20",
+        "category": "due_soon",
+        "days": 10,
+        "statusText": "快到期（还剩 10 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      }
+    ]
+  },
+  "delivery": {
+    "status": "sent",
+    "sentAt": "2243-06-10T09:00:00+08:00",
+    "sentCount": 6,
+    "attemptCount": 1,
+    "lastAttemptAt": "2243-06-10T09:00:00+08:00",
+    "failureReason": null,
+    "failureReasonText": null,
+    "nextRetryAt": null
+  }
+}

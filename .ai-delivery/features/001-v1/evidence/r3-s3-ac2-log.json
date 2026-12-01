@@ -1,0 +1,188 @@
+[
+  {
+    "t": "2026-12-01T18:39:58.897Z",
+    "step": "edit form prefill",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html?id=88",
+      "title": "修改合同",
+      "vals": [
+        "R3-AC1 合同甲",
+        "R3-对方A 有限公司",
+        "王敏",
+        "2027-01-10",
+        "30"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:58.961Z",
+    "step": "shot r3-s3-edit-form-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:00.831Z",
+    "step": "after save",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html",
+      "toast": "合同已保存"
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:02.367Z",
+    "step": "list row after edit",
+    "data": [
+      "R3-AC2 合同甲（改）\tR3-对方A2\t赵六\t2027-03-15\t7 天\t未到提醒期\t查看修改删除"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:40:02.421Z",
+    "step": "shot r3-s3-list-after-edit-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:03.658Z",
+    "step": "detail after edit",
+    "data": "合同列表 / 合同详情\nR3-AC2 合同甲（改）\n未到提醒期\n修改\n删除\n合同名称\nR3-AC2 合同甲（改）\n对方单位\nR3-对方A2\n负责人\n赵六\n到期日期\n2027-03-15\n提前提醒天数\n7 天\n当前状态\n未到提醒期\n登记时间\n2026-12-02 02:39\n最后修改\n2026-12-02 02:39\n提醒计算\n\n提醒开始日期 = 到期日期 2027-03-15 − 提前 7 天 = 2027-03-08\n\n将从 2027-03-08 起每天进入提醒清单（还有 96 天）。"
+  },
+  {
+    "t": "2026-12-01T18:40:03.704Z",
+    "step": "shot r3-s3-detail-after-edit-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:03.803Z",
+    "step": "api after edit",
+    "data": {
+      "id": 88,
+      "name": "R3-AC2 合同甲（改）",
+      "counterparty": "R3-对方A2",
+      "owner": "赵六",
+      "dueDate": "2027-03-15",
+      "remindDays": 7,
+      "remindStartDate": "2027-03-08",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-02T02:39:19+08:00",
+      "updatedAt": "2026-12-02T02:39:59+08:00"
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:05.867Z",
+    "step": "delete dialog",
+    "data": "删除合同\n确定删除「R3-AC1 合同甲」（R3-对方A 有限公司）？\n删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。\n取消删除"
+  },
+  {
+    "t": "2026-12-01T18:40:05.906Z",
+    "step": "shot r3-s3-delete-dialog-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:06.754Z",
+    "step": "after cancel",
+    "data": {
+      "rows": 2,
+      "api": 200
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:08.822Z",
+    "step": "after confirm delete",
+    "data": {
+      "toast": "已删除",
+      "rows": [
+        "R3-AC1 过期合同\tR3-对方B\t李雷\t2026-11-20\t0 天\t已过期（已过 12 天）\t查看修改标记已处理删除"
+      ],
+      "count": "共 1 份",
+      "api": {
+        "error": {
+          "code": "CONTRACT_NOT_FOUND",
+          "message": "该合同已不存在"
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:10.358Z",
+    "step": "after reload",
+    "data": [
+      "R3-AC1 过期合同\tR3-对方B\t李雷\t2026-11-20\t0 天\t已过期（已过 12 天）\t查看修改标记已处理删除"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:40:10.404Z",
+    "step": "shot r3-s3-list-after-delete-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:12.166Z",
+    "step": "detail delete dialog",
+    "data": "删除合同\n确定删除「R3-AC2 合同甲（改）」（R3-对方A2）？\n删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。\n取消删除"
+  },
+  {
+    "t": "2026-12-01T18:40:12.207Z",
+    "step": "shot r3-s3-detail-delete-dialog-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:13.791Z",
+    "step": "after detail delete",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html",
+      "api": 404
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:15.023Z",
+    "step": "deleted detail",
+    "data": "合同列表 / 合同详情\n🗂️\n该合同已不存在\n可能已被删除。\n返回合同列表"
+  },
+  {
+    "t": "2026-12-01T18:40:15.066Z",
+    "step": "shot r3-s3-deleted-detail-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:40:15.066Z",
+    "step": "leaks",
+    "data": []
+  }
+]

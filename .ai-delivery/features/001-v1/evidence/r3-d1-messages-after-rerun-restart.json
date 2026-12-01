@@ -1,0 +1,22 @@
+{
+  "messages": [
+    {
+      "id": 39,
+      "attemptNo": 1,
+      "partNo": 1,
+      "partTotal": 1,
+      "status": "sent",
+      "errorCode": null,
+      "wecomErrcode": 0,
+      "contractIds": [
+        91,
+        93,
+        94,
+        95,
+        100,
+        102
+      ],
+      "body": "## 📅 合同到期提醒 · 2243-06-10\n今日共 6 份合同需要处理：已过期 2 份，快到期 4 份\n**已过期（2）**\n• **R3-F 合同**｜R3-丁方｜负责人：钱七｜到期：2243-05-11｜<font color=\"warning\">已过期（已过 30 天）</font>\n• **R3-E 合同**｜R3-丙方｜负责人：王敏｜到期：2243-06-09｜<font color=\"warning\">已过期（已过 1 天）</font>\n**快到期（4）**\n• **R3-C 合同**｜R3-物业公司｜负责人：韩梅｜到期：2243-06-10｜<font color=\"comment\">快到期（还剩 0 天）</font>\n• **R3-K 合同**｜R3-壬方｜负责人：王敏｜到期：2243-06-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n• **R3-A 合同**｜R3-甲方｜负责人：王敏｜到期：2243-06-15｜<font color=\"comment\">快到期（还剩 5 天）</font>\n• **R3-S &lt;b&gt;粗&lt;/b&gt;\\*星\\*\\_下\\_**｜R3-&amp;amp;单位 \\[链接\\]｜负责人：冯二｜到期：2243-06-20｜<font color=\"comment\">快到期（还剩 10 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+    }
+  ]
+}

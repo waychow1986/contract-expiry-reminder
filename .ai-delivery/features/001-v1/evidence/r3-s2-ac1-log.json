@@ -1,0 +1,610 @@
+[
+  {
+    "t": "2026-12-01T18:39:06.240Z",
+    "step": "total before",
+    "data": 0
+  },
+  {
+    "t": "2026-12-01T18:39:07.358Z",
+    "step": "shot r3-s2-form-blank-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:08.225Z",
+    "step": "all missing",
+    "data": {
+      "alerts": [
+        "不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。"
+      ],
+      "invalid": [
+        "name",
+        "counterparty",
+        "owner",
+        "dueDate",
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:08.295Z",
+    "step": "shot r3-s2-form-all-missing-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:09.558Z",
+    "step": "name spaces+owner missing",
+    "data": {
+      "alerts": [
+        "不能保存：缺少 合同名称、负责人。"
+      ],
+      "invalid": [
+        "name",
+        "owner"
+      ],
+      "preview": "提醒预览：从 2026-12-11 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:09.629Z",
+    "step": "shot r3-s2-form-name-owner-missing-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:10.872Z",
+    "step": "date missing",
+    "data": {
+      "alerts": [
+        "不能保存：缺少 到期日期。"
+      ],
+      "invalid": [
+        "dueDate"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:12.121Z",
+    "step": "days missing",
+    "data": {
+      "alerts": [
+        "不能保存：缺少 提前提醒天数。"
+      ],
+      "invalid": [
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:12.173Z",
+    "step": "shot r3-s2-form-days-missing-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:13.021Z",
+    "step": "days -1",
+    "data": {
+      "alerts": [
+        "不能保存：提前提醒天数需为 0–365 的整数。"
+      ],
+      "invalid": [
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:13.854Z",
+    "step": "days 366",
+    "data": {
+      "alerts": [
+        "不能保存：提前提醒天数需为 0–365 的整数。"
+      ],
+      "invalid": [
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:14.687Z",
+    "step": "days 1.5",
+    "data": {
+      "alerts": [
+        "不能保存：提前提醒天数需为 0–365 的整数。"
+      ],
+      "invalid": [
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:14.741Z",
+    "step": "shot r3-s2-form-days-invalid-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:15.175Z",
+    "step": "overlength typed (before save)",
+    "data": {
+      "inputLengths": {
+        "name": 101,
+        "cp": 101,
+        "owner": 21
+      },
+      "alerts": [
+        "不能保存：提前提醒天数需为 0–365 的整数。"
+      ],
+      "invalid": [
+        "name",
+        "counterparty",
+        "owner"
+      ],
+      "preview": "提醒预览：从 2026-12-11 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html",
+      "fieldHints": [
+        "合同名称最多 100 字",
+        "最多 100 字",
+        "对方单位最多 100 字",
+        "最多 100 字",
+        "负责人最多 20 字",
+        "最多 20 字；只用于显示和群消息，不关联账号"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:15.245Z",
+    "step": "shot r3-s2-form-too-long-typed-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:16.489Z",
+    "step": "overlength after save click",
+    "data": {
+      "alerts": [
+        "不能保存：合同名称最多 100 字；对方单位最多 100 字；负责人最多 20 字。"
+      ],
+      "invalid": [
+        "name",
+        "counterparty",
+        "owner"
+      ],
+      "preview": "提醒预览：从 2026-12-11 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:16.562Z",
+    "step": "shot r3-s2-form-too-long-save-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:16.604Z",
+    "step": "total after overlength",
+    "data": 0
+  },
+  {
+    "t": "2026-12-01T18:39:18.581Z",
+    "step": "boundary 100/100/20/365",
+    "data": {
+      "alerts": [],
+      "invalid": [],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:19.855Z",
+    "step": "preview valid",
+    "data": {
+      "alerts": [],
+      "invalid": [],
+      "preview": "提醒预览：从 2026-12-11 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:19.908Z",
+    "step": "shot r3-s2-form-filled-preview-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:21.466Z",
+    "step": "saved",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html",
+      "toast": "合同已保存"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:22.689Z",
+    "step": "list row",
+    "data": [
+      "R3-AC1 合同甲\tR3-对方A 有限公司\t王敏\t2027-01-10\t30 天\t未到提醒期\t查看修改删除"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:39:22.737Z",
+    "step": "shot r3-s2-list-after-register-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:24.009Z",
+    "step": "past date",
+    "data": {
+      "alerts": [],
+      "invalid": [],
+      "preview": "提醒预览：从 2026-11-20 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 已过期（已过 12 天）。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:24.011Z",
+    "step": "past form text",
+    "data": [
+      "⚠ 到期日期早于今天，保存后该合同立即为“已过期”。"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:39:24.074Z",
+    "step": "shot r3-s2-form-past-date-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:25.614Z",
+    "step": "past saved",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:27.904Z",
+    "step": "dup 1st",
+    "data": {
+      "alerts": [
+        "已有同名合同「R3-AC1 合同甲」（R3-对方A 有限公司，到期 2027-01-10），可能重复登记。确认无误请再次点击“保存”。"
+      ],
+      "invalid": [],
+      "preview": "提醒预览：从 2027-01-22 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。",
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:27.962Z",
+    "step": "shot r3-s2-form-duplicate-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:29.498Z",
+    "step": "dup 2nd",
+    "data": {
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:31.270Z",
+    "step": "390 missing",
+    "data": {
+      "alerts": [
+        "不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。"
+      ],
+      "invalid": [
+        "name",
+        "counterparty",
+        "owner",
+        "dueDate",
+        "remindDays"
+      ],
+      "preview": null,
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:31.311Z",
+    "step": "shot r3-s2-form-missing-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:31.760Z",
+    "step": "shot r3-s2-form-too-long-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:33.298Z",
+    "step": "list final",
+    "data": [
+      "R3-AC1 过期合同\tR3-对方B\t李雷\t2026-11-20\t0 天\t已过期（已过 12 天）\t查看修改标记已处理删除",
+      "R3-界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界\tR3-位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位\t人人人人人人人人人人人人人人人人人人人人\t2027-01-10\t365 天\t快到期（还剩 39 天）\t查看修改标记已处理删除",
+      "R3-AC1 合同甲\tR3-对方A 有限公司\t王敏\t2027-01-10\t30 天\t未到提醒期\t查看修改删除",
+      "R3-AC1 合同甲\tR3-对方A 有限公司\t张三\t2027-02-01\t10 天\t未到提醒期\t查看修改删除"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:39:33.382Z",
+    "step": "shot r3-s2-list-final-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:39:33.426Z",
+    "step": "api list",
+    "data": [
+      {
+        "id": 89,
+        "name": "R3-AC1 过期合同",
+        "counterparty": "R3-对方B",
+        "owner": "李雷",
+        "dueDate": "2026-11-20",
+        "remindDays": 0,
+        "statusText": "已过期（已过 12 天）",
+        "remindStartDate": "2026-11-20"
+      },
+      {
+        "id": 87,
+        "name": "R3-界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+        "counterparty": "R3-位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位位",
+        "owner": "人人人人人人人人人人人人人人人人人人人人",
+        "dueDate": "2027-01-10",
+        "remindDays": 365,
+        "statusText": "快到期（还剩 39 天）",
+        "remindStartDate": "2026-01-10"
+      },
+      {
+        "id": 88,
+        "name": "R3-AC1 合同甲",
+        "counterparty": "R3-对方A 有限公司",
+        "owner": "王敏",
+        "dueDate": "2027-01-10",
+        "remindDays": 30,
+        "statusText": "未到提醒期",
+        "remindStartDate": "2026-12-11"
+      },
+      {
+        "id": 90,
+        "name": "R3-AC1 合同甲",
+        "counterparty": "R3-对方A 有限公司",
+        "owner": "张三",
+        "dueDate": "2027-02-01",
+        "remindDays": 10,
+        "statusText": "未到提醒期",
+        "remindStartDate": "2027-01-22"
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:39:33.450Z",
+    "step": "api validation",
+    "data": [
+      {
+        "case": "name101",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：合同名称最多 100 字。",
+            "fields": [
+              {
+                "field": "name",
+                "code": "TOO_LONG",
+                "max": 100
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "cp101",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：对方单位最多 100 字。",
+            "fields": [
+              {
+                "field": "counterparty",
+                "code": "TOO_LONG",
+                "max": 100
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "owner21",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：负责人最多 20 字。",
+            "fields": [
+              {
+                "field": "owner",
+                "code": "TOO_LONG",
+                "max": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "days366",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：提前提醒天数需为 0–365 的整数。",
+            "fields": [
+              {
+                "field": "remindDays",
+                "code": "INVALID_DAYS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "days-1",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：提前提醒天数需为 0–365 的整数。",
+            "fields": [
+              {
+                "field": "remindDays",
+                "code": "INVALID_DAYS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "days1.5",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：提前提醒天数需为 0–365 的整数。",
+            "fields": [
+              {
+                "field": "remindDays",
+                "code": "INVALID_DAYS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "date0230",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：到期日期格式不正确。",
+            "fields": [
+              {
+                "field": "dueDate",
+                "code": "INVALID_DATE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "allEmpty",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_FAILED",
+            "message": "不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。",
+            "fields": [
+              {
+                "field": "name",
+                "code": "REQUIRED"
+              },
+              {
+                "field": "counterparty",
+                "code": "REQUIRED"
+              },
+              {
+                "field": "owner",
+                "code": "REQUIRED"
+              },
+              {
+                "field": "dueDate",
+                "code": "REQUIRED"
+              },
+              {
+                "field": "remindDays",
+                "code": "REQUIRED"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:39:33.450Z",
+    "step": "leaks",
+    "data": []
+  }
+]
