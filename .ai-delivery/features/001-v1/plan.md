@@ -517,3 +517,4 @@ AC5 中“群中收到”的最终确认需要有人在测试群里看到消息�
 - 文件拆分：另有 `src/http/context.ts`、`src/http/errors.ts`、`src/time/hookable-clock.ts`（测试钩子的冻结时钟）、`src/wecom/wecom-errors.ts`（发送结果归类）、`src/daily/retry-schedule.ts`、`public/favicon.svg`、`test/integration/helpers.ts`、`test/integration/test-hooks.test.ts`、`e2e/support.ts`。
 - 迁移：`schema_migrations` 由 `src/db/migrate.ts` 以 `CREATE TABLE IF NOT EXISTS` 建立（不写在 `001_init.sql` 中）；`001_init.sql` 另加两个索引（`outbound_messages(run_date, id)`、`daily_run_items(contract_id)`），`daily_run_items.message_id` 外键加 `ON DELETE SET NULL`。字段不变。
 - 发送锁的键按 `hashtext(current_schema() || ':send')` 取，使各集成测试 schema 互不影响；单实例部署下效果与固定键相同。
+- 中断恢复的执行时机（评审意见修复）：除启动时外，`attemptSend` 在持有发送锁、选出待发之前也执行一次同样的恢复（持锁时不会有其他发送在进行，仍为 `sending` 的消息必然是中断留下的，例如确认时数据库出错而进程未重启）；恢复后按 §5.2 第 4 步重算受影响各天的状态（中断的尝试计入尝试次数；没有待发的合同 → `sent`）。处理规则与 §5.2“结果不确定按已发出处理”相同，不改变范围与风险判断。

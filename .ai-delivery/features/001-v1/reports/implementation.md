@@ -14,6 +14,7 @@
   - 四个页面：今日提醒、合同列表、登记/修改、详情；窄屏适配。
   - 端到端用例 8 条（`e2e/`），本地对着 `localhost` 全部通过，连续两次可重复执行。
   - 观感截图 LF-001～LF-010（`reports/screenshots/`）。
+  - 评审意见修复（ai-review）：确认发送结果时数据库出错、进程未重启时，“发送中”的消息在下一节拍按“结果不确定”处理；启动恢复后重算当天状态。
 - 正在做：无。
 - 剩余：无（测试环境上的部署与 `functionalTests` 由平台在第 8 步执行）。
 - 关键决定：见下文与“实现中自定的事项”。
@@ -25,10 +26,10 @@
 |---|---|---|
 | `npm run lint` | 通过 | 约 1.2 秒 |
 | `npm run typecheck` | 通过 | 约 1.9 秒 |
-| `npm run build` | 通过 | 约 1.5 秒 |
+| `npm run build` | 通过 | 约 1.6 秒 |
 | `npm run test:unit` | 6 个文件、50 个测试全部通过 | 约 0.6 秒 |
-| `npm run test:integration` | 6 个文件、37 个测试全部通过（真实 dev PostgreSQL 与 dev 企业微信群机器人） | 约 6.8 秒 |
-| `functionalTests`（`npm ci && npx playwright test -c e2e/playwright.config.ts`） | 8 个用例全部通过；在仓库的全新克隆、空 `HOME` 下对本机服务执行 | 约 13 秒（含 `npm ci`） |
+| `npm run test:integration` | 6 个文件、39 个测试全部通过（真实 dev PostgreSQL 与 dev 企业微信群机器人；评审意见修复会话） | 约 7.9 秒 |
+| `functionalTests`（`npm ci && npx playwright test -c e2e/playwright.config.ts`） | 8 个用例全部通过；在仓库的全新克隆、空 `HOME` 下对本机服务执行（首次实现会话；评审意见修复未改端到端用例，本次未再运行） | 约 13 秒（含 `npm ci`） |
 
 另外在全新克隆上按 `bash -euo pipefail` 依次执行了 `developerSetupCommands` 与全部 `developerValidationCommands`，均通过（约 14 秒）。
 
@@ -42,10 +43,11 @@
 
 - 缺陷：不带请求体、但带 `Content-Type: application/json` 的请求（例如标记已处理、删除）被 Fastify 以 400 拒绝。根因：Fastify 默认的 JSON 解析器把空请求体视为错误。修改：用自定义解析器把空请求体视为“无请求体”，格式错误的 JSON 仍返回 400 `BAD_REQUEST`。测试：`contracts-api.test.ts`“请求格式”在修改前失败（1 failed / 10 passed），修改后 11 passed。
 - 缺陷：测试钩子读取消息时 `contractIds` 为字符串（PostgreSQL bigint 数组按字符串返回）。修改为数字；`wecom-send.test.ts` 修改前 3 个测试失败，修改后全部通过。
+- 评审意见（ai-review）：确认发送结果时数据库出错、进程未重启，当天状态被写成“无需发送”且不再重试、不记 `wecom_send_uncertain`；启动恢复后不重算当天状态。根因：只有启动时才处理“发送中”的消息，节拍里的 `attemptSend` 只看“待发”条目，看不到停在“发送中”的；启动恢复只改消息与条目，不按 §5.2 第 4 步重算 `daily_runs`。修改：`attemptSend` 拿到发送锁后、选出待发前先执行中断恢复（记为 `uncertain`、条目视为已发出、记 `wecom_send_uncertain`）；中断恢复（启动时与节拍内共用）之后按第 4 步重算受影响各天：中断的尝试计入尝试次数，没有待发的 → `sent`（清除上次失败原因），仍有待发的保持“发送中/等待重试”由节拍照常处理。测试：`wecom-send.test.ts` 新增 ⑦（真实发到 dev 群机器人后让确认时取数据库连接失败一次，断言下一节拍后为 `sent`、消息为 `uncertain`、`wecom_send_uncertain` 日志一条、再节拍与重启后不重发）与 ⑧（启动恢复后不等节拍即为 `sent`、尝试次数计入中断的那次）；修改前 2 failed / 7 passed（⑦ 得到 `nothing_to_send`，⑧ 得到 `retrying`），修改后 9 passed；全量集成测试 39 passed。
 
 ## 与计划的非实质调整
 
-已写入 `plan.md` 第 14 节：先完成服务端再写页面；多出几个拆分文件；`schema_migrations` 由迁移程序建立；加两个索引与一个外键的删除动作；发送锁的键按 schema 取。
+已写入 `plan.md` 第 14 节：先完成服务端再写页面；多出几个拆分文件；`schema_migrations` 由迁移程序建立；加两个索引与一个外键的删除动作；发送锁的键按 schema 取；中断恢复除启动时外也在持锁发送前执行（评审意见修复）。
 
 ## 实现中自定的事项
 
@@ -80,3 +82,9 @@
 - LF-011（企业微信群消息）不是系统页面，没有截图；格式由 `format-message.test.ts` 逐行对照原型 `wecom-message.html`，并经集成测试真实发到 dev 测试群（`errcode 0`）。
 
 **冒烟用例更新**：无（新项目，没有既有冒烟用例）。
+
+### 实现中自定的事项（评审意见修复会话追加）
+
+- 中断恢复后重算当天状态时，被中断的那次发送计入“已尝试次数”（取消息记录中的最大尝试序号）；恢复后没有待发的合同时，当天状态为“已发送”，并清除上一次失败的原因（与正常全部发出时一致）。
+- `wecom_send_uncertain` 日志的 `errorCode` 在启动恢复与节拍内恢复中都为 `INTERRUPTED`。
+- 冒烟用例更新：无。

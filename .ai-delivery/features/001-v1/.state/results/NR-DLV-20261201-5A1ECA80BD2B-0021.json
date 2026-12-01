@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "修复评审意见：根因是只有启动时才处理停在“发送中”的消息，且启动恢复不重算当天状态；现在 attemptSend 持发送锁后先把“发送中”消息按结果不确定处理（记 uncertain、条目视为已发出、记 wecom_send_uncertain），恢复后按 §5.2 第 4 步重算当天状态。新增集成测试 ⑦（真实发到 dev 群机器人后让确认时数据库连接失败一次）与 ⑧（启动恢复后重算状态）：修改前 2 failed / 7 passed，修改后 9 passed。本会话实际运行：lint、typecheck、build 通过（各约 1–2 秒）；单元测试 50/50 通过（约 0.6 秒）；集成测试 39/39 通过（约 7.9 秒，真实 dev PostgreSQL 与 dev 企业微信群机器人）。未运行：端到端用例（本次未改动，由平台准备测试环境时执行）、Dockerfile 镜像构建（本环境无 Docker）。",
+  "asks": [],
+  "outputs": [
+    "src/daily/send-run.ts",
+    "test/integration/wecom-send.test.ts",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md"
+  ]
+}

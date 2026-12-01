@@ -164,4 +164,55 @@ describe('发到企业微信群（AC5、AC8、AC9）', () => {
     const ms = await messages(e, '2026-12-01');
     expect(ms.map((x) => x.status)).toEqual(['uncertain']);
   });
+  it('⑦ 确认结果时数据库出错（进程未重启）：下一节拍把“发送中”记为不确定，状态为已发送且不重发', async () => {
+    const e = await env('2026-12-01T09:00:00+08:00');
+    const a = await create(e, { name: '集成测试-确认失败', counterparty: '单位Q', dueDate: '2026-11-30', remindDays: 3 });
+    // 群机器人调用返回后，让下一次取数据库连接失败一次（模拟网络短暂中断，confirm 抛出）
+    const sender = e.built.sender;
+    const realSend = sender.send.bind(sender);
+    sender.send = async (content: string) => {
+      const r = await realSend(content);
+      const realConnect = e.pool.connect.bind(e.pool);
+      (e.pool as unknown as { connect: () => Promise<unknown> }).connect = async () => {
+        (e.pool as unknown as { connect: typeof realConnect }).connect = realConnect;
+        throw Object.assign(new Error('connect ECONNREFUSED'), { code: 'ECONNREFUSED' });
+      };
+      return r;
+    };
+    await expect(e.built.scheduler.tick()).rejects.toThrow();
+    sender.send = realSend;
+    expect((await messages(e, '2026-12-01')).map((x) => x.status)).toEqual(['sending']);
+
+    await e.built.scheduler.tick();
+    const t = await today(e);
+    expect(t.delivery.status).toBe('sent');
+    expect(t.delivery.attemptCount).toBe(1);
+    const ms = await messages(e, '2026-12-01');
+    expect(ms.map((x) => x.status)).toEqual(['uncertain']);
+    expect(ms[0].contractIds).toEqual([a]);
+    expect(e.logs.filter((l) => l.includes('"event":"wecom_send_uncertain"'))).toHaveLength(1);
+    // 再节拍、重启后也不重发
+    e.clock.advanceMinutes(30);
+    await e.built.scheduler.tick();
+    e.built = await e.restart();
+    await e.built.scheduler.tick();
+    expect(await messages(e, '2026-12-01')).toHaveLength(1);
+    expect((await today(e)).delivery.status).toBe('sent');
+  });
+
+  it('⑧ 启动恢复后按第 4 步重算当天状态（不等下一节拍）', async () => {
+    const e = await env('2026-12-01T09:00:00+08:00', { wecom: { host: '', key: '' } });
+    const a = await create(e, { name: '集成测试-恢复重算', counterparty: '单位R', dueDate: '2026-11-30', remindDays: 3 });
+    await e.built.scheduler.tick(); // 未配置 → retrying
+    const m = await e.pool.query<{ id: number }>(
+      `INSERT INTO outbound_messages (run_date, attempt_no, part_no, part_total, body, status, created_at)
+       VALUES ('2026-12-01', 2, 1, 1, 'x', 'sending', now()) RETURNING id`,
+    );
+    await e.pool.query(`UPDATE daily_run_items SET delivery = 'sending', message_id = $1 WHERE contract_id = $2`, [m.rows[0].id, a]);
+    e.built = await e.restart();
+    const t = await today(e);
+    expect(t.delivery.status).toBe('sent');
+    expect(t.delivery.attemptCount).toBe(2);
+    expect(t.delivery.failureReason).toBeNull();
+  });
 });

@@ -16,6 +16,9 @@ const toItem = (r: RunItemRow): MessageItem => ({
  * 调用方须持有发送锁。
  */
 export async function attemptSend(pool: Pool, sender: WecomSender, logger: Logger, runDate: string, now: () => Date): Promise<void> {
+  // 0. 持锁时不会有其他节拍或实例在发送：仍为“发送中”的消息一定是中断留下的（如确认时数据库出错），按结果不确定处理
+  await recoverInterruptedSends(pool, logger, now(), 'interrupted');
+
   const run = (await pool.query<{ attempt_count: number }>('SELECT attempt_count FROM daily_runs WHERE run_date = $1', [runDate])).rows[0];
   if (!run) return;
 
@@ -32,7 +35,7 @@ export async function attemptSend(pool: Pool, sender: WecomSender, logger: Logge
     return;
   }
 
-  const attemptNo = run.attempt_count + 1;
+  const attemptNo = run.attempt_count + 1; // 中断的尝试已由恢复计入 attempt_count
   let failure: { code: FailureCode; wecomErrcode: number | null } | null = null;
 
   if (!sender.isConfigured()) {
@@ -144,20 +147,59 @@ async function settleWithoutSending(pool: Pool, runDate: string, at: Date): Prom
 }
 
 /**
- * 启动恢复（plan §5.2）：仍为 sending 的消息说明上次进程在发送中途退出，结果不确定，按已发出处理。
+ * 中断恢复（plan §5.2）：仍为 sending 的消息说明上次发送在确认前中断（进程退出，或确认时数据库出错），
+ * 结果不确定，按已发出处理；再按第 4 步重算受影响各天的状态。调用方须保证此时没有正在进行的发送
+ * （启动时，或持有发送锁）。
  */
-export async function recoverInterruptedSends(pool: Pool, logger: Logger, at: Date): Promise<number> {
-  return withTransaction(pool, async (c) => {
+export async function recoverInterruptedSends(pool: Pool, logger: Logger, at: Date, cause: 'restart' | 'interrupted' = 'restart'): Promise<number> {
+  const recovered = await withTransaction(pool, async (c) => {
     const r = await c.query<{ id: number; run_date: string }>(
       `UPDATE outbound_messages SET status = 'uncertain', finished_at = $1 WHERE status = 'sending' RETURNING id, run_date`,
       [at],
     );
     for (const m of r.rows) {
       await c.query(`UPDATE daily_run_items SET delivery = 'sent' WHERE message_id = $1`, [m.id]);
-      logger.warn({ event: 'wecom_send_uncertain', runDate: m.run_date, messageId: m.id, errorCode: 'INTERRUPTED' }, 'send interrupted by restart');
+      logger.warn(
+        { event: 'wecom_send_uncertain', runDate: m.run_date, messageId: m.id, errorCode: 'INTERRUPTED' },
+        cause === 'restart' ? 'send interrupted by restart' : 'send interrupted before confirmation',
+      );
     }
     // 没有对应消息却停在 sending 的条目（不应出现），退回待发
     await c.query(`UPDATE daily_run_items SET delivery = 'pending' WHERE delivery = 'sending' AND message_id IS NULL`);
-    return r.rowCount ?? 0;
+    return r.rows;
   });
+  for (const runDate of new Set(recovered.map((m) => m.run_date))) await recomputeAfterRecovery(pool, runDate, at);
+  return recovered.length;
+}
+
+/**
+ * 中断恢复后重算当天状态（plan §5.2 第 4 步）：中断的那次尝试计入尝试次数；
+ * 没有待发的合同 → 已发送；仍有待发的保持“发送中/等待重试”，由节拍照常发送或重试。
+ */
+async function recomputeAfterRecovery(pool: Pool, runDate: string, at: Date): Promise<void> {
+  await pool.query(
+    `UPDATE daily_runs r SET
+       attempt_count = GREATEST(r.attempt_count, m.max_attempt),
+       last_attempt_at = GREATEST(r.last_attempt_at, m.last_created),
+       updated_at = $2
+     FROM (SELECT max(attempt_no) AS max_attempt, max(created_at) AS last_created FROM outbound_messages WHERE run_date = $1) m
+     WHERE r.run_date = $1 AND r.send_status IN ('sending', 'retrying')`,
+    [runDate, at],
+  );
+  const st = (
+    await pool.query<{ send_status: string; pending: number }>(
+      `SELECT r.send_status,
+         (SELECT count(*)::int FROM daily_run_items i JOIN contracts c ON c.id = i.contract_id
+          WHERE i.run_date = r.run_date AND i.delivery = 'pending' AND NOT c.handled) AS pending
+       FROM daily_runs r WHERE r.run_date = $1`,
+      [runDate],
+    )
+  ).rows[0];
+  if (st && (st.send_status === 'sending' || st.send_status === 'retrying') && st.pending === 0) {
+    await pool.query(
+      `UPDATE daily_runs SET last_error_code = NULL, last_wecom_errcode = NULL WHERE run_date = $1`,
+      [runDate],
+    );
+    await settleWithoutSending(pool, runDate, at);
+  }
 }
