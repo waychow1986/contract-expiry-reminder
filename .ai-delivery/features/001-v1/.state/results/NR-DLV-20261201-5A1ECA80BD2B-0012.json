@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：单个 Node.js/TypeScript 服务（页面 + JSON 接口 + 进程内每 30 秒节拍）配 PostgreSQL；当天清单按日期主键原子生成，群消息按“占用—发送—确认”保证同一合同当天最多发一次并在当天每 10 分钟重试；接口与数据模型写到字段级，给出只在测试环境开放的测试钩子、无障碍名称与公开观察点，单元/集成/端到端测试全部打真实 dev/test 企业微信测试群机器人；同时写出依赖声明（db 容器、wecom-robot 客户提供、两个应用机密）、两份探测脚本（已实测连接失败与无效 key 两条路径）、部署声明与开发者命令；无需提问，风险与待验证假设见 plan.md 第 10、11 节。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "scripts/probe/db.sh",
+    "scripts/probe/wecom-robot.sh"
+  ]
+}
