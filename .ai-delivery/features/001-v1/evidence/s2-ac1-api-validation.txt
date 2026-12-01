@@ -1,0 +1,14 @@
+REQ {"name":"名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名�
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：合同名称最多 100 字。","fields":[{"field":"name","code":"TOO_LONG","max":100}]}}
+REQ {"name":"VT-x","counterparty":"VT-x","owner":"人人人人人人人人人人人人人人人人人人人人人","dueDate":"2027-01-01","remindDays":1}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：负责人最多 20 字。","fields":[{"field":"owner","code":"TOO_LONG","max":20}]}}
+REQ {"name":"VT-x","counterparty":"VT-x","owner":"a","dueDate":"2027-01-01","remindDays":366}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：提前提醒天数需为 0–365 的整数。","fields":[{"field":"remindDays","code":"INVALID_DAYS"}]}}
+REQ {"name":"VT-x","counterparty":"VT-x","owner":"a","dueDate":"2027-01-01","remindDays":-1}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：提前提醒天数需为 0–365 的整数。","fields":[{"field":"remindDays","code":"INVALID_DAYS"}]}}
+REQ {"name":"VT-x","counterparty":"VT-x","owner":"a","dueDate":"2027-01-01","remindDays":1.5}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：提前提醒天数需为 0–365 的整数。","fields":[{"field":"remindDays","code":"INVALID_DAYS"}]}}
+REQ {"name":"VT-x","counterparty":"VT-x","owner":"a","dueDate":"2027-02-30","remindDays":1}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：到期日期格式不正确。","fields":[{"field":"dueDate","code":"INVALID_DATE"}]}}
+REQ {"name":" ","counterparty":"","owner":"a","dueDate":"2027-01-01"}
+{"error":{"code":"VALIDATION_FAILED","message":"不能保存：缺少 合同名称、对方单位、提前提醒天数。","fields":[{"field":"name","code":"REQUIRED"},{"field":"counterparty","code":"REQUIRED"},{"field":"remindDays","code":"REQUIRED"}]}}

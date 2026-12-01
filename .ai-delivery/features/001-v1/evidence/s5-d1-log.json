@@ -1,0 +1,180 @@
+[
+  {
+    "step": "manual tick again",
+    "run_generatedAt": "2241-03-04T09:00:00+08:00",
+    "delivery": {
+      "status": "sent",
+      "sentAt": "2241-03-04T09:00:00+08:00",
+      "sentCount": 5,
+      "attemptCount": 1,
+      "lastAttemptAt": "2241-03-04T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "step": "exit",
+    "status": 202,
+    "body": {
+      "status": "exiting"
+    }
+  },
+  {
+    "step": "back up",
+    "up": true,
+    "secs": 6.021,
+    "seenDown": false
+  },
+  {
+    "step": "after restart tick",
+    "generatedAt": "2241-03-04T09:00:00+08:00",
+    "items": [
+      26,
+      25,
+      24,
+      29,
+      22
+    ],
+    "delivery": {
+      "status": "sent",
+      "sentAt": "2241-03-04T09:00:00+08:00",
+      "sentCount": 5,
+      "attemptCount": 1,
+      "lastAttemptAt": "2241-03-04T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "step": "messages after restart",
+    "count": 1,
+    "summary": [
+      {
+        "id": 10,
+        "attemptNo": 1,
+        "status": "sent",
+        "contractIds": [
+          22,
+          24,
+          25,
+          26,
+          29
+        ]
+      }
+    ]
+  },
+  {
+    "step": "page banner after restart",
+    "banner": "✅\n已发送到企业微信群\n09:00:00 已发送今日清单（5 份合同）。今天不会再重复发送，即使系统重启。"
+  },
+  {
+    "step": "mark dialog",
+    "text": "标记为已处理\n确认「VT-K 快到期待处理」已处理？\n到期日期 2241-03-07 不变时，之后各天不再提醒。合同续签后请修改到期日期，会按新日期重新提醒。\n取消标记已处理"
+  },
+  {
+    "step": "after mark",
+    "row": "VT-K 快到期待处理\t辛方咨询\t王敏\t2241-03-07\t已处理\t撤销",
+    "deco": "none",
+    "api": "handled"
+  },
+  {
+    "step": "undo dialog",
+    "text": "撤销已处理\n撤销后「VT-K 快到期待处理」按当前到期日期 2241-03-07 恢复提醒。\n取消撤销"
+  },
+  {
+    "step": "after undo",
+    "row": "VT-K 快到期待处理\t辛方咨询\t王敏\t2241-03-07\t快到期（还剩 3 天）\t标记已处理",
+    "api": "due_soon"
+  },
+  {
+    "step": "after re-mark",
+    "row": "VT-K 快到期待处理\t辛方咨询\t王敏\t2241-03-07\t已处理\t撤销",
+    "api": "handled"
+  },
+  {
+    "step": "edit H (handled) due -> 2241-03-05",
+    "r": {
+      "hintHandled": true,
+      "formText": [
+        "修改到期日期或提前提醒天数后，提醒按新值重新计算；本合同当前为“已处理”，修改到期日期后视为新的提醒周期，“已处理”会清除。今天 09:00 之后的修改从明天的清单起生效。",
+        "提醒预览：从 2241-03-01 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 已处理。"
+      ],
+      "preview": "提醒预览：从 2241-03-04 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 快到期（还剩 1 天）。",
+      "after": {
+        "due": "2241-03-05",
+        "handled": false,
+        "status": "due_soon",
+        "statusText": "快到期（还剩 1 天）"
+      }
+    }
+  },
+  {
+    "step": "edit P (handled) due -> 2241-06-12",
+    "r": {
+      "hintHandled": true,
+      "formText": [
+        "修改到期日期或提前提醒天数后，提醒按新值重新计算；本合同当前为“已处理”，修改到期日期后视为新的提醒周期，“已处理”会清除。今天 09:00 之后的修改从明天的清单起生效。",
+        "提醒预览：从 2241-02-22 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 已处理。"
+      ],
+      "preview": "提醒预览：从 2241-06-12 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 未到提醒期。",
+      "after": {
+        "due": "2241-06-12",
+        "handled": false,
+        "status": "not_due",
+        "statusText": "未到提醒期"
+      }
+    }
+  },
+  {
+    "step": "edit R due -> 2241-02-27",
+    "r": {
+      "hintHandled": true,
+      "formText": [
+        "提醒预览：从 2241-04-22 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 未到提醒期。"
+      ],
+      "preview": "提醒预览：从 2241-02-26 起每天进入提醒清单，直到标记已处理。按今天（2241-03-04）计算，状态为 已过期（已过 5 天）。",
+      "after": {
+        "due": "2241-02-27",
+        "handled": false,
+        "status": "overdue",
+        "statusText": "已过期（已过 5 天）"
+      }
+    }
+  },
+  {
+    "step": "D1 list after edits (should be unchanged)",
+    "items": [
+      [
+        26,
+        "已过期（已过 30 天）",
+        false
+      ],
+      [
+        25,
+        "已过期（已过 1 天）",
+        false
+      ],
+      [
+        24,
+        "快到期（还剩 0 天）",
+        false
+      ],
+      [
+        29,
+        "快到期（还剩 3 天）",
+        true
+      ],
+      [
+        22,
+        "快到期（还剩 5 天）",
+        false
+      ]
+    ]
+  },
+  {
+    "step": "D1 messages end",
+    "count": 1
+  }
+]
