@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登记合同 - 合同到期提醒</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="chrome"></div>
+<main id="main">
+  <nav class="sub crumb" aria-label="路径"><a href="/contracts.html">合同列表</a> / <span id="crumb">登记合同</span></nav>
+  <form class="card form" id="form" novalidate>
+    <h1 id="title">登记合同</h1>
+    <div id="topErr"></div>
+    <div id="editTip"></div>
+    <div class="field">
+      <label for="name"><span class="req" aria-hidden="true">*</span>合同名称</label>
+      <input id="name" name="name" placeholder="例如：办公楼租赁合同" aria-describedby="name-msg name-hint" required>
+      <div class="msg" id="name-msg"></div>
+      <div class="hint" id="name-hint">最多 100 字</div>
+    </div>
+    <div class="field">
+      <label for="counterparty"><span class="req" aria-hidden="true">*</span>对方单位</label>
+      <input id="counterparty" name="counterparty" placeholder="例如：上海华茂置业有限公司" aria-describedby="counterparty-msg counterparty-hint" required>
+      <div class="msg" id="counterparty-msg"></div>
+      <div class="hint" id="counterparty-hint">最多 100 字</div>
+    </div>
+    <div class="field">
+      <label for="owner"><span class="req" aria-hidden="true">*</span>负责人</label>
+      <input id="owner" name="owner" placeholder="填写姓名，例如：王敏" aria-describedby="owner-msg owner-hint" required>
+      <div class="msg" id="owner-msg"></div>
+      <div class="hint" id="owner-hint">最多 20 字；只用于显示和群消息，不关联账号</div>
+    </div>
+    <div class="field">
+      <label for="dueDate"><span class="req" aria-hidden="true">*</span>到期日期</label>
+      <input id="dueDate" name="dueDate" type="date" class="short" aria-describedby="dueDate-msg dueDate-hint" required>
+      <div class="msg" id="dueDate-msg"></div>
+      <div class="hint" id="dueDate-hint">到期日期当天算“快到期（还剩 0 天）”，次日起算“已过期”</div>
+    </div>
+    <div class="field">
+      <label for="remindDays"><span class="req" aria-hidden="true">*</span>提前多少天提醒</label>
+      <input id="remindDays" name="remindDays" type="number" min="0" max="365" step="1" inputmode="numeric" class="short" placeholder="例如：30" aria-describedby="remindDays-msg remindDays-hint" required>
+      <div class="msg" id="remindDays-msg"></div>
+      <div class="hint" id="remindDays-hint">填 0–365 的整数；填 0 时只在到期当天及之后提醒</div>
+    </div>
+    <div id="preview" class="alert info" role="status" aria-label="提醒预览" hidden></div>
+    <div class="row form-actions">
+      <button class="btn primary" id="save" type="submit">保存</button>
+      <a class="btn" id="cancel" href="/contracts.html">取消</a>
+    </div>
+  </form>
+</main>
+<footer>合同到期提醒 · 内部系统</footer>
+<div class="mask" id="mask" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<script src="/common.js"></script>
+<script src="/contract-form.js"></script>
+</body>
+</html>

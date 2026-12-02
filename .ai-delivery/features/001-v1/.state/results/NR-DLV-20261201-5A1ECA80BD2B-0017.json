@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按批准的编码计划实现合同到期提醒 V1（Fastify+PostgreSQL 单服务：四个页面、合同接口、每日 09:00 原子生成清单、企业微信占用—发送—确认与当天每 10 分钟重试、启动恢复、测试钩子），AC1–AC11 全部有测试覆盖。本会话实际运行：lint、typecheck、build 通过（各约 1–2 秒）；单元测试 50/50 通过（约 0.6 秒）；集成测试 37/37 通过（约 6.8 秒，真实 dev PostgreSQL 与 dev 企业微信群机器人）；端到端 8/8 通过（对本机服务、仓库全新克隆与空 HOME，约 13 秒含 npm ci，连续两次可重复）。未运行：Dockerfile 镜像构建（本环境无 Docker）、对测试环境 HTTPS 地址与 test 群机器人的端到端用例（由平台第 8 步执行）；群里的实际显示需人工在测试群核对（RK2）。",
+  "asks": [],
+  "outputs": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "eslint.config.js",
+    "vitest.config.ts",
+    "vitest.integration.config.ts",
+    ".gitignore",
+    ".dockerignore",
+    "Dockerfile",
+    "README.md",
+    "migrations/001_init.sql",
+    "src",
+    "public",
+    "test",
+    "e2e",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md",
+    ".ai-delivery/features/001-v1/reports/screenshots"
+  ]
+}

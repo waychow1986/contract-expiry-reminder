@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "web",
+      "description": "合同到期提醒：页面、JSON 接口与每天的自动检查和企业微信群消息发送（同一进程）",
+      "build": { "context": ".", "file": "Dockerfile" },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "testIdentities": [],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "app-error",
+        "kind": "structured",
+        "field": "level",
+        "values": [ "error", "fatal" ],
+        "messageField": "msg",
+        "severity": "high"
+      },
+      {
+        "name": "wecom-send-failed",
+        "kind": "structured",
+        "field": "event",
+        "values": [ "wecom_send_failed" ],
+        "messageField": "msg",
+        "severity": "medium",
+        "threshold": { "windowMinutes": 60, "count": 3 }
+      },
+      {
+        "name": "wecom-send-uncertain",
+        "kind": "structured",
+        "field": "event",
+        "values": [ "wecom_send_uncertain" ],
+        "messageField": "msg",
+        "severity": "medium"
+      },
+      {
+        "name": "daily-send-abandoned",
+        "kind": "structured",
+        "field": "event",
+        "values": [ "daily_send_abandoned" ],
+        "messageField": "msg",
+        "severity": "high"
+      }
+    ]
+  }
+}

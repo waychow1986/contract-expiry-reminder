@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>合同详情 - 合同到期提醒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <div class="sub" style="margin-bottom:8px"><a id="back">合同列表</a> / 合同详情</div>
+  <div class="card">
+    <div class="row" style="margin-bottom:16px"><h1 id="nm"></h1><span id="tg"></span><span class="spacer"></span><span id="acts"></span></div>
+    <dl class="kv" id="kv"></dl>
+  </div>
+  <div class="card"><h2>提醒计算</h2><div id="calc"></div></div>
+</main>
+<div class="mask" id="mask"></div><div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+chrome('contracts');
+document.getElementById('back').href=link('contracts.html');
+var c=byId(param('id')||1);
+function render(){
+  var k=status(c).k;
+  document.getElementById('nm').textContent=c.name;document.getElementById('tg').innerHTML=tag(c);
+  document.getElementById('acts').innerHTML=
+    ((k==='soon'||k==='overdue')?'<button class="btn primary" onclick="mark()">标记已处理</button> ':'')+
+    (k==='handled'?'<button class="btn" onclick="undo()">撤销已处理 </button>'+tbd('R6')+' ':'')+
+    '<a class="btn" href="'+link('contract-form.html?id='+c.id)+'">修改</a> <button class="btn danger" onclick="del()">删除</button>';
+  document.getElementById('kv').innerHTML='<dt>合同名称</dt><dd>'+esc(c.name)+'</dd><dt>对方单位</dt><dd>'+esc(c.party)+'</dd><dt>负责人</dt><dd>'+esc(c.owner)+'</dd><dt>到期日期</dt><dd>'+c.due+'</dd><dt>提前提醒天数</dt><dd>'+c.days+' 天</dd>';
+  var start=addDays(c.due,-c.days), msg;
+  if(k==='handled') msg='已对到期日期 '+c.due+' 标记为“已处理”，之后不再提醒。合同续签后修改到期日期，会按新日期重新提醒。';
+  else if(k==='normal') msg='将从 <b>'+start+'</b> 起每天进入提醒清单（还有 '+dd(start,TODAY)+' 天）。';
+  else msg='自 <b>'+start+'</b> 起每天进入提醒清单，今天在清单中；标记已处理前每天都会提醒。';
+  document.getElementById('calc').innerHTML='<p>提醒开始日期 = 到期日期 '+c.due+' − 提前 '+c.days+' 天 = <b>'+start+'</b></p><p>'+msg+'</p>';
+}
+function mark(){confirmBox('标记为已处理','确认「'+esc(c.name)+'」已处理？到期日期不变时之后不再提醒。'+tbd('R7'),'标记已处理',false,function(){c.handled=true;render();toast('已标记为已处理')})}
+function undo(){confirmBox('撤销已处理','撤销后按当前到期日期 '+c.due+' 恢复提醒。','撤销',false,function(){c.handled=false;render();toast('已撤销')})}
+function del(){confirmBox('删除合同 '+tbd('R5'),'确定删除「'+esc(c.name)+'」？删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。','删除',true,function(){location.href=link('contracts.html')})}
+render();
+</script>
+</body></html>

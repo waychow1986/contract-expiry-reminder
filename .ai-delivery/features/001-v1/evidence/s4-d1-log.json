@@ -1,0 +1,283 @@
+[
+  {
+    "step": "set clock D1 08:59:00",
+    "r": {
+      "status": 200,
+      "body": {
+        "now": "2241-03-04T08:59:00+08:00",
+        "today": "2241-03-04"
+      }
+    }
+  },
+  {
+    "step": "create A",
+    "status": 201,
+    "c": {
+      "id": 22,
+      "due": "2241-03-09",
+      "n": 5,
+      "status": "due_soon",
+      "statusText": "快到期（还剩 5 天）"
+    }
+  },
+  {
+    "step": "create B",
+    "status": 201,
+    "c": {
+      "id": 23,
+      "due": "2241-03-10",
+      "n": 5,
+      "status": "not_due",
+      "statusText": "未到提醒期"
+    }
+  },
+  {
+    "step": "create C",
+    "status": 201,
+    "c": {
+      "id": 24,
+      "due": "2241-03-04",
+      "n": 3,
+      "status": "due_soon",
+      "statusText": "快到期（还剩 0 天）"
+    }
+  },
+  {
+    "step": "create E",
+    "status": 201,
+    "c": {
+      "id": 25,
+      "due": "2241-03-03",
+      "n": 0,
+      "status": "overdue",
+      "statusText": "已过期（已过 1 天）"
+    }
+  },
+  {
+    "step": "create F",
+    "status": 201,
+    "c": {
+      "id": 26,
+      "due": "2241-02-02",
+      "n": 10,
+      "status": "overdue",
+      "statusText": "已过期（已过 30 天）"
+    }
+  },
+  {
+    "step": "create G",
+    "status": 201,
+    "c": {
+      "id": 27,
+      "due": "2241-03-05",
+      "n": 0,
+      "status": "not_due",
+      "statusText": "未到提醒期"
+    }
+  },
+  {
+    "step": "create H",
+    "status": 201,
+    "c": {
+      "id": 28,
+      "due": "2241-03-02",
+      "n": 1,
+      "status": "overdue",
+      "statusText": "已过期（已过 2 天）"
+    }
+  },
+  {
+    "step": "create K",
+    "status": 201,
+    "c": {
+      "id": 29,
+      "due": "2241-03-07",
+      "n": 5,
+      "status": "due_soon",
+      "statusText": "快到期（还剩 3 天）"
+    }
+  },
+  {
+    "step": "create P",
+    "status": 201,
+    "c": {
+      "id": 30,
+      "due": "2241-02-22",
+      "n": 0,
+      "status": "overdue",
+      "statusText": "已过期（已过 10 天）"
+    }
+  },
+  {
+    "step": "create R",
+    "status": 201,
+    "c": {
+      "id": 31,
+      "due": "2241-04-23",
+      "n": 1,
+      "status": "not_due",
+      "statusText": "未到提醒期"
+    }
+  },
+  {
+    "step": "create X",
+    "status": 201,
+    "c": {
+      "id": 32,
+      "due": "2241-03-06",
+      "n": 10,
+      "status": "due_soon",
+      "statusText": "快到期（还剩 2 天）"
+    }
+  },
+  {
+    "step": "mark handled H",
+    "r": "handled"
+  },
+  {
+    "step": "mark handled P",
+    "r": "handled"
+  },
+  {
+    "step": "deleted X via UI",
+    "api": 404
+  },
+  {
+    "step": "tick at 08:59",
+    "run": null,
+    "delivery": "pending_check"
+  },
+  {
+    "step": "set clock D1 09:00:00",
+    "r": {
+      "now": "2241-03-04T09:00:00+08:00",
+      "today": "2241-03-04"
+    }
+  },
+  {
+    "step": "auto generated after (s)",
+    "secs": 24.066,
+    "today": {
+      "date": "2241-03-04",
+      "weekday": "周四",
+      "checkTime": "09:00",
+      "totalContracts": 10,
+      "run": {
+        "generatedAt": "2241-03-04T09:00:00+08:00",
+        "counts": {
+          "total": 5,
+          "overdue": 2,
+          "dueSoon": 3
+        },
+        "items": [
+          {
+            "contractId": 26,
+            "name": "VT-F 过期三十天合同",
+            "counterparty": "戊方置业",
+            "owner": "李娜",
+            "dueDate": "2241-02-02",
+            "category": "overdue",
+            "days": 30,
+            "statusText": "已过期（已过 30 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 25,
+            "name": "VT-E 过期一天合同",
+            "counterparty": "丁方律所",
+            "owner": "王敏",
+            "dueDate": "2241-03-03",
+            "category": "overdue",
+            "days": 1,
+            "statusText": "已过期（已过 1 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 24,
+            "name": "VT-C 当天到期合同",
+            "counterparty": "丙方物业",
+            "owner": "张伟",
+            "dueDate": "2241-03-04",
+            "category": "due_soon",
+            "days": 0,
+            "statusText": "快到期（还剩 0 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 29,
+            "name": "VT-K 快到期待处理",
+            "counterparty": "辛方咨询",
+            "owner": "王敏",
+            "dueDate": "2241-03-07",
+            "category": "due_soon",
+            "days": 3,
+            "statusText": "快到期（还剩 3 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 22,
+            "name": "VT-A 边界内合同",
+            "counterparty": "甲方科技",
+            "owner": "王敏",
+            "dueDate": "2241-03-09",
+            "category": "due_soon",
+            "days": 5,
+            "statusText": "快到期（还剩 5 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          }
+        ]
+      },
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2241-03-04T09:00:00+08:00",
+        "sentCount": 5,
+        "attemptCount": 1,
+        "lastAttemptAt": "2241-03-04T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "step": "page text",
+    "text": "今日提醒清单\n2241-03-04（周四）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\n✅\n已发送到企业微信群\n09:00:00 已发送今日清单（5 份合同）。今天不会再重复发送，即使系统重启。\n5\n今日提醒\n2\n已过期\n3\n快到期\n10\n已登记合同\n清单（5 份）\n清单生成于 09:00:00 · 已过期在前，快到期按剩余天数排列\n合同名称\t对方单位\t负责人\t到期日期\t状态\t操作\nVT-F 过期三十天合同\t戊方置业\t李娜\t2241-02-02\t已过期（已过 30 天）\t标记已处理\nVT-E 过期一天合同\t丁方律所\t王敏\t2241-03-03\t已过期（已过 1 天）\t标记已处理\nVT-C 当天到期合同\t丙方物业\t张伟\t2241-03-04\t快到期（还剩 0 天）\t标记已处理\nVT-K 快到期待处理\t辛方咨询\t王敏\t2241-03-07\t快到期（还剩 3 天）\t标记已处理\nVT-A 边界内合同\t甲方科技\t王敏\t2241-03-09\t快到期（还剩 5 天）\t标记已处理\n标记已处理后，该条今天仍保留在清单中并划线显示，可撤销；到期日期不变时之后各天不再提醒。",
+    "banner": "sent"
+  },
+  {
+    "step": "390 hscroll",
+    "h": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "step": "messages",
+    "msgs": {
+      "messages": [
+        {
+          "id": 10,
+          "attemptNo": 1,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            22,
+            24,
+            25,
+            26,
+            29
+          ],
+          "body": "## 📅 合同到期提醒 · 2241-03-04\n今日共 5 份合同需要处理：已过期 2 份，快到期 3 份\n**已过期（2）**\n• **VT-F 过期三十天合同**｜戊方置业｜负责人：李娜｜到期：2241-02-02｜<font color=\"warning\">已过期（已过 30 天）</font>\n• **VT-E 过期一天合同**｜丁方律所｜负责人：王敏｜到期：2241-03-03｜<font color=\"warning\">已过期（已过 1 天）</font>\n**快到期（3）**\n• **VT-C 当天到期合同**｜丙方物业｜负责人：张伟｜到期：2241-03-04｜<font color=\"comment\">快到期（还剩 0 天）</font>\n• **VT-K 快到期待处理**｜辛方咨询｜负责人：王敏｜到期：2241-03-07｜<font color=\"comment\">快到期（还剩 3 天）</font>\n• **VT-A 边界内合同**｜甲方科技｜负责人：王敏｜到期：2241-03-09｜<font color=\"comment\">快到期（还剩 5 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        }
+      ]
+    }
+  }
+]

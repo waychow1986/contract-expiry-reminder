@@ -1,0 +1,25 @@
+{
+  "date": "2243-06-13",
+  "weekday": "周二",
+  "checkTime": "09:00",
+  "totalContracts": 1,
+  "run": {
+    "generatedAt": "2243-06-13T09:00:00+08:00",
+    "counts": {
+      "total": 0,
+      "overdue": 0,
+      "dueSoon": 0
+    },
+    "items": []
+  },
+  "delivery": {
+    "status": "no_reminders",
+    "sentAt": null,
+    "sentCount": 0,
+    "attemptCount": 0,
+    "lastAttemptAt": null,
+    "failureReason": null,
+    "failureReasonText": null,
+    "nextRetryAt": null
+  }
+}

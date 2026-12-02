@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日提醒 - 合同到期提醒</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="chrome"></div>
+<main id="main">
+  <div class="row page-head">
+    <div>
+      <h1>今日提醒清单</h1>
+      <div class="sub" id="headSub">&nbsp;</div>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn primary" href="/contract-form.html">+ 登记合同</a>
+  </div>
+  <div id="send" class="send skeleton" role="status" aria-label="发送状态" aria-live="polite"><div class="d">正在加载今日发送状态…</div></div>
+  <div class="stats" id="stats"></div>
+  <div class="card" id="listCard"><div class="loading">加载中…</div></div>
+</main>
+<footer>合同到期提醒 · 内部系统 · 群机器人地址仅在服务端配置，页面不显示</footer>
+<div class="mask" id="mask" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<script src="/common.js"></script>
+<script src="/index.js"></script>
+</body>
+</html>

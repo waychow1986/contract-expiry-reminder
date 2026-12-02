@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>补充规则 - 合同到期提醒原型</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <h1>原型里出现、意图没有的规则（第 2 轮）</h1>
+  <div class="sub" style="margin-bottom:16px">以下规则意图中没有，原型按推荐做法画出；产品负责人在第 2 轮回复“全部按推荐”，均已确定。页面上以绿框“已定 R#”标出。</div>
+  <div class="card"><table><thead><tr><th style="width:60px">编号</th><th>规则（原型中的推荐做法）</th><th style="width:80px">状态</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="card"><h2>原型页面</h2><ul style="margin:0;padding-left:18px">
+    <li><a id="l1">今日提醒</a>：场景条可切换 已发送 / 发送失败 / 09:00 前 / 今日无提醒 / 数据很多 / 还没有合同</li>
+    <li><a id="l2">合同列表</a>：搜索、状态筛选、分页、查看 / 修改 / 删除 / 标记已处理</li>
+    <li><a id="l3">登记合同</a>、<a id="l4">修改合同</a>：必填校验、天数校验、过去日期提示、重复提示、提醒预览</li>
+    <li><a id="l5">合同详情</a>、<a id="l6">群消息样例</a></li></ul></div>
+</main>
+<script src="app.js"></script>
+<script>
+chrome('rules');
+document.getElementById('tb').innerHTML=Object.keys(RULES).map(function(k){return '<tr><td>'+k+'</td><td>'+esc(RULES[k].replace('（已定：全部按推荐，第 2 轮）',''))+'</td><td><span class="tbd" style="margin:0">已定（第 2 轮）</span></td></tr>'}).join('');
+[['l1','index.html'],['l2','contracts.html'],['l3','contract-form.html'],['l4','contract-form.html?id=1'],['l5','contract-detail.html?id=3'],['l6','wecom-message.html']].forEach(function(x){document.getElementById(x[0]).href=link(x[1])});
+</script>
+</body></html>

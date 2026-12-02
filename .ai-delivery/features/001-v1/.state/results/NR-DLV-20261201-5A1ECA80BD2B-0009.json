@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按意图第 2 版与已批准原型第 2 轮（R1–R14 全部按推荐）写出产品规格：32 条功能需求、数据与错误规则、安全要求、AC1–AC11 覆盖表、11 个观感检查点、8 条规格假设与范围外边界，无需提问。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/001-v1/spec.md"]
+}

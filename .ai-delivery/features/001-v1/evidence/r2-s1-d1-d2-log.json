@@ -1,0 +1,600 @@
+[
+  {
+    "t": "2026-12-01T18:10:11.751Z",
+    "step": "clock",
+    "data": {
+      "now": "2242-05-10T08:59:00+08:00",
+      "today": "2242-05-10"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.757Z",
+    "step": "fault none",
+    "data": {
+      "mode": "none"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.765Z",
+    "step": "create R2-A 合同",
+    "data": {
+      "status": 201,
+      "id": 64,
+      "statusText": "快到期（还剩 2 天）"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.772Z",
+    "step": "create R2-F 合同",
+    "data": {
+      "status": 201,
+      "id": 65,
+      "statusText": "已过期（已过 10 天）"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.778Z",
+    "step": "create R2-B 合同",
+    "data": {
+      "status": 201,
+      "id": 66,
+      "statusText": "未到提醒期"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.784Z",
+    "step": "create R2-C 合同",
+    "data": {
+      "status": 201,
+      "id": 67,
+      "statusText": "快到期（还剩 0 天）"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.791Z",
+    "step": "create R2-H 合同",
+    "data": {
+      "status": 201,
+      "id": 68,
+      "statusText": "已过期（已过 9 天）"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.796Z",
+    "step": "create R2-K 合同",
+    "data": {
+      "status": 201,
+      "id": 69,
+      "statusText": "快到期（还剩 3 天）"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.802Z",
+    "step": "mark H",
+    "data": {
+      "status": 200
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.807Z",
+    "step": "fault unreachable",
+    "data": {
+      "mode": "unreachable"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.811Z",
+    "step": "today 08:59",
+    "data": {
+      "status": "pending_check",
+      "sentAt": null,
+      "sentCount": 0,
+      "attemptCount": 0,
+      "lastAttemptAt": null,
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:11.816Z",
+    "step": "clock 09:00",
+    "data": {
+      "now": "2242-05-10T09:00:00+08:00",
+      "today": "2242-05-10"
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:33.882Z",
+    "step": "auto after 09:00 (no manual tick)",
+    "data": {
+      "waitedMs": 22066,
+      "run": {
+        "generatedAt": "2242-05-10T09:00:00+08:00",
+        "counts": {
+          "total": 4,
+          "overdue": 1,
+          "dueSoon": 3
+        },
+        "items": [
+          {
+            "contractId": 65,
+            "name": "R2-F 合同",
+            "counterparty": "R2-乙方",
+            "owner": "李雷",
+            "dueDate": "2242-04-30",
+            "category": "overdue",
+            "days": 10,
+            "statusText": "已过期（已过 10 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 67,
+            "name": "R2-C 合同",
+            "counterparty": "R2-丁方",
+            "owner": "王敏",
+            "dueDate": "2242-05-10",
+            "category": "due_soon",
+            "days": 0,
+            "statusText": "快到期（还剩 0 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 64,
+            "name": "R2-A 合同",
+            "counterparty": "R2-甲方",
+            "owner": "王敏",
+            "dueDate": "2242-05-12",
+            "category": "due_soon",
+            "days": 2,
+            "statusText": "快到期（还剩 2 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 69,
+            "name": "R2-K 合同",
+            "counterparty": "R2-己方",
+            "owner": "钱七",
+            "dueDate": "2242-05-13",
+            "category": "due_soon",
+            "days": 3,
+            "statusText": "快到期（还剩 3 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          }
+        ]
+      },
+      "delivery": {
+        "status": "retrying",
+        "sentAt": null,
+        "sentCount": 0,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-10T09:00:00+08:00",
+        "failureReason": "UNREACHABLE",
+        "failureReasonText": "群机器人地址暂时无法访问",
+        "nextRetryAt": "2242-05-10T09:10:00+08:00"
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:35.622Z",
+    "step": "page d1-failed 1440",
+    "data": {
+      "dataSendStatus": "retrying",
+      "banner": "❌\n发送失败，等待自动重试\n今日清单（4 份合同）尚未发到企业微信群。最近一次尝试 09:00:00，失败原因：群机器人地址暂时无法访问。\n下次自动重试：09:10（每 10 分钟一次，持续到今天 23:59）。已尝试 1 次。无需人工操作；同一份合同当天只会成功发送一次。",
+      "rows": [
+        "R2-F 合同\tR2-乙方\t李雷\t2242-04-30\t已过期（已过 10 天）\t标记已处理",
+        "R2-C 合同\tR2-丁方\t王敏\t2242-05-10\t快到期（还剩 0 天）\t标记已处理",
+        "R2-A 合同\tR2-甲方\t王敏\t2242-05-12\t快到期（还剩 2 天）\t标记已处理",
+        "R2-K 合同\tR2-己方\t钱七\t2242-05-13\t快到期（还剩 3 天）\t标记已处理"
+      ],
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:37.312Z",
+    "step": "page d1-failed 390",
+    "data": {
+      "dataSendStatus": "retrying",
+      "banner": "❌\n发送失败，等待自动重试\n今日清单（4 份合同）尚未发到企业微信群。最近一次尝试 09:00:00，失败原因：群机器人地址暂时无法访问。\n下次自动重试：09:10（每 10 分钟一次，持续到今天 23:59）。已尝试 1 次。无需人工操作；同一份合同当天只会成功发送一次。",
+      "rows": [
+        "R2-F 合同\nR2-乙方\n李雷\n2242-04-30\n已过期（已过 10 天）\n标记已处理",
+        "R2-C 合同\nR2-丁方\n王敏\n2242-05-10\n快到期（还剩 0 天）\n标记已处理",
+        "R2-A 合同\nR2-甲方\n王敏\n2242-05-12\n快到期（还剩 2 天）\n标记已处理",
+        "R2-K 合同\nR2-己方\n钱七\n2242-05-13\n快到期（还剩 3 天）\n标记已处理"
+      ],
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:37.322Z",
+    "step": "mark C during failure",
+    "data": {
+      "status": 200
+    }
+  },
+  {
+    "t": "2026-12-01T18:10:37.327Z",
+    "step": "clock 09:05",
+    "data": {
+      "now": "2242-05-10T09:05:00+08:00",
+      "today": "2242-05-10"
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:17.395Z",
+    "step": "today 09:05 after 40s",
+    "data": {
+      "status": "retrying",
+      "sentAt": null,
+      "sentCount": 0,
+      "attemptCount": 1,
+      "lastAttemptAt": "2242-05-10T09:00:00+08:00",
+      "failureReason": "UNREACHABLE",
+      "failureReasonText": "群机器人地址暂时无法访问",
+      "nextRetryAt": "2242-05-10T09:10:00+08:00"
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:17.401Z",
+    "step": "fault none",
+    "data": {
+      "mode": "none"
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:17.406Z",
+    "step": "clock 09:10:05",
+    "data": {
+      "now": "2242-05-10T09:10:05+08:00",
+      "today": "2242-05-10"
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:33.469Z",
+    "step": "auto retry",
+    "data": {
+      "waitedMs": 16063,
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-10T09:10:05+08:00",
+        "sentCount": 3,
+        "attemptCount": 2,
+        "lastAttemptAt": "2242-05-10T09:10:05+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:33.473Z",
+    "step": "messages after retry",
+    "data": {
+      "messages": [
+        {
+          "id": 23,
+          "attemptNo": 1,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "failed",
+          "errorCode": "UNREACHABLE",
+          "wecomErrcode": null,
+          "contractIds": [],
+          "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-C 合同**｜R2-丁方｜负责人：王敏｜到期：2242-05-10｜<font color=\"comment\">快到期（还剩 0 天）</font>\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        },
+        {
+          "id": 24,
+          "attemptNo": 2,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            64,
+            65,
+            69
+          ],
+          "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:35.147Z",
+    "step": "page d1-recovered 1440",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:10:05 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\tR2-乙方\t李雷\t2242-04-30\t已过期（已过 10 天）\t标记已处理",
+        "R2-C 合同\tR2-丁方\t王敏\t2242-05-10\t已处理\t撤销",
+        "R2-A 合同\tR2-甲方\t王敏\t2242-05-12\t快到期（还剩 2 天）\t标记已处理",
+        "R2-K 合同\tR2-己方\t钱七\t2242-05-13\t快到期（还剩 3 天）\t标记已处理"
+      ],
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:36.838Z",
+    "step": "page d1-recovered 390",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:10:05 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\nR2-乙方\n李雷\n2242-04-30\n已过期（已过 10 天）\n标记已处理",
+        "R2-C 合同\nR2-丁方\n王敏\n2242-05-10\n已处理\n撤销",
+        "R2-A 合同\nR2-甲方\n王敏\n2242-05-12\n快到期（还剩 2 天）\n标记已处理",
+        "R2-K 合同\nR2-己方\n钱七\n2242-05-13\n快到期（还剩 3 天）\n标记已处理"
+      ],
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:36.852Z",
+    "step": "manual tick",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-10T09:10:05+08:00",
+      "sentCount": 3,
+      "attemptCount": 2,
+      "lastAttemptAt": "2242-05-10T09:10:05+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:11:36.854Z",
+    "step": "exit",
+    "data": 202
+  },
+  {
+    "t": "2026-12-01T18:11:49.978Z",
+    "step": "restart observed",
+    "data": {
+      "nonOkProbes": 63,
+      "ms": 13124
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:30.038Z",
+    "step": "tick after restart",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-10T09:10:05+08:00",
+      "sentCount": 3,
+      "attemptCount": 2,
+      "lastAttemptAt": "2242-05-10T09:10:05+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:30.043Z",
+    "step": "messages after rerun+restart",
+    "data": {
+      "messages": [
+        {
+          "id": 23,
+          "attemptNo": 1,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "failed",
+          "errorCode": "UNREACHABLE",
+          "wecomErrcode": null,
+          "contractIds": [],
+          "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-C 合同**｜R2-丁方｜负责人：王敏｜到期：2242-05-10｜<font color=\"comment\">快到期（还剩 0 天）</font>\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        },
+        {
+          "id": 24,
+          "attemptNo": 2,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            64,
+            65,
+            69
+          ],
+          "body": "## 📅 合同到期提醒 · 2242-05-10\n今日共 4 份合同需要处理：已过期 1 份，快到期 3 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 10 天）</font>\n**快到期（3）**\n• **R2-A 合同**｜R2-甲方｜负责人：王敏｜到期：2242-05-12｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 3 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:31.758Z",
+    "step": "page d1-after-restart 1440",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:10:05 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\tR2-乙方\t李雷\t2242-04-30\t已过期（已过 10 天）\t标记已处理",
+        "R2-C 合同\tR2-丁方\t王敏\t2242-05-10\t已处理\t撤销",
+        "R2-A 合同\tR2-甲方\t王敏\t2242-05-12\t快到期（还剩 2 天）\t标记已处理",
+        "R2-K 合同\tR2-己方\t钱七\t2242-05-13\t快到期（还剩 3 天）\t标记已处理"
+      ],
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:33.469Z",
+    "step": "page d1-after-restart 390",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:10:05 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\nR2-乙方\n李雷\n2242-04-30\n已过期（已过 10 天）\n标记已处理",
+        "R2-C 合同\nR2-丁方\n王敏\n2242-05-10\n已处理\n撤销",
+        "R2-A 合同\nR2-甲方\n王敏\n2242-05-12\n快到期（还剩 2 天）\n标记已处理",
+        "R2-K 合同\nR2-己方\n钱七\n2242-05-13\n快到期（还剩 3 天）\n标记已处理"
+      ],
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:33.480Z",
+    "step": "mark A at D1",
+    "data": {
+      "status": 200
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:33.486Z",
+    "step": "clock D2 09:00",
+    "data": {
+      "now": "2242-05-11T09:00:00+08:00",
+      "today": "2242-05-11"
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:51.540Z",
+    "step": "D2 auto",
+    "data": {
+      "waitedMs": 18054,
+      "run": {
+        "generatedAt": "2242-05-11T09:00:00+08:00",
+        "counts": {
+          "total": 3,
+          "overdue": 1,
+          "dueSoon": 2
+        },
+        "items": [
+          {
+            "contractId": 65,
+            "name": "R2-F 合同",
+            "counterparty": "R2-乙方",
+            "owner": "李雷",
+            "dueDate": "2242-04-30",
+            "category": "overdue",
+            "days": 11,
+            "statusText": "已过期（已过 11 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 69,
+            "name": "R2-K 合同",
+            "counterparty": "R2-己方",
+            "owner": "钱七",
+            "dueDate": "2242-05-13",
+            "category": "due_soon",
+            "days": 2,
+            "statusText": "快到期（还剩 2 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          },
+          {
+            "contractId": 66,
+            "name": "R2-B 合同",
+            "counterparty": "R2-丙方",
+            "owner": "韩梅",
+            "dueDate": "2242-05-16",
+            "category": "due_soon",
+            "days": 5,
+            "statusText": "快到期（还剩 5 天）",
+            "handledNow": false,
+            "canMarkHandled": true
+          }
+        ]
+      },
+      "delivery": {
+        "status": "sent",
+        "sentAt": "2242-05-11T09:00:00+08:00",
+        "sentCount": 3,
+        "attemptCount": 1,
+        "lastAttemptAt": "2242-05-11T09:00:00+08:00",
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:51.543Z",
+    "step": "D2 messages",
+    "data": {
+      "messages": [
+        {
+          "id": 25,
+          "attemptNo": 1,
+          "partNo": 1,
+          "partTotal": 1,
+          "status": "sent",
+          "errorCode": null,
+          "wecomErrcode": 0,
+          "contractIds": [
+            65,
+            66,
+            69
+          ],
+          "body": "## 📅 合同到期提醒 · 2242-05-11\n今日共 3 份合同需要处理：已过期 1 份，快到期 2 份\n**已过期（1）**\n• **R2-F 合同**｜R2-乙方｜负责人：李雷｜到期：2242-04-30｜<font color=\"warning\">已过期（已过 11 天）</font>\n**快到期（2）**\n• **R2-K 合同**｜R2-己方｜负责人：钱七｜到期：2242-05-13｜<font color=\"comment\">快到期（还剩 2 天）</font>\n• **R2-B 合同**｜R2-丙方｜负责人：韩梅｜到期：2242-05-16｜<font color=\"comment\">快到期（还剩 5 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:53.215Z",
+    "step": "page d2-sent 1440",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:00:00 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\tR2-乙方\t李雷\t2242-04-30\t已过期（已过 11 天）\t标记已处理",
+        "R2-K 合同\tR2-己方\t钱七\t2242-05-13\t快到期（还剩 2 天）\t标记已处理",
+        "R2-B 合同\tR2-丙方\t韩梅\t2242-05-16\t快到期（还剩 5 天）\t标记已处理"
+      ],
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:54.900Z",
+    "step": "page d2-sent 390",
+    "data": {
+      "dataSendStatus": "sent",
+      "banner": "✅\n已发送到企业微信群\n09:00:00 已发送今日清单（3 份合同）。今天不会再重复发送，即使系统重启。",
+      "rows": [
+        "R2-F 合同\nR2-乙方\n李雷\n2242-04-30\n已过期（已过 11 天）\n标记已处理",
+        "R2-K 合同\nR2-己方\n钱七\n2242-05-13\n快到期（还剩 2 天）\n标记已处理",
+        "R2-B 合同\nR2-丙方\n韩梅\n2242-05-16\n快到期（还剩 5 天）\n标记已处理"
+      ],
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:12:54.902Z",
+    "step": "leaks",
+    "data": []
+  }
+]

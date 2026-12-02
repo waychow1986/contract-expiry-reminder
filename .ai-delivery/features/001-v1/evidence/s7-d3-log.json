@@ -1,0 +1,154 @@
+[
+  {
+    "step": "fault unreachable",
+    "r": {
+      "mode": "unreachable"
+    }
+  },
+  {
+    "step": "set clock D3 09:00:00",
+    "r": {
+      "now": "2241-03-06T09:00:00+08:00",
+      "today": "2241-03-06"
+    }
+  },
+  {
+    "step": "D3 auto generated (s)",
+    "secs": 6.022,
+    "counts": {
+      "total": 8,
+      "overdue": 6,
+      "dueSoon": 2
+    },
+    "items": [
+      [
+        26,
+        "已过期（已过 32 天）"
+      ],
+      [
+        31,
+        "已过期（已过 7 天）"
+      ],
+      [
+        25,
+        "已过期（已过 3 天）"
+      ],
+      [
+        24,
+        "已过期（已过 2 天）"
+      ],
+      [
+        27,
+        "已过期（已过 1 天）"
+      ],
+      [
+        28,
+        "已过期（已过 1 天）"
+      ],
+      [
+        22,
+        "快到期（还剩 3 天）"
+      ],
+      [
+        23,
+        "快到期（还剩 4 天）"
+      ]
+    ],
+    "delivery": {
+      "status": "retrying",
+      "sentAt": null,
+      "sentCount": 0,
+      "attemptCount": 1,
+      "lastAttemptAt": "2241-03-06T09:00:00+08:00",
+      "failureReason": "UNREACHABLE",
+      "failureReasonText": "群机器人地址暂时无法访问",
+      "nextRetryAt": "2241-03-06T09:10:00+08:00"
+    }
+  },
+  {
+    "step": "banner failed",
+    "attr": "retrying",
+    "text": "❌\n发送失败，等待自动重试\n今日清单（8 份合同）尚未发到企业微信群。最近一次尝试 09:00:00，失败原因：群机器人地址暂时无法访问。\n下次自动重试：09:10（每 10 分钟一次，持续到今天 23:59）。已尝试 1 次。无需人工操作；同一份合同当天只会成功发送一次。"
+  },
+  {
+    "step": "390 hscroll",
+    "h": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "step": "leak check (page + all responses)",
+    "leak": {
+      "keyInHtml": false,
+      "hostInHtml": false,
+      "keyInResponses": false,
+      "hostInResponses": false,
+      "webhookWord": false,
+      "keyLen": 48
+    }
+  },
+  {
+    "step": "at 09:05 after 40s",
+    "status": "retrying",
+    "attemptCount": 1
+  },
+  {
+    "step": "A handled from list",
+    "st": "handled"
+  },
+  {
+    "step": "fault none",
+    "r": {
+      "mode": "none"
+    }
+  },
+  {
+    "step": "after recovery (s)",
+    "secs": 15.048,
+    "delivery": {
+      "status": "sent",
+      "sentAt": "2241-03-06T09:10:05+08:00",
+      "sentCount": 7,
+      "attemptCount": 2,
+      "lastAttemptAt": "2241-03-06T09:10:05+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "step": "banner recovered",
+    "text": "✅\n已发送到企业微信群\n09:10:05 已发送今日清单（7 份合同）。今天不会再重复发送，即使系统重启。"
+  },
+  {
+    "step": "messages",
+    "after_extra_tick": "sent",
+    "msgs": [
+      {
+        "attemptNo": 1,
+        "status": "failed",
+        "errorCode": "UNREACHABLE",
+        "wecomErrcode": null,
+        "contractIds": [],
+        "body": "## 📅 合同到期提醒 · 2241-03-06\n今日共 8 份合同需要处理：已过期 6 份，快到期 2 份\n**已过期（6）**\n• **VT-F 过期三十天合同**｜戊方置业｜负责人：李娜｜到期：2241-02-02｜<font color=\"warning\">已过期（已过 32 天）</font>\n• **VT-R 未到期改过期**｜癸方保洁｜负责人：赵六｜到期：2241-02-27｜<font color=\"warning\">已过期（已过 7 天）</font>\n• **VT-E 过期一天合同**｜丁方律所｜负责人：王敏｜到期：2241-03-03｜<font color=\"warning\">已过期（已过 3 天）</font>\n• **VT-C 当天到期合同**｜丙方物业｜负责人：张伟｜到期：2241-03-04｜<font color=\"warning\">已过期（已过 2 天）</font>\n• **VT-G 零天明天到期**｜己方印务｜负责人：赵六｜到期：2241-03-05｜<font color=\"warning\">已过期（已过 1 天）</font>\n• **VT-H 已处理过期合同**｜庚方服务｜负责人：张伟｜到期：2241-03-05｜<font color=\"warning\">已过期（已过 1 天）</font>\n**快到期（2）**\n• **VT-A 边界内合同**｜甲方科技｜负责人：王敏｜到期：2241-03-09｜<font color=\"comment\">快到期（还剩 3 天）</font>\n• **VT-B 边界外合同**｜乙方科技｜负责人：李娜｜到期：2241-03-10｜<font color=\"comment\">快到期（还剩 4 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+      },
+      {
+        "attemptNo": 2,
+        "status": "sent",
+        "errorCode": null,
+        "wecomErrcode": 0,
+        "contractIds": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31
+        ],
+        "body": "## 📅 合同到期提醒 · 2241-03-06\n今日共 8 份合同需要处理：已过期 6 份，快到期 2 份\n**已过期（6）**\n• **VT-F 过期三十天合同**｜戊方置业｜负责人：李娜｜到期：2241-02-02｜<font color=\"warning\">已过期（已过 32 天）</font>\n• **VT-R 未到期改过期**｜癸方保洁｜负责人：赵六｜到期：2241-02-27｜<font color=\"warning\">已过期（已过 7 天）</font>\n• **VT-E 过期一天合同**｜丁方律所｜负责人：王敏｜到期：2241-03-03｜<font color=\"warning\">已过期（已过 3 天）</font>\n• **VT-C 当天到期合同**｜丙方物业｜负责人：张伟｜到期：2241-03-04｜<font color=\"warning\">已过期（已过 2 天）</font>\n• **VT-G 零天明天到期**｜己方印务｜负责人：赵六｜到期：2241-03-05｜<font color=\"warning\">已过期（已过 1 天）</font>\n• **VT-H 已处理过期合同**｜庚方服务｜负责人：张伟｜到期：2241-03-05｜<font color=\"warning\">已过期（已过 1 天）</font>\n**快到期（2）**\n• **VT-B 边界外合同**｜乙方科技｜负责人：李娜｜到期：2241-03-10｜<font color=\"comment\">快到期（还剩 4 天）</font>\n> 处理完成后请在“合同到期提醒”系统中标记为已处理。"
+      }
+    ]
+  }
+]

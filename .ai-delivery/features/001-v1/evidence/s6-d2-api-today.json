@@ -1,0 +1,122 @@
+{
+  "date": "2241-03-05",
+  "weekday": "周五",
+  "checkTime": "09:00",
+  "totalContracts": 10,
+  "run": {
+    "generatedAt": "2241-03-05T09:00:00+08:00",
+    "counts": {
+      "total": 8,
+      "overdue": 4,
+      "dueSoon": 4
+    },
+    "items": [
+      {
+        "contractId": 26,
+        "name": "VT-F 过期三十天合同",
+        "counterparty": "戊方置业",
+        "owner": "李娜",
+        "dueDate": "2241-02-02",
+        "category": "overdue",
+        "days": 31,
+        "statusText": "已过期（已过 31 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 31,
+        "name": "VT-R 未到期改过期",
+        "counterparty": "癸方保洁",
+        "owner": "赵六",
+        "dueDate": "2241-02-27",
+        "category": "overdue",
+        "days": 6,
+        "statusText": "已过期（已过 6 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 25,
+        "name": "VT-E 过期一天合同",
+        "counterparty": "丁方律所",
+        "owner": "王敏",
+        "dueDate": "2241-03-03",
+        "category": "overdue",
+        "days": 2,
+        "statusText": "已过期（已过 2 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 24,
+        "name": "VT-C 当天到期合同",
+        "counterparty": "丙方物业",
+        "owner": "张伟",
+        "dueDate": "2241-03-04",
+        "category": "overdue",
+        "days": 1,
+        "statusText": "已过期（已过 1 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 27,
+        "name": "VT-G 零天明天到期",
+        "counterparty": "己方印务",
+        "owner": "赵六",
+        "dueDate": "2241-03-05",
+        "category": "due_soon",
+        "days": 0,
+        "statusText": "快到期（还剩 0 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 28,
+        "name": "VT-H 已处理过期合同",
+        "counterparty": "庚方服务",
+        "owner": "张伟",
+        "dueDate": "2241-03-05",
+        "category": "due_soon",
+        "days": 0,
+        "statusText": "快到期（还剩 0 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 22,
+        "name": "VT-A 边界内合同",
+        "counterparty": "甲方科技",
+        "owner": "王敏",
+        "dueDate": "2241-03-09",
+        "category": "due_soon",
+        "days": 4,
+        "statusText": "快到期（还剩 4 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      },
+      {
+        "contractId": 23,
+        "name": "VT-B 边界外合同",
+        "counterparty": "乙方科技",
+        "owner": "李娜",
+        "dueDate": "2241-03-10",
+        "category": "due_soon",
+        "days": 5,
+        "statusText": "快到期（还剩 5 天）",
+        "handledNow": false,
+        "canMarkHandled": true
+      }
+    ]
+  },
+  "delivery": {
+    "status": "sent",
+    "sentAt": "2241-03-05T09:00:00+08:00",
+    "sentCount": 8,
+    "attemptCount": 1,
+    "lastAttemptAt": "2241-03-05T09:00:00+08:00",
+    "failureReason": null,
+    "failureReasonText": null,
+    "nextRetryAt": null
+  }
+}

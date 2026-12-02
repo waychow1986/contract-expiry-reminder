@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>登记合同 - 合同到期提醒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <div class="sub" style="margin-bottom:8px"><a id="back">合同列表</a> / <span id="crumb">登记合同</span></div>
+  <div class="card form">
+    <h1 id="title" style="margin-bottom:16px">登记合同</h1>
+    <div id="topErr"></div>
+    <div id="editTip"></div>
+    <div class="field"><label><span class="req">*</span>合同名称</label><input id="name" maxlength="100" placeholder="例如：办公楼租赁合同"><div class="msg">请填写合同名称</div><div class="hint">最多 100 字 <span id="t2a"></span></div></div>
+    <div class="field"><label><span class="req">*</span>对方单位</label><input id="party" maxlength="100" placeholder="例如：上海华茂置业有限公司"><div class="msg">请填写对方单位</div><div class="hint">最多 100 字</div></div>
+    <div class="field"><label><span class="req">*</span>负责人</label><input id="owner" maxlength="20" placeholder="填写姓名，例如：王敏"><div class="msg">请填写负责人</div><div class="hint">最多 20 字；只用于显示和群消息，不关联账号</div></div>
+    <div class="field"><label><span class="req">*</span>到期日期</label><input id="due" type="date" style="width:220px"><div class="msg">请选择到期日期</div><div class="hint" id="dueHint">到期日期当天算“快到期（还剩 0 天）”，次日起算“已过期”</div></div>
+    <div class="field"><label><span class="req">*</span>提前多少天提醒</label><input id="days" type="number" min="0" max="365" style="width:220px" placeholder="例如：30"><div class="msg" id="daysMsg">请填写提前提醒天数</div><div class="hint">填 0–365 的整数 <span id="t1"></span>；填 0 时只在到期当天及之后提醒</div></div>
+    <div id="preview" class="alert info" style="display:none"></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="save">保存</button><a class="btn" id="cancel">取消</a></div>
+  </div>
+  <div class="card form sub">
+    原型演示提示：直接点“保存”可看到必填项缺失的提示；到期日期选早于今天可看到提示 <span id="t3"></span>；合同名称填“办公楼租赁合同”、对方单位填“上海华茂置业有限公司”可看到重复提示 <span id="t4"></span>。
+  </div>
+</main>
+<div class="mask" id="mask"></div><div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+chrome('contracts');
+['back','cancel'].forEach(function(i){document.getElementById(i).href=link('contracts.html')});
+document.getElementById('t1').innerHTML=tbd('R1');document.getElementById('t2a').innerHTML=tbd('R2');
+document.getElementById('t3').innerHTML=tbd('R3');document.getElementById('t4').innerHTML=tbd('R4');
+var id=param('id'), F=['name','party','owner','due','days'], LBL={name:'合同名称',party:'对方单位',owner:'负责人',due:'到期日期',days:'提前提醒天数'};
+var dupConfirmed=false;
+if(id){
+  var c=byId(id);
+  document.getElementById('title').textContent='修改合同';document.getElementById('crumb').textContent='修改合同';document.title='修改合同 - 合同到期提醒';
+  F.forEach(function(k){document.getElementById(k).value=c[k]});
+  document.getElementById('editTip').innerHTML='<div class="alert warn">修改到期日期或提前提醒天数后，提醒按新值重新计算'+(c.handled?'；本合同当前为“已处理”，修改到期日期后视为新的提醒周期，“已处理”会清除':'')+'。'+tbd('R9')+' 今天 09:00 之后的修改从明天的清单起生效。</div>';
+}
+function v(k){return document.getElementById(k).value.trim()}
+function preview(){
+  var p=document.getElementById('preview'), due=v('due'), days=v('days');
+  document.getElementById('dueHint').innerHTML='到期日期当天算“快到期（还剩 0 天）”，次日起算“已过期”';
+  if(due && due<TODAY) document.getElementById('dueHint').innerHTML='<span style="color:#d46b08">⚠ 到期日期早于今天，保存后该合同立即为“已过期”。</span> '+tbd('R3');
+  if(!due||days===''||!/^\d+$/.test(days)){p.style.display='none';return}
+  var t={due:due,days:+days,handled:false}, s=status(t);
+  p.style.display='block';
+  p.innerHTML='提醒预览：从 <b>'+addDays(due,-days)+'</b> 起每天进入提醒清单，直到标记已处理。按今天（'+TODAY+'）计算，状态为 '+tag(t)+'。';
+}
+F.forEach(function(k){document.getElementById(k).oninput=function(){this.classList.remove('err');document.getElementById('topErr').innerHTML='';dupConfirmed=false;preview()}});
+preview();
+document.getElementById('save').onclick=function(){
+  var miss=[];
+  F.forEach(function(k){var e=document.getElementById(k);if(!v(k)){e.classList.add('err');miss.push(LBL[k])}});
+  var d=v('days');
+  if(d!==''&&(!/^\d+$/.test(d)||+d>365)){document.getElementById('days').classList.add('err');document.getElementById('daysMsg').textContent='请填写 0–365 的整数';}
+  else document.getElementById('daysMsg').textContent='请填写提前提醒天数';
+  if(miss.length){document.getElementById('topErr').innerHTML='<div class="alert error">不能保存：缺少 '+miss.join('、')+'。</div>';return}
+  if(document.getElementById('days').classList.contains('err')){document.getElementById('topErr').innerHTML='<div class="alert error">不能保存：提前提醒天数需为 0–365 的整数。'+tbd('R1')+'</div>';return}
+  var dup=CONTRACTS.filter(function(c){return c.id!=id&&c.name===v('name')&&c.party===v('party')})[0];
+  if(dup&&!dupConfirmed){dupConfirmed=true;document.getElementById('topErr').innerHTML='<div class="alert warn">已有同名合同「'+esc(dup.name)+'」（'+esc(dup.party)+'，到期 '+dup.due+'），可能重复登记。确认无误请再次点击“保存”。'+tbd('R4')+'</div>';return}
+  location.href=link('contracts.html?saved=1');
+};
+</script>
+</body></html>

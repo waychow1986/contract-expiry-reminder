@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>今日提醒 - 合同到期提醒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <div class="row" style="margin-bottom:16px">
+    <div><h1>今日提醒清单</h1><div class="sub">2026-12-01（周二）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同</div></div>
+    <span class="spacer"></span>
+    <a class="btn primary" id="addBtn" href="contract-form.html">+ 登记合同</a>
+  </div>
+  <div id="send"></div>
+  <div class="stats" id="stats"></div>
+  <div class="card" id="listCard"></div>
+</main>
+<footer>合同到期提醒 · 内部系统 · 群机器人地址仅在服务端配置，页面不显示</footer>
+<div class="mask" id="mask"></div><div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+chrome('index');
+document.getElementById('addBtn').href=link('contract-form.html');
+var list=todayList();
+var nOver=list.filter(function(c){return status(c).k==='overdue'}).length;
+var handledToday={};
+
+function renderSend(){
+  var h, n=list.length, el=document.getElementById('send');
+  if(SCN==='nocontract'||SCN==='empty'){
+    h='<div class="send none"><div class="ic">ℹ️</div><div><div class="t">今日无提醒，未发送群消息 '+tbd('R11')+'</div><div class="d">09:00:03 已完成今日检查，没有快到期或已过期的合同，按约定当天不发群消息。</div></div></div>';
+  }else if(SCN==='before'){
+    h='<div class="send wait"><div class="ic">⏳</div><div><div class="t">待检查 '+tbd('R11')+'</div><div class="d">今日检查将在 09:00 自动执行，执行后生成清单并发到企业微信群。若 09:00 时系统未运行，恢复后当天会补做一次检查。</div></div></div>';
+  }else if(SCN==='fail'){
+    h='<div class="send fail"><div class="ic">❌</div><div><div class="t">发送失败，等待自动重试 '+tbd('R10')+tbd('R11')+'</div><div class="d">今日清单（'+n+' 份合同）尚未发到企业微信群。最近一次尝试 09:30:05，失败原因：群机器人地址暂时无法访问。<br>下次自动重试：09:40（每 10 分钟一次，持续到今天 23:59）。已尝试 4 次。无需人工操作；同一份合同当天只会成功发送一次。</div></div></div>';
+  }else{
+    h='<div class="send ok"><div class="ic">✅</div><div><div class="t">已发送到企业微信群</div><div class="d">09:00:12 已发送今日清单（'+n+' 份合同）。今天不会再重复发送，即使系统重启。<a href="'+link('wecom-message.html')+'">查看群消息样例 ›</a></div></div></div>';
+  }
+  el.innerHTML=h;
+}
+function renderStats(){
+  var all=CONTRACTS.length, soon=list.length-nOver;
+  document.getElementById('stats').innerHTML=
+    '<div class="stat"><div class="n">'+(SCN==='before'?'—':list.length)+'</div><div class="l">今日提醒</div></div>'+
+    '<div class="stat red"><div class="n">'+(SCN==='before'?'—':nOver)+'</div><div class="l">已过期</div></div>'+
+    '<div class="stat orange"><div class="n">'+(SCN==='before'?'—':soon)+'</div><div class="l">快到期</div></div>'+
+    '<div class="stat"><div class="n">'+all+'</div><div class="l">已登记合同</div></div>';
+}
+function renderList(){
+  var el=document.getElementById('listCard');
+  if(SCN==='nocontract'){el.innerHTML='<div class="empty"><div class="big">📄</div><div>还没有登记任何合同</div><div style="margin-top:12px"><a class="btn primary" href="'+link('contract-form.html')+'">登记第一份合同</a></div></div>';return}
+  if(SCN==='before'){el.innerHTML='<div class="empty"><div class="big">⏳</div><div>今日清单将在 09:00 自动生成</div></div>';return}
+  if(!list.length){el.innerHTML='<div class="empty"><div class="big">🎉</div><div>今天没有快到期或已过期的合同</div><div class="sub">共 '+CONTRACTS.length+' 份合同，均未到提醒期或已处理。<a href="'+link('contracts.html')+'">查看合同列表</a></div></div>';return}
+  var rows=list.map(function(c){
+    var done=handledToday[c.id];
+    return '<tr class="'+(done?'done':'')+'"><td><a class="name" href="'+link('contract-detail.html?id='+c.id)+'">'+esc(c.name)+'</a></td><td>'+esc(c.party)+'</td><td>'+esc(c.owner)+'</td><td>'+c.due+'</td><td>'+
+      (done?'<span class="tag handled">已处理</span>':tag(c))+'</td><td>'+
+      (done?'<button class="link" onclick="undo('+c.id+')">撤销</button>':'<button class="btn sm" onclick="mark('+c.id+')">标记已处理</button>')+'</td></tr>';
+  }).join('');
+  el.innerHTML='<div class="row" style="margin-bottom:8px"><h2 style="margin:0">清单（'+list.length+' 份）'+tbd('R13')+'</h2><span class="spacer"></span><span class="sub">清单生成于 09:00:03 '+tbd('R9')+'</span></div>'+
+    '<table><thead><tr><th>合同名称</th><th>对方单位</th><th>负责人</th><th>到期日期</th><th>状态</th><th>操作 '+tbd('R7')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (list.length>20?'<div class="pager"><span>共 '+list.length+' 条，今日清单在一页内全部显示</span></div>':'');
+}
+function mark(id){
+  var c=byId(id);
+  confirmBox('标记为已处理','确认「'+esc(c.name)+'」已处理？<br><span class="sub">到期日期 '+c.due+' 不变时，之后各天不再提醒。合同续签后请修改到期日期，会按新日期重新提醒。</span>','标记已处理',false,function(){
+    handledToday[id]=1;renderList();toast('已标记为已处理（该条今天仍保留在清单中显示）');
+  });
+}
+function undo(id){delete handledToday[id];renderList();toast('已撤销“已处理”，按当前到期日期恢复提醒')}
+renderSend();renderStats();renderList();
+// R8：当天标记后保留显示；R6：可撤销（已定，第 2 轮）
+document.getElementById('listCard').insertAdjacentHTML('afterend','<div class="sub">标记已处理后该条保留在今日清单并划线显示 '+tbd('R8')+'，可撤销 '+tbd('R6')+'</div>');
+</script>
+</body></html>

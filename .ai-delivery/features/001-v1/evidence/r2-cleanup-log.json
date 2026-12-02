@@ -1,0 +1,141 @@
+[
+  {
+    "t": "2026-12-01T18:21:43.320Z",
+    "step": "tick",
+    "data": {
+      "status": "sent",
+      "sentAt": "2242-05-15T09:00:00+08:00",
+      "sentCount": 3,
+      "attemptCount": 1,
+      "lastAttemptAt": "2242-05-15T09:00:00+08:00",
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "t": "2026-12-01T18:21:43.327Z",
+    "step": "2242-05-15 after long restart",
+    "data": [
+      {
+        "id": 29,
+        "attemptNo": 1,
+        "status": "sent",
+        "wecomErrcode": 0,
+        "contractIds": [
+          65,
+          66,
+          69
+        ]
+      }
+    ]
+  },
+  {
+    "t": "2026-12-01T18:21:43.334Z",
+    "step": "delete A",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.343Z",
+    "step": "delete F",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.349Z",
+    "step": "delete B",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.353Z",
+    "step": "delete C",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.358Z",
+    "step": "delete H",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.362Z",
+    "step": "delete K",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.368Z",
+    "step": "delete run 2242-05-10",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.373Z",
+    "step": "delete run 2242-05-11",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.378Z",
+    "step": "delete run 2242-05-12",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.382Z",
+    "step": "delete run 2242-05-13",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.386Z",
+    "step": "delete run 2242-05-14",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.390Z",
+    "step": "delete run 2242-05-15",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.398Z",
+    "step": "fault none",
+    "data": {
+      "mode": "none"
+    }
+  },
+  {
+    "t": "2026-12-01T18:21:43.402Z",
+    "step": "clock delete",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:21:43.404Z",
+    "step": "clock",
+    "data": {
+      "now": "2026-12-02T02:21:43+08:00",
+      "today": "2026-12-02",
+      "weekday": "周三",
+      "checkTime": "09:00"
+    }
+  },
+  {
+    "t": "2026-12-01T18:21:43.409Z",
+    "step": "contracts",
+    "data": 0
+  },
+  {
+    "t": "2026-12-01T18:21:43.412Z",
+    "step": "today",
+    "data": {
+      "date": "2026-12-02",
+      "weekday": "周三",
+      "checkTime": "09:00",
+      "totalContracts": 0,
+      "run": null,
+      "delivery": {
+        "status": "pending_check",
+        "sentAt": null,
+        "sentCount": 0,
+        "attemptCount": 0,
+        "lastAttemptAt": null,
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "step": "click 登记合同 from 今日提醒",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "save all empty",
+    "alert": [
+      "不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。"
+    ],
+    "invalid": [
+      "name",
+      "counterparty",
+      "owner",
+      "dueDate",
+      "remindDays"
+    ]
+  },
+  {
+    "step": "name=spaces, owner empty",
+    "alert": [
+      "不能保存：缺少 合同名称、负责人。"
+    ],
+    "invalid": [
+      "name",
+      "owner"
+    ],
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "dueDate missing",
+    "alert": [
+      "不能保存：缺少 到期日期。"
+    ],
+    "invalid": [
+      "dueDate"
+    ]
+  },
+  {
+    "step": "days missing",
+    "alert": [
+      "不能保存：缺少 提前提醒天数。"
+    ],
+    "invalid": [
+      "remindDays"
+    ]
+  },
+  {
+    "step": "days=-1",
+    "alert": [
+      "不能保存：提前提醒天数需为 0–365 的整数。"
+    ],
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "days=366",
+    "alert": [
+      "不能保存：提前提醒天数需为 0–365 的整数。"
+    ],
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "days=1.5",
+    "alert": [
+      "不能保存：提前提醒天数需为 0–365 的整数。"
+    ],
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "typed name101 owner21 (not saved)",
+    "nameLen": 100,
+    "ownerLen": 20,
+    "maxlength": "100"
+  },
+  {
+    "step": "preview",
+    "preview": "提醒预览：从 2026-12-11 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 未到提醒期。"
+  },
+  {
+    "step": "save valid",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html",
+    "toast": [
+      "合同已保存"
+    ]
+  },
+  {
+    "step": "list",
+    "rows": "合同名称\t对方单位\t负责人\t到期日期 ↑\t提前提醒\t状态\t操作\nVT-AC1 合同甲\tVT-对方A 有限公司\t王敏\t2027-01-10\t30 天\t未到提醒期\t查看修改删除"
+  },
+  {
+    "step": "past date warning",
+    "body": "合同列表 / 登记合同\n登记合同\n*合同名称\n最多 100 字\n*对方单位\n最多 100 字\n*负责人\n最多 20 字；只用于显示和群消息，不关联账号\n*到期日期\n⚠ 到期日期早于今天，保存后该合同立即为“已过期”。\n*提前多少天提醒\n填 0–365 的整数；填 0 时只在到期当天及之后提醒\n提醒预览：从 2026-11-20 起每天进入提醒清单，直到标记已处理。按今天（2026-12-02）计算，状态为 已过期（已过 12 天）。\n保存\n取消"
+  },
+  {
+    "step": "save past date",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+  },
+  {
+    "step": "save name100 owner20 days365",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+  },
+  {
+    "step": "dup 1st save",
+    "alert": [
+      "已有同名合同「VT-AC1 合同甲」（VT-对方A 有限公司，到期 2027-01-10），可能重复登记。确认无误请再次点击“保存”。"
+    ],
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html"
+  },
+  {
+    "step": "dup 2nd save",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+  },
+  {
+    "step": "list final",
+    "rows": "合同名称\t对方单位\t负责人\t到期日期 ↑\t提前提醒\t状态\t操作\nVT-AC1 过期合同乙\tVT-对方B\t李娜\t2026-11-20\t0 天\t已过期（已过 12 天）\t查看修改标记已处理删除\nVT-AC1 合同甲\tVT-对方A 有限公司\t王敏\t2027-01-10\t30 天\t未到提醒期\t查看修改删除\nVT-AC1 合同甲\tVT-对方A 有限公司\t张伟\t2027-02-10\t10 天\t未到提醒期\t查看修改删除\n名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名\tVT-对方C\t人人人人人人人人人人人人人人人人人人人人\t2027-12-31\t365 天\t未到提醒期\t查看修改删除",
+    "count": "共 4 份"
+  },
+  {
+    "step": "GET /api/contracts",
+    "api": {
+      "total": 4,
+      "page": 1,
+      "pageSize": 20,
+      "items": [
+        {
+          "id": 19,
+          "name": "VT-AC1 过期合同乙",
+          "counterparty": "VT-对方B",
+          "owner": "李娜",
+          "dueDate": "2026-11-20",
+          "remindDays": 0,
+          "remindStartDate": "2026-11-20",
+          "handled": false,
+          "handledAt": null,
+          "status": "overdue",
+          "daysLeft": null,
+          "daysOverdue": 12,
+          "statusText": "已过期（已过 12 天）",
+          "createdAt": "2026-12-02T01:48:49+08:00",
+          "updatedAt": "2026-12-02T01:48:49+08:00"
+        },
+        {
+          "id": 18,
+          "name": "VT-AC1 合同甲",
+          "counterparty": "VT-对方A 有限公司",
+          "owner": "王敏",
+          "dueDate": "2027-01-10",
+          "remindDays": 30,
+          "remindStartDate": "2026-12-11",
+          "handled": false,
+          "handledAt": null,
+          "status": "not_due",
+          "daysLeft": null,
+          "daysOverdue": null,
+          "statusText": "未到提醒期",
+          "createdAt": "2026-12-02T01:48:45+08:00",
+          "updatedAt": "2026-12-02T01:48:45+08:00"
+        },
+        {
+          "id": 21,
+          "name": "VT-AC1 合同甲",
+          "counterparty": "VT-对方A 有限公司",
+          "owner": "张伟",
+          "dueDate": "2027-02-10",
+          "remindDays": 10,
+          "remindStartDate": "2027-01-31",
+          "handled": false,
+          "handledAt": null,
+          "status": "not_due",
+          "daysLeft": null,
+          "daysOverdue": null,
+          "statusText": "未到提醒期",
+          "createdAt": "2026-12-02T01:48:55+08:00",
+          "updatedAt": "2026-12-02T01:48:55+08:00"
+        },
+        {
+          "id": 20,
+          "name": "名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名",
+          "counterparty": "VT-对方C",
+          "owner": "人人人人人人人人人人人人人人人人人人人人",
+          "dueDate": "2027-12-31",
+          "remindDays": 365,
+          "remindStartDate": "2026-12-31",
+          "handled": false,
+          "handledAt": null,
+          "status": "not_due",
+          "daysLeft": null,
+          "daysOverdue": null,
+          "statusText": "未到提醒期",
+          "createdAt": "2026-12-02T01:48:52+08:00",
+          "updatedAt": "2026-12-02T01:48:52+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "requests": [
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"\",\"counterparty\":\"\",\"owner\":\"\",\"dueDate\":\"\",\"remindDays\":\"\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。\",\"fields\":[{\"field\":\"name\",\"code\":\"REQUIRED\"},{\"field\":\"counterparty\",\"code\":\"REQUIRED\"},{\"field\":\"owner\",\"code\":\"REQUIRED\"},{\"field\":\"dueDate\",\"code\":\"REQUIRED\"},{\"field\":\"remindDays\",\"code\":\"REQUIRED\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"   \",\"counterparty\":\"VT-对方A\",\"owner\":\"\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"30\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：缺少 合同名称、负责人。\",\"fields\":[{\"field\":\"name\",\"code\":\"REQUIRED\"},{\"field\":\"owner\",\"code\":\"REQUIRED\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A\",\"owner\":\"王敏\",\"dueDate\":\"\",\"remindDays\":\"30\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：缺少 到期日期。\",\"fields\":[{\"field\":\"dueDate\",\"code\":\"REQUIRED\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A\",\"owner\":\"王敏\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：缺少 提前提醒天数。\",\"fields\":[{\"field\":\"remindDays\",\"code\":\"REQUIRED\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A\",\"owner\":\"王敏\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"-1\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：提前提醒天数需为 0–365 的整数。\",\"fields\":[{\"field\":\"remindDays\",\"code\":\"INVALID_DAYS\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A\",\"owner\":\"王敏\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"366\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：提前提醒天数需为 0–365 的整数。\",\"fields\":[{\"field\":\"remindDays\",\"code\":\"INVALID_DAYS\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 400,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A\",\"owner\":\"王敏\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"1.5\"}",
+        "body": "{\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"不能保存：提前提醒天数需为 0–365 的整数。\",\"fields\":[{\"field\":\"remindDays\",\"code\":\"INVALID_DAYS\"}]}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 201,
+        "req": "{\"name\":\"  VT-AC1 合同甲  \",\"counterparty\":\"VT-对方A 有限公司\",\"owner\":\"王敏\",\"dueDate\":\"2027-01-10\",\"remindDays\":\"30\"}",
+        "body": null
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 201,
+        "req": "{\"name\":\"VT-AC1 过期合同乙\",\"counterparty\":\"VT-对方B\",\"owner\":\"李娜\",\"dueDate\":\"2026-11-20\",\"remindDays\":\"0\"}",
+        "body": null
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 201,
+        "req": "{\"name\":\"名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名\",\"counterparty\":\"VT-对方C\",\"owner\":\"人人人人人人人人人人人人人人人人人人人人\",\"dueDate\":\"2027-12-31\",\"remindDays\":\"365\"}",
+        "body": null
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 409,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A 有限公司\",\"owner\":\"张伟\",\"dueDate\":\"2027-02-10\",\"remindDays\":\"10\"}",
+        "body": "{\"error\":{\"code\":\"DUPLICATE_SUSPECTED\",\"message\":\"可能重复登记\",\"duplicate\":{\"id\":18,\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A 有限公司\",\"dueDate\":\"2027-01-10\"}}}"
+      },
+      {
+        "m": "POST",
+        "u": "/api/contracts",
+        "s": 201,
+        "req": "{\"name\":\"VT-AC1 合同甲\",\"counterparty\":\"VT-对方A 有限公司\",\"owner\":\"张伟\",\"dueDate\":\"2027-02-10\",\"remindDays\":\"10\",\"confirmDuplicate\":true}",
+        "body": null
+      }
+    ]
+  }
+]

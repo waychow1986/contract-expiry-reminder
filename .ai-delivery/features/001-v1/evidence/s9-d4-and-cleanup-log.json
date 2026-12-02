@@ -1,0 +1,104 @@
+[
+  {
+    "step": "remaining",
+    "list": [
+      [
+        30,
+        "VT-P 已处理改远期",
+        "not_due"
+      ],
+      [
+        46,
+        "VT-<b>粗体</b>*星号*",
+        "not_due"
+      ]
+    ]
+  },
+  {
+    "step": "D4 today",
+    "secs": 3.013,
+    "run": {
+      "generatedAt": "2241-03-07T09:00:00+08:00",
+      "counts": {
+        "total": 0,
+        "overdue": 0,
+        "dueSoon": 0
+      },
+      "items": []
+    },
+    "delivery": {
+      "status": "no_reminders",
+      "sentAt": null,
+      "sentCount": 0,
+      "attemptCount": 0,
+      "lastAttemptAt": null,
+      "failureReason": null,
+      "failureReasonText": null,
+      "nextRetryAt": null
+    }
+  },
+  {
+    "step": "D4 messages",
+    "m": {
+      "messages": []
+    }
+  },
+  {
+    "step": "page 1440",
+    "text": "今日提醒清单\n2241-03-07（周日）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\nℹ️\n今日无提醒，未发送群消息\n09:00:00 已完成今日检查，没有快到期或已过期的合同，按约定当天不发群消息。\n0\n今日提醒\n0\n已过期\n0\n快到期\n2\n已登记合同\n🎉\n今天没有快到期或已过期的合同\n共 2 份合同，均未到提醒期或已处理。查看合同列表",
+    "h": {
+      "sw": 1440,
+      "cw": 1440
+    },
+    "banner": "no_reminders"
+  },
+  {
+    "step": "page 390",
+    "text": "今日提醒清单\n2241-03-07（周日）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\nℹ️\n今日无提醒，未发送群消息\n09:00:00 已完成今日检查，没有快到期或已过期的合同，按约定当天不发群消息。\n0\n今日提醒\n0\n已过期\n0\n快到期\n2\n已登记合同\n🎉\n今天没有快到期或已过期的合同\n共 2 份合同，均未到提醒期或已处理。查看合同列表",
+    "h": {
+      "sw": 390,
+      "cw": 390
+    },
+    "banner": "no_reminders"
+  },
+  {
+    "step": "special chars h1",
+    "h1": "VT-<b>粗体</b>*星号*",
+    "boldEls": 2
+  },
+  {
+    "step": "cleanup run 2241-03-04",
+    "s": 204
+  },
+  {
+    "step": "cleanup run 2241-03-05",
+    "s": 204
+  },
+  {
+    "step": "cleanup run 2241-03-06",
+    "s": 204
+  },
+  {
+    "step": "cleanup run 2241-03-07",
+    "s": 204
+  },
+  {
+    "step": "fault none",
+    "s": 200
+  },
+  {
+    "step": "clock restore",
+    "s": 204
+  },
+  {
+    "step": "after cleanup",
+    "clock": {
+      "now": "2026-12-02T01:57:00+08:00",
+      "today": "2026-12-02",
+      "weekday": "周三",
+      "checkTime": "09:00"
+    },
+    "contracts": 0,
+    "today": "pending_check"
+  }
+]

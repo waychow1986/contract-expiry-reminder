@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto(process.env.AIDH_SERVICE_WEB_URL+'/contract-form.html');await p.waitForTimeout(1000);
+console.log(await p.$$eval('label',a=>a.map(l=>[l.htmlFor,l.textContent])));console.log(await p.$$eval('input',a=>a.map(i=>[i.id,i.type,i.getAttribute('maxlength')])));console.log(await p.$$eval('[role=status],output',a=>a.map(i=>[i.tagName,i.getAttribute('aria-label'),i.hidden])));await b.close();})();

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>群消息样例 - 合同到期提醒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="chrome"></div>
+<main>
+  <h1>企业微信群消息样例</h1>
+  <div class="sub" style="margin-bottom:16px">这是团队企业微信群里看到的效果（示意），不是系统里的页面。内容与当天页面上的提醒清单一致；每天只发一条，当天清单为空时不发。<span id="t12"></span></div>
+  <div class="wx" id="wx"></div>
+  <div class="card" style="margin-top:16px;max-width:560px" id="note"></div>
+</main>
+<script src="app.js"></script>
+<script>
+chrome('wecom');
+document.getElementById('t12').innerHTML=tbd('R12');
+var l=todayList(), over=l.filter(function(c){return status(c).k==='overdue'}), soon=l.filter(function(c){return status(c).k==='soon'});
+function line(c){var s=status(c);return '<div>• <b>'+esc(c.name)+'</b>｜'+esc(c.party)+'｜负责人：'+esc(c.owner)+'｜到期：'+c.due+'｜<span class="'+(s.k==='overdue'?'red':'orange')+'">'+s.t+'</span></div>'}
+if(!l.length){document.getElementById('wx').innerHTML='<div class="gray" style="text-align:center">（当前场景今日清单为空，不发送群消息）</div>'}
+else document.getElementById('wx').innerHTML='<div class="who">合同到期提醒（群机器人） 09:00</div><div class="bubble"><h4>📅 合同到期提醒 · 2026-12-01</h4>'+
+  '<div class="gray">今日共 '+l.length+' 份合同需要处理：已过期 '+over.length+' 份，快到期 '+soon.length+' 份</div>'+
+  (over.length?'<div class="grp red">已过期（'+over.length+'）</div>'+over.map(line).join(''):'')+
+  (soon.length?'<div class="grp orange">快到期（'+soon.length+'）</div>'+soon.map(line).join(''):'')+
+  '<div class="gray" style="margin-top:10px">处理完成后请在“合同到期提醒”系统中标记为已处理。</div></div>';
+document.getElementById('note').innerHTML='<h2>说明</h2><ul style="margin:0;padding-left:18px">'+
+  '<li>不 @ 负责人（负责人是手填姓名，不关联企业微信账号）'+tbd('R12')+'</li>'+
+  '<li>合同很多、超过企业微信单条消息长度时，拆成多条连续发送（标题注明“第 1/2 条”）'+tbd('R12')+'</li>'+
+  '<li>发送失败时当天自动重试，成功前页面显示“发送失败”；同一份合同当天在群里最多出现一次 '+tbd('R10')+'</li>'+
+  '<li>消息中不含系统页面链接（系统仅内网可访问）</li></ul>';
+</script>
+</body></html>

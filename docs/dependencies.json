@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "db",
+      "kind": "postgresql",
+      "purpose": "保存合同、“已处理”标记、每天的提醒清单、每份合同当天的群消息发送记录与发送状态，使系统重启后数据保持不变、同一份合同同一天不重复发送（spec D-5、FR-030，意图 AC8）。服务启动时自动建表。",
+      "recommendation": {
+        "form": "container",
+        "reason": "开源组件，项目没有系统现状记录的客户偏好；由平台以容器运行最简单，一个小型内部系统的数据量很小（2 GiB 足够）。改为客户提供的 PostgreSQL 13 及以上也可以，接入字段相同；需要 TLS 时把 SSLMODE 设为 require。"
+      },
+      "realInstance": { "dev": true, "test": true },
+      "access": {
+        "fields": [
+          { "name": "HOST", "purpose": "数据库地址", "target": true, "example": "<主机名>:<端口>" },
+          { "name": "DATABASE", "purpose": "数据库名", "example": "<数据库名>" },
+          { "name": "USER", "purpose": "登录用户名", "example": "<用户名>" },
+          { "name": "PASSWORD", "purpose": "登录口令", "secret": true },
+          { "name": "SSLMODE", "purpose": "连接是否使用 TLS：disable 或 require", "example": "disable" }
+        ]
+      },
+      "probe": { "path": "scripts/probe/db.sh" },
+      "container": {
+        "image": "postgres:16-alpine",
+        "ports": [ { "name": "pg", "port": 5432 } ],
+        "health": { "port": "pg" },
+        "env": {
+          "POSTGRES_USER": "app",
+          "POSTGRES_DB": "contracts",
+          "POSTGRES_PASSWORD": "{{secret.DB_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [ "DB_PASSWORD" ],
+        "storage": { "path": "/var/lib/postgresql/data", "sizeGi": 2 },
+        "runAs": { "user": 70, "group": 70 },
+        "connection": {
+          "HOST": "{{host}}:{{port.pg}}",
+          "DATABASE": "contracts",
+          "USER": "app",
+          "PASSWORD": "{{secret.DB_PASSWORD}}",
+          "SSLMODE": "disable"
+        }
+      }
+    },
+    {
+      "name": "wecom-robot",
+      "kind": "wecom-group-robot-webhook",
+      "purpose": "把每天的提醒清单以 Markdown 消息发到团队的企业微信群（意图范围第 5 项、AC5、AC8、AC9）。客户提供的群机器人地址形如 https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…：请把其中的主机名与端口（qyapi.weixin.qq.com:443）填入 HOST，把 key= 后面的值填入 KEY。dev 与 test 请各提供一个测试群的机器人（可以是同一个测试群，但不要用正式群）：开发自测、集成测试与端到端用例会真实地向它发消息（宪章“测试与质量”要求对真实测试服务测试）。",
+      "recommendation": {
+        "form": "customer",
+        "reason": "企业微信群机器人由客户在自己的企业微信群中创建，地址由客户提供（需求原文“我们会提供群机器人的地址”），平台无法创建。"
+      },
+      "constraints": {
+        "wecom-group-robot": "必须是企业微信群机器人的 webhook 接口（意图：平台定为企业微信，人的第 2 条消息 Q1）"
+      },
+      "realInstance": { "dev": true, "test": true },
+      "access": {
+        "fields": [
+          { "name": "HOST", "purpose": "企业微信群机器人接口的主机名与端口", "target": true, "example": "<主机名>:<端口>" },
+          { "name": "KEY", "purpose": "群机器人 webhook 地址中的 key（持有它即可向群里发消息）", "secret": true }
+        ]
+      },
+      "probe": { "path": "scripts/probe/wecom-robot.sh" }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "TEST_HOOKS_TOKEN",
+      "purpose": "只在测试环境开启测试钩子（冻结服务端时间、立即执行每日检查、模拟群机器人不可达、读取已发出的群消息、重启服务），供端到端用例与独立核验造出“每天 09:00”“跨日”“发送失败后重试”“系统重启”等需要久等或罕见的状态。请填一个随机长字符串。正式环境不要提供：不提供时这些接口全部不存在。",
+      "environments": [ "test" ],
+      "required": true
+    },
+    {
+      "name": "DAILY_CHECK_TIME",
+      "purpose": "每天自动检查的时间（北京时间，HH:MM），不提供时为 09:00（意图假设 A1“具体时间可在部署配置中调整”）。",
+      "environments": [ "dev", "test" ],
+      "required": false
+    }
+  ]
+}

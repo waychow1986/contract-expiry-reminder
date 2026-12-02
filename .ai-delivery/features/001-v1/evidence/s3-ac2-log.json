@@ -1,0 +1,90 @@
+[
+  {
+    "step": "open edit",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contract-form.html?id=18",
+    "values": {
+      "n": "VT-AC1 合同甲",
+      "c": "VT-对方A 有限公司",
+      "o": "王敏",
+      "d": "2027-01-10",
+      "r": "30"
+    }
+  },
+  {
+    "step": "saved edit",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+  },
+  {
+    "step": "list row after edit",
+    "row": "VT-AC2 合同甲（改）\tVT-对方A2\t赵六\t2027-03-15\t7 天\t未到提醒期\t查看修改删除"
+  },
+  {
+    "step": "detail after edit",
+    "text": "合同列表 / 合同详情\nVT-AC2 合同甲（改）\n未到提醒期\n修改\n删除\n合同名称\nVT-AC2 合同甲（改）\n对方单位\nVT-对方A2\n负责人\n赵六\n到期日期\n2027-03-15\n提前提醒天数\n7 天\n当前状态\n未到提醒期\n登记时间\n2026-12-02 01:48\n最后修改\n2026-12-02 01:49\n提醒计算\n\n提醒开始日期 = 到期日期 2027-03-15 − 提前 7 天 = 2027-03-08\n\n将从 2027-03-08 起每天进入提醒清单（还有 96 天）。"
+  },
+  {
+    "step": "api after edit",
+    "api": {
+      "id": 18,
+      "name": "VT-AC2 合同甲（改）",
+      "counterparty": "VT-对方A2",
+      "owner": "赵六",
+      "dueDate": "2027-03-15",
+      "remindDays": 7,
+      "remindStartDate": "2027-03-08",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-02T01:48:45+08:00",
+      "updatedAt": "2026-12-02T01:49:39+08:00"
+    }
+  },
+  {
+    "step": "delete dialog",
+    "text": "删除合同\n确定删除「VT-AC1 合同甲」（VT-对方A 有限公司）？\n删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。\n取消删除"
+  },
+  {
+    "step": "cancel -> still there",
+    "present": 1
+  },
+  {
+    "step": "after delete",
+    "present": 0,
+    "toast": [
+      "已删除"
+    ],
+    "count": "共 3 份"
+  },
+  {
+    "step": "after reload",
+    "table": "合同名称\t对方单位\t负责人\t到期日期 ↑\t提前提醒\t状态\t操作\nVT-AC1 过期合同乙\tVT-对方B\t李娜\t2026-11-20\t0 天\t已过期（已过 12 天）\t查看修改标记已处理删除\nVT-AC2 合同甲（改）\tVT-对方A2\t赵六\t2027-03-15\t7 天\t未到提醒期\t查看修改删除\n名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名\tVT-对方C\t人人人人人人人人人人人人人人人人人人人人\t2027-12-31\t365 天\t未到提醒期\t查看修改删除"
+  },
+  {
+    "step": "api deleted",
+    "api": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "CONTRACT_NOT_FOUND",
+          "message": "该合同已不存在"
+        }
+      }
+    }
+  },
+  {
+    "step": "detail delete dialog",
+    "text": "删除合同\n确定删除「名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名」（VT-对方C）？\n删除后不再出现在合同列表和之后的提醒清单中，且不可恢复。\n取消删除"
+  },
+  {
+    "step": "after detail delete",
+    "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html",
+    "api": 404
+  },
+  {
+    "step": "open deleted detail",
+    "text": "合同列表 / 合同详情\n🗂️\n该合同已不存在\n可能已被删除。\n返回合同列表"
+  }
+]

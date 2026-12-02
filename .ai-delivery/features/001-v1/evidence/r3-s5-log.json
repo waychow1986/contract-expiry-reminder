@@ -1,0 +1,741 @@
+[
+  {
+    "t": "2026-12-01T18:46:09.036Z",
+    "step": "clock D3 10:00",
+    "data": {
+      "now": "2243-06-12T10:00:00+08:00",
+      "today": "2243-06-12"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:09.121Z",
+    "step": "extra created",
+    "data": [
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ]
+  },
+  {
+    "t": "2026-12-01T18:46:12.070Z",
+    "step": "all",
+    "data": {
+      "count": "共 23 份",
+      "rows": [
+        "R3-F 合同",
+        "R3-R 合同",
+        "R3-E 合同",
+        "R3-C 合同",
+        "R3-G 合同",
+        "R3-H 合同",
+        "R3-K 合同",
+        "R3-A 合同",
+        "R3-B 合同",
+        "R3-S <b>粗</b>*星*_下_",
+        "R3-P 合同",
+        "R3-页 01",
+        "R3-页 02",
+        "R3-页 03",
+        "R3-页 04",
+        "R3-页 05",
+        "R3-页 06",
+        "R3-页 07",
+        "R3-页 08",
+        "R3-页 09"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:12.169Z",
+    "step": "shot r3-s5-list-all-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:13.523Z",
+    "step": "page2",
+    "data": {
+      "count": "共 23 份",
+      "rows": [
+        "R3-页 10",
+        "R3-页 11",
+        "R3-页 12"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?page=2"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:13.573Z",
+    "step": "shot r3-s5-page2-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:14.886Z",
+    "step": "page2 -> filter overdue (back to page 1)",
+    "data": {
+      "count": "共 6 份",
+      "rows": [
+        "R3-F 合同",
+        "R3-R 合同",
+        "R3-E 合同",
+        "R3-C 合同",
+        "R3-G 合同",
+        "R3-H 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?status=overdue"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:14.928Z",
+    "step": "shot r3-s5-filter-overdue-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:16.779Z",
+    "step": "q=\"王敏\"",
+    "data": {
+      "count": "共 3 份",
+      "rows": [
+        "R3-E 合同",
+        "R3-K 合同",
+        "R3-A 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=%E7%8E%8B%E6%95%8F"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:16.822Z",
+    "step": "shot r3-s5-search-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:18.132Z",
+    "step": "q=\"物业\"",
+    "data": {
+      "count": "共 1 份",
+      "rows": [
+        "R3-C 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=%E7%89%A9%E4%B8%9A"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:19.442Z",
+    "step": "q=\"r3-c\"",
+    "data": {
+      "count": "共 1 份",
+      "rows": [
+        "R3-C 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=r3-c"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:20.752Z",
+    "step": "q=\"  甲方  \"",
+    "data": {
+      "count": "共 1 份",
+      "rows": [
+        "R3-A 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=++%E7%94%B2%E6%96%B9++"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:22.061Z",
+    "step": "q=\"_\"",
+    "data": {
+      "count": "共 1 份",
+      "rows": [
+        "R3-S <b>粗</b>*星*_下_"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=_"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:23.372Z",
+    "step": "q=\"%\"",
+    "data": {
+      "count": "共 0 份",
+      "rows": [],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=%25"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:25.088Z",
+    "step": "status=未到提醒期",
+    "data": {
+      "count": "共 13 份",
+      "rows": [
+        "R3-P 合同",
+        "R3-页 01",
+        "R3-页 02",
+        "R3-页 03",
+        "R3-页 04",
+        "R3-页 05",
+        "R3-页 06",
+        "R3-页 07",
+        "R3-页 08",
+        "R3-页 09",
+        "R3-页 10",
+        "R3-页 11",
+        "R3-页 12"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?status=not_due"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:26.398Z",
+    "step": "status=快到期",
+    "data": {
+      "count": "共 2 份",
+      "rows": [
+        "R3-B 合同",
+        "R3-S <b>粗</b>*星*_下_"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?status=due_soon"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:27.708Z",
+    "step": "status=已过期",
+    "data": {
+      "count": "共 6 份",
+      "rows": [
+        "R3-F 合同",
+        "R3-R 合同",
+        "R3-E 合同",
+        "R3-C 合同",
+        "R3-G 合同",
+        "R3-H 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?status=overdue"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:29.017Z",
+    "step": "status=已处理",
+    "data": {
+      "count": "共 2 份",
+      "rows": [
+        "R3-K 合同",
+        "R3-A 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?status=handled"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:30.331Z",
+    "step": "王敏+已过期",
+    "data": {
+      "count": "共 1 份",
+      "rows": [
+        "R3-E 合同"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=%E7%8E%8B%E6%95%8F&status=overdue"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:30.369Z",
+    "step": "shot r3-s5-combined-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:31.703Z",
+    "step": "reset",
+    "data": {
+      "count": "共 23 份",
+      "rows": [
+        "R3-F 合同",
+        "R3-R 合同",
+        "R3-E 合同",
+        "R3-C 合同",
+        "R3-G 合同",
+        "R3-H 合同",
+        "R3-K 合同",
+        "R3-A 合同",
+        "R3-B 合同",
+        "R3-S <b>粗</b>*星*_下_",
+        "R3-P 合同",
+        "R3-页 01",
+        "R3-页 02",
+        "R3-页 03",
+        "R3-页 04",
+        "R3-页 05",
+        "R3-页 06",
+        "R3-页 07",
+        "R3-页 08",
+        "R3-页 09"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:33.012Z",
+    "step": "no match",
+    "data": {
+      "count": "共 0 份",
+      "rows": [],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html?q=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E5%85%B3%E9%94%AE%E5%AD%97XYZ"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:33.013Z",
+    "step": "no match text",
+    "data": "合同列表\n登记、查看、修改、删除合同；修改到期日期或提前提醒天数后按新值重新计算提醒\n+ 登记合同\n全部状态\n未到提醒期\n快到期\n已过期\n已处理\n重置\n共 0 份\n🔍\n没有符合条件的合同\n换个关键字或状态试试，或 清除筛选"
+  },
+  {
+    "t": "2026-12-01T18:46:33.052Z",
+    "step": "shot r3-s5-no-match-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:34.385Z",
+    "step": "after 清除筛选",
+    "data": {
+      "count": "共 23 份",
+      "rows": [
+        "R3-F 合同",
+        "R3-R 合同",
+        "R3-E 合同",
+        "R3-C 合同",
+        "R3-G 合同",
+        "R3-H 合同",
+        "R3-K 合同",
+        "R3-A 合同",
+        "R3-B 合同",
+        "R3-S <b>粗</b>*星*_下_",
+        "R3-P 合同",
+        "R3-页 01",
+        "R3-页 02",
+        "R3-页 03",
+        "R3-页 04",
+        "R3-页 05",
+        "R3-页 06",
+        "R3-页 07",
+        "R3-页 08",
+        "R3-页 09"
+      ],
+      "url": "https://cand-5a1eca80bd2b.eastus2.cloudapp.azure.com/contracts.html"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:36.102Z",
+    "step": "shot r3-s5-list-all-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:36.168Z",
+    "step": "api q=_",
+    "data": [
+      "R3-S <b>粗</b>*星*_下_"
+    ]
+  },
+  {
+    "t": "2026-12-01T18:46:36.171Z",
+    "step": "api bad status",
+    "data": {
+      "error": {
+        "code": "INVALID_QUERY",
+        "message": "状态参数不正确"
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:37.427Z",
+    "step": "detail F",
+    "data": {
+      "text": "合同列表 / 合同详情\nR3-F 合同\n已过期（已过 32 天）\n标记已处理\n修改\n删除\n合同名称\nR3-F 合同\n对方单位\nR3-丁方\n负责人\n钱七\n到期日期\n2243-05-11\n提前提醒天数\n10 天\n当前状态\n已过期（已过 32 天）\n登记时间\n2243-06-10 08:59\n最后修改\n2243-06-10 08:59\n提醒计算\n\n提醒开始日期 = 到期日期 2243-05-11 − 提前 10 天 = 2243-05-01\n\n自 2243-05-01 起每天进入提醒清单，今天在提醒范围内；标记已处理前每天都会提醒。",
+      "status": "overdue",
+      "buttons": [
+        "合同列表",
+        "标记已处理",
+        "修改",
+        "删除"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:37.473Z",
+    "step": "shot r3-s5-detail-overdue-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:38.722Z",
+    "step": "detail A",
+    "data": {
+      "text": "合同列表 / 合同详情\nR3-A 合同\n已处理\n撤销已处理\n修改\n删除\n合同名称\nR3-A 合同\n对方单位\nR3-甲方\n负责人\n王敏\n到期日期\n2243-06-15\n提前提醒天数\n5 天\n当前状态\n已处理\n标记已处理时间\n2243-06-12 09:00\n登记时间\n2243-06-10 08:59\n最后修改\n2243-06-12 09:00\n提醒计算\n\n提醒开始日期 = 到期日期 2243-06-15 − 提前 5 天 = 2243-06-10\n\n已对到期日期 2243-06-15 标记为“已处理”，之后不再提醒。合同续签后修改到期日期，会按新日期重新提醒。",
+      "status": "handled",
+      "buttons": [
+        "合同列表",
+        "撤销已处理",
+        "修改",
+        "删除"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:38.772Z",
+    "step": "shot r3-s5-detail-handled-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:40.022Z",
+    "step": "detail P",
+    "data": {
+      "text": "合同列表 / 合同详情\nR3-P 合同\n未到提醒期\n修改\n删除\n合同名称\nR3-P 合同\n对方单位\nR3-庚方\n负责人\n周九\n到期日期\n2243-09-20\n提前提醒天数\n0 天\n当前状态\n未到提醒期\n登记时间\n2243-06-10 08:59\n最后修改\n2243-06-10 09:00\n提醒计算\n\n提醒开始日期 = 到期日期 2243-09-20 − 提前 0 天 = 2243-09-20\n\n将从 2243-09-20 起每天进入提醒清单（还有 100 天）。",
+      "status": "not_due",
+      "buttons": [
+        "合同列表",
+        "修改",
+        "删除"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:40.071Z",
+    "step": "shot r3-s5-detail-notdue-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:41.320Z",
+    "step": "detail B",
+    "data": {
+      "text": "合同列表 / 合同详情\nR3-B 合同\n快到期（还剩 4 天）\n标记已处理\n修改\n删除\n合同名称\nR3-B 合同\n对方单位\nR3-乙方\n负责人\n李雷\n到期日期\n2243-06-16\n提前提醒天数\n5 天\n当前状态\n快到期（还剩 4 天）\n登记时间\n2243-06-10 08:59\n最后修改\n2243-06-10 08:59\n提醒计算\n\n提醒开始日期 = 到期日期 2243-06-16 − 提前 5 天 = 2243-06-11\n\n自 2243-06-11 起每天进入提醒清单，今天在提醒范围内；标记已处理前每天都会提醒。",
+      "status": "due_soon",
+      "buttons": [
+        "合同列表",
+        "标记已处理",
+        "修改",
+        "删除"
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:41.356Z",
+    "step": "shot r3-s5-detail-duesoon-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:42.622Z",
+    "step": "shot r3-s5-detail-overdue-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:44.283Z",
+    "step": "detail undo dialog",
+    "data": "撤销已处理\n撤销后「R3-A 合同」按当前到期日期 2243-06-15 恢复提醒。\n取消撤销"
+  },
+  {
+    "t": "2026-12-01T18:46:44.325Z",
+    "step": "shot r3-s5-detail-undo-dialog-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:45.626Z",
+    "step": "A after undo",
+    "data": "快到期（还剩 3 天）"
+  },
+  {
+    "t": "2026-12-01T18:46:47.268Z",
+    "step": "A after remark",
+    "data": "已处理"
+  },
+  {
+    "t": "2026-12-01T18:46:47.272Z",
+    "step": "mark not_due P via api",
+    "data": {
+      "error": {
+        "code": "STATUS_CHANGED",
+        "message": "合同状态已变化",
+        "contract": {
+          "id": 98,
+          "name": "R3-P 合同",
+          "counterparty": "R3-庚方",
+          "owner": "周九",
+          "dueDate": "2243-09-20",
+          "remindDays": 0,
+          "remindStartDate": "2243-09-20",
+          "handled": false,
+          "handledAt": null,
+          "status": "not_due",
+          "daysLeft": null,
+          "daysOverdue": null,
+          "statusText": "未到提醒期",
+          "createdAt": "2243-06-10T08:59:00+08:00",
+          "updatedAt": "2243-06-10T09:00:00+08:00"
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:47.330Z",
+    "step": "delete A",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.334Z",
+    "step": "delete B",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.338Z",
+    "step": "delete C",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.342Z",
+    "step": "delete E",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.346Z",
+    "step": "delete F",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.353Z",
+    "step": "delete G",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.357Z",
+    "step": "delete H",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.362Z",
+    "step": "delete R",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.366Z",
+    "step": "delete K",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.371Z",
+    "step": "delete S",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:46:47.377Z",
+    "step": "clock D4 09:00",
+    "data": {
+      "now": "2243-06-13T09:00:00+08:00",
+      "today": "2243-06-13"
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:59.419Z",
+    "step": "D4 auto",
+    "data": {
+      "ok": true,
+      "ms": 12042,
+      "today": {
+        "date": "2243-06-13",
+        "weekday": "周二",
+        "checkTime": "09:00",
+        "totalContracts": 1,
+        "run": {
+          "generatedAt": "2243-06-13T09:00:00+08:00",
+          "counts": {
+            "total": 0,
+            "overdue": 0,
+            "dueSoon": 0
+          },
+          "items": []
+        },
+        "delivery": {
+          "status": "no_reminders",
+          "sentAt": null,
+          "sentCount": 0,
+          "attemptCount": 0,
+          "lastAttemptAt": null,
+          "failureReason": null,
+          "failureReasonText": null,
+          "nextRetryAt": null
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:46:59.422Z",
+    "step": "D4 messages",
+    "data": {
+      "messages": []
+    }
+  },
+  {
+    "t": "2026-12-01T18:47:00.959Z",
+    "step": "D4 page 1440",
+    "data": "今日提醒清单\n2243-06-13（周二）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\nℹ️\n今日无提醒，未发送群消息\n09:00:00 已完成今日检查，没有快到期或已过期的合同，按约定当天不发群消息。\n0\n今日提醒\n0\n已过期\n0\n快到期\n1\n已登记合同\n🎉\n今天没有快到期或已过期的合同\n共 1 份合同，均未到提醒期或已处理。查看合同列表"
+  },
+  {
+    "t": "2026-12-01T18:47:01.005Z",
+    "step": "shot r3-s5-d4-no-reminders-1440.png",
+    "data": {
+      "scroll": [
+        1440,
+        1440
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:47:02.541Z",
+    "step": "D4 page 390",
+    "data": "今日提醒清单\n2243-06-13（周二）· 每天 09:00（北京时间）自动检查，列出快到期和已过期、且未标记已处理的合同\n+ 登记合同\nℹ️\n今日无提醒，未发送群消息\n09:00:00 已完成今日检查，没有快到期或已过期的合同，按约定当天不发群消息。\n0\n今日提醒\n0\n已过期\n0\n快到期\n1\n已登记合同\n🎉\n今天没有快到期或已过期的合同\n共 1 份合同，均未到提醒期或已处理。查看合同列表"
+  },
+  {
+    "t": "2026-12-01T18:47:02.589Z",
+    "step": "shot r3-s5-d4-no-reminders-390.png",
+    "data": {
+      "scroll": [
+        390,
+        390
+      ]
+    }
+  },
+  {
+    "t": "2026-12-01T18:47:02.596Z",
+    "step": "delete P",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.601Z",
+    "step": "delete run 2243-06-10",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.605Z",
+    "step": "delete run 2243-06-11",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.610Z",
+    "step": "delete run 2243-06-12",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.614Z",
+    "step": "delete run 2243-06-13",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.619Z",
+    "step": "fault none",
+    "data": {
+      "mode": "none"
+    }
+  },
+  {
+    "t": "2026-12-01T18:47:02.623Z",
+    "step": "clock reset",
+    "data": 204
+  },
+  {
+    "t": "2026-12-01T18:47:02.626Z",
+    "step": "final today",
+    "data": {
+      "date": "2026-12-02",
+      "weekday": "周三",
+      "checkTime": "09:00",
+      "totalContracts": 0,
+      "run": null,
+      "delivery": {
+        "status": "pending_check",
+        "sentAt": null,
+        "sentCount": 0,
+        "attemptCount": 0,
+        "lastAttemptAt": null,
+        "failureReason": null,
+        "failureReasonText": null,
+        "nextRetryAt": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-01T18:47:02.630Z",
+    "step": "final contracts total",
+    "data": 0
+  },
+  {
+    "t": "2026-12-01T18:47:02.630Z",
+    "step": "leaks",
+    "data": []
+  }
+]
