@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划：只改 public/contract-form.js 的 setFieldError，按“该项是否超长”隐藏/恢复合同名称、对方单位、负责人的灰字说明并同步 aria-describedby，新增端到端用例 e2e/form-hints.spec.ts 覆盖 AC1–AC7；依赖与部署声明沿用不改。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}
