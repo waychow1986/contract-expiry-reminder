@@ -7,6 +7,14 @@
     "source" : {
       "deliveryId" : "DLV-20261201-5A1ECA80BD2B"
     },
+    "lastSeconds" : 18
+  }, {
+    "id" : "SMK-002",
+    "title" : "登记/修改合同页超长时只留红字提醒（form-hints.spec.ts）",
+    "command" : "npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts form-hints.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261204-D8182F3F4B7F"
+    },
     "lastSeconds" : null
   } ]
 }
