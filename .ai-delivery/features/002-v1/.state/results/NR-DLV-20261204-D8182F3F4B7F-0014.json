@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "登记/修改合同页的合同名称、对方单位、负责人超长时只留红字上限提醒、隐藏灰字说明，删回上限以内恢复（只改 public/contract-form.js，新建 e2e/form-hints.spec.ts）。实际运行：lint、typecheck、build 均通过；单元测试 51/51 通过（约 1 秒）；集成测试 40/40 通过（约 9 秒，dev 数据库与群机器人）；新端到端用例 form-hints.spec.ts 对本机 localhost 服务运行，改前 4 失败 1 通过，改后 5/5 通过（约 3 秒）；另附带跑了既有 contracts.spec.ts 4/4 通过。未运行：其余既有端到端用例（daily.spec.ts 等）与测试环境上的任何验证。",
+  "asks": [],
+  "outputs": [
+    "public/contract-form.js",
+    "e2e/form-hints.spec.ts",
+    ".ai-delivery/features/002-v1/reports/implementation.md",
+    ".ai-delivery/features/002-v1/reports/screenshots/LF-001.png",
+    ".ai-delivery/features/002-v1/reports/screenshots/LF-002.png",
+    ".ai-delivery/features/002-v1/runtime/deployment.json"
+  ]
+}

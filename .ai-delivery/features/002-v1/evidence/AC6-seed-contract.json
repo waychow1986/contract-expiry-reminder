@@ -1,0 +1,28 @@
+{
+ "request": "POST /api/contracts",
+ "body": {
+  "name": "VT002mx9gllgv-修改原合同",
+  "counterparty": "VT002mx9gllgv-原单位",
+  "owner": "原负责人",
+  "dueDate": "2201-05-01",
+  "remindDays": 15
+ },
+ "status": 201,
+ "get": {
+  "id": 135,
+  "name": "VT002mx9gllgv-修改原合同",
+  "counterparty": "VT002mx9gllgv-原单位",
+  "owner": "原负责人",
+  "dueDate": "2201-05-01",
+  "remindDays": 15,
+  "remindStartDate": "2201-04-16",
+  "handled": false,
+  "handledAt": null,
+  "status": "not_due",
+  "daysLeft": null,
+  "daysOverdue": null,
+  "statusText": "未到提醒期",
+  "createdAt": "2026-12-05T04:51:58+08:00",
+  "updatedAt": "2026-12-05T04:51:58+08:00"
+ }
+}

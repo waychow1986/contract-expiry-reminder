@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 1 轮原型已完成，入口为 .ai-delivery/features/002-v1/prototype/index.html，在浏览器里直接打开即可。\n\n入口页把“负责人输入 21 字”的改前和改后并排放在一起：改前，红字和灰字同时出现；改后，只留一句红字。下面列了 9 个可点击的场景，每个都标明对应的验收标准（AC1–AC7）：\n- 登记合同：刚打开；合同名称 101 字；对方单位 101 字；负责人 21 字；三项都超长后点“保存”；缺项时点“保存”\n- 修改合同：刚打开；合同名称改到 101 字；三项都超长后点“保存”\n\n在表单里可以直接输入或删字。超过上限时，该项下面只显示红字“X最多 N 字”，灰字说明隐藏；删回上限以内，红字消失，原来的灰字说明重新出现。出现“请填写……”提示时，灰字照常显示。超长时点“保存”：合同不保存，内容不截断。每个场景页顶部都有“对照：看改前（现状）”按钮，可以和现在的页面做比较。\n\n请留意一点：超长时点“保存”，页面顶部仍会照现状显示“不能保存：合同名称最多 100 字……”。意图的范围只管每一项下面的提示，所以这里保持不变。如果您希望顶部也改，请在意见里说明。\n\n这一轮原型没有画出意图以外的新规则，没有待定的问题。确认无误请批准，有意见请直接说明，我会在这一版上修改。",
+  "summary": "第 1 轮原型：合同名称、对方单位、负责人超长时只显示红字上限提醒并隐藏灰字说明，回到上限以内时恢复灰字说明，登记和修改两种模式都可点击查看。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/prototype/index.html",
+    ".ai-delivery/features/002-v1/prototype/contract-form.html",
+    ".ai-delivery/features/002-v1/prototype/proto.js",
+    ".ai-delivery/features/002-v1/prototype/style.css",
+    ".ai-delivery/features/002-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 1,
+    "commitSha": null,
+    "newRules": []
+  }
+}

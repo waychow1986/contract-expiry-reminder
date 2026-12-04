@@ -1,0 +1,408 @@
+{
+ "url": "https://cand-d8182f3f4b7f.eastus2.cloudapp.azure.com/contract-form.html",
+ "viewport": {
+  "w": 390,
+  "h": 844,
+  "tag": "mobile"
+ },
+ "checks": [
+  {
+   "check": "刚打开：name 灰字可见且为原文、红字为空",
+   "pass": true
+  },
+  {
+   "check": "刚打开：counterparty 灰字可见且为原文、红字为空",
+   "pass": true
+  },
+  {
+   "check": "刚打开：owner 灰字可见且为原文、红字为空",
+   "pass": true
+  },
+  {
+   "check": "恰好上限 100 字：无红字、灰字可见",
+   "pass": true
+  },
+  {
+   "check": "输入框内容为 101 字（不截断）",
+   "pass": true
+  },
+  {
+   "check": "红字为“对方单位最多 100 字”",
+   "pass": true
+  },
+  {
+   "check": "灰字说明不可见",
+   "pass": true
+  },
+  {
+   "check": "该项下面可见文字只有这一句红字",
+   "pass": true
+  },
+  {
+   "check": "其他项 name 灰字照常可见（每项独立）",
+   "pass": true
+  },
+  {
+   "check": "其他项 owner 灰字照常可见（每项独立）",
+   "pass": true
+  },
+  {
+   "check": "手机宽度无横向滚动 {\"sw\":390,\"cw\":390}",
+   "pass": true
+  },
+  {
+   "check": "删回 100 字：红字消失、灰字可见且文字与原文一致",
+   "pass": true
+  },
+  {
+   "check": "删回后 aria-invalid 不为 true",
+   "pass": true
+  },
+  {
+   "check": "再次超长：只红字",
+   "pass": true
+  },
+  {
+   "check": "删空：红字消失、灰字可见",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "刚打开登记页",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "输入恰好 100 字",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "键入第 101 字",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "退格删回 100 字",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "再超长",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "全选删空",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型：超长时只留一句提醒 - 合同到期提醒</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-bar">
+  <div class="row"><b>原型入口</b><span>本次只改登记/修改合同页上三项输入的提示显示；数据写死、不连后端，“今天”固定为 2026-12-04。</span></div>
+</div>
+<header class="top">
+  <a class="logo" href="index.html">📅 合同到期提醒</a>
+  <nav aria-label="主导航"><a href="index.html">今日提醒</a><a href="index.html" class="active" aria-current="page">合同列表</a></nav>
+  <div class="right"><span class="long">公司内网 · 无需登录 · </span><span>今天 2026-12-04（周五）</span></div>
+</header>
+<main>
+  <div class="page-head">
+    <h1>合同名称、对方单位、负责人：超长时只留一句提醒</h1>
+    <div class="sub">点下方任一场景进入可操作的登记/修改合同页面；在页面里可以直接输入、删减、点“保存”。每个场景页的顶部都有“对照：看改前（现状）”按钮。</div>
+  </div>
+
+  <div class="card">
+    <h2>一眼对比（负责人输入 21 字时）</h2>
+    <div class="cmp">
+      <div class="card proto-legacy">
+        <div class="lbl"><b>改前（现状）</b>：红字和灰字同时出现，“最多 20 字”说了两遍</div>
+        <div class="field">
+          <label><span class="req">*</span>负责人</label>
+          <input class="err" value="王敏（行政部·合同管理组）王敏（行政部·合" readonly tabindex="-1" aria-label="示意">
+          <div class="msg">负责人最多 20 字</div>
+          <div class="hint">最多 20 字；只用于显示和群消息，不关联账号</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lbl"><b>改后</b>：只留红字一句；删回 20 字以内后红字消失、灰字说明恢复</div>
+        <div class="field">
+          <label><span class="req">*</span>负责人</label>
+          <input class="err" value="王敏（行政部·合同管理组）王敏（行政部·合" readonly tabindex="-1" aria-label="示意">
+          <div class="msg">负责人最多 20 字</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>可点击的场景</h2>
+    <ul class="sc-list">
+      <li><a href="contract-form.html?s=new">登记合同 · 刚打开</a><span class="ac">AC5</span>
+        <span class="d">三项下面显示原来的灰字说明。随便输入，超过上限时红字出现、灰字隐藏；删回上限以内灰字恢复（AC4）。</span></li>
+      <li><a href="contract-form.html?s=name-long">登记合同 · 合同名称 101 字</a><span class="ac">AC1、AC4</span>
+        <span class="d">只显示红字“合同名称最多 100 字”。删掉 1 个字试试：红字消失，灰字“最多 100 字”回来。</span></li>
+      <li><a href="contract-form.html?s=cp-long">登记合同 · 对方单位 101 字</a><span class="ac">AC2、AC4</span>
+        <span class="d">只显示红字“对方单位最多 100 字”。</span></li>
+      <li><a href="contract-form.html?s=owner-long">登记合同 · 负责人 21 字</a><span class="ac">AC3、AC4</span>
+        <span class="d">只显示红字“负责人最多 20 字”，整行灰字（含“只用于显示和群消息，不关联账号”）暂时不显示（假设 A1）。</span></li>
+      <li><a href="contract-form.html?s=long-save">登记合同 · 三项都超长后点“保存”</a><span class="ac">AC7</span>
+        <span class="d">合同不保存、内容不截断；页面顶部照旧显示“不能保存：……”，三项下面各只有一句红字。</span></li>
+      <li><a href="contract-form.html?s=missing-save">登记合同 · 缺项时点“保存”</a><span class="ac">AC5</span>
+        <span class="d">“请填写合同名称”等提示出现时，灰字说明照常显示（这类提示不属于本次改动）。</span></li>
+      <li><a href="contract-form.html?s=edit">修改合同 · 刚打开</a><span class="ac">AC6</span>
+        <span class="d">载入原合同内容，三项下面显示灰字说明。</span></li>
+      <li><a href="contract-form.html?s=edit-long">修改合同 · 合同名称改到 101 字</a><span class="ac">AC6</span>
+        <span class="d">表现与登记合同一致：只留红字一句，删回上限以内灰字恢复。</span></li>
+      <li><a href="contract-form.html?s=edit-long-save">修改合同 · 三项超长后点“保存”</a><span class="ac">AC7</span>
+        <span class="d">不保存，原合同内容不变，内容不截断；三项下面各只有一句红字。</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>不变的部分</h2>
+    <div class="sub">字数上限（100 / 100 / 20 字）、“超长不能保存、不截断”、红字措辞、“请填写……”等其他提示、到期日期与提前提醒天数的说明和橙色提醒、页面顶部的“不能保存：……”提示、接口与群消息，都与现在一致。</div>
+  </div>
+</main>
+<footer>合同到期提醒 · 内部系统 · 界面原型</footer>
+</body>
+</html>
