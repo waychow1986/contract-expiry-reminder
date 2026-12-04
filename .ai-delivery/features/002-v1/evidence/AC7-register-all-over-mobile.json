@@ -1,0 +1,143 @@
+{
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "checks": [
+  {
+   "check": "仍停留在登记页",
+   "pass": true
+  },
+  {
+   "check": "name 只有一句红字、灰字不可见",
+   "pass": true
+  },
+  {
+   "check": "name 输入框内容完整未截断",
+   "pass": true
+  },
+  {
+   "check": "counterparty 只有一句红字、灰字不可见",
+   "pass": true
+  },
+  {
+   "check": "counterparty 输入框内容完整未截断",
+   "pass": true
+  },
+  {
+   "check": "owner 只有一句红字、灰字不可见",
+   "pass": true
+  },
+  {
+   "check": "owner 输入框内容完整未截断",
+   "pass": true
+  },
+  {
+   "topErr": "不能保存：合同名称最多 100 字；对方单位最多 100 字；负责人最多 20 字。"
+  },
+  {
+   "check": "顶部“不能保存：……”",
+   "pass": true
+  },
+  {
+   "check": "按 VT002mx9gllgv 搜索合同条数前后 0→0，未保存",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "三项超长后点保存",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  }
+ ],
+ "network": [
+  {
+   "method": "POST",
+   "url": "/api/contracts",
+   "status": 400,
+   "requestBody": {
+    "name": "VT002mx9gllgv名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名名",
+    "counterparty": "VT002mx9gllgv单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单单",
+    "owner": "人人人人人人人人人人人人人人人人人人人人人",
+    "dueDate": "2201-03-01",
+    "remindDays": "30"
+   },
+   "responseBody": {
+    "error": {
+     "code": "VALIDATION_FAILED",
+     "message": "不能保存：合同名称最多 100 字；对方单位最多 100 字；负责人最多 20 字。",
+     "fields": [
+      {
+       "field": "name",
+       "code": "TOO_LONG",
+       "max": 100
+      },
+      {
+       "field": "counterparty",
+       "code": "TOO_LONG",
+       "max": 100
+      },
+      {
+       "field": "owner",
+       "code": "TOO_LONG",
+       "max": 20
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

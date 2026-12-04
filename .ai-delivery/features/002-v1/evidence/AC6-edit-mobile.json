@@ -1,0 +1,651 @@
+{
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "checks": [
+  {
+   "check": "标题为“修改合同”",
+   "pass": true
+  },
+  {
+   "check": "载入后 name 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "载入后 counterparty 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "载入后 owner 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "name 超长只红字",
+   "pass": true
+  },
+  {
+   "check": "name 删回后红字消失、灰字原文恢复",
+   "pass": true
+  },
+  {
+   "check": "counterparty 超长只红字",
+   "pass": true
+  },
+  {
+   "check": "counterparty 删回后红字消失、灰字原文恢复",
+   "pass": true
+  },
+  {
+   "check": "owner 超长只红字",
+   "pass": true
+  },
+  {
+   "check": "owner 删回后红字消失、灰字原文恢复",
+   "pass": true
+  },
+  {
+   "check": "仍在修改页",
+   "pass": true
+  },
+  {
+   "check": "保存后 name 只红字",
+   "pass": true
+  },
+  {
+   "check": "name 内容未截断",
+   "pass": true
+  },
+  {
+   "check": "保存后 counterparty 只红字",
+   "pass": true
+  },
+  {
+   "check": "counterparty 内容未截断",
+   "pass": true
+  },
+  {
+   "check": "保存后 owner 只红字",
+   "pass": true
+  },
+  {
+   "check": "owner 内容未截断",
+   "pass": true
+  },
+  {
+   "after": {
+    "id": 135,
+    "name": "VT002mx9gllgv-修改原合同",
+    "counterparty": "VT002mx9gllgv-原单位",
+    "owner": "原负责人",
+    "dueDate": "2201-05-01",
+    "remindDays": 15,
+    "remindStartDate": "2201-04-16",
+    "handled": false,
+    "handledAt": null,
+    "status": "not_due",
+    "daysLeft": null,
+    "daysOverdue": null,
+    "statusText": "未到提醒期",
+    "createdAt": "2026-12-05T04:51:58+08:00",
+    "updatedAt": "2026-12-05T04:51:58+08:00"
+   }
+  },
+  {
+   "check": "原合同五项与更新时间不变",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "修改页载入后",
+   "state": {
+    "name": {
+     "valueLength": 19,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 17,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 4,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "name 改到 101 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 17,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 4,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "name 删回 100 字",
+   "state": {
+    "name": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 17,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 4,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "counterparty 改到 101 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 4,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "counterparty 删回 100 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 4,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "owner 改到 21 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "owner 删回 20 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 20,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "三项都超长",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  },
+  {
+   "step": "修改页三项超长点保存",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 101,
+     "msg": "对方单位最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "对方单位最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html?id=135"
+  }
+ ],
+ "network": [
+  {
+   "method": "PUT",
+   "url": "/api/contracts/135",
+   "status": 400,
+   "requestBody": {
+    "name": "改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改超",
+    "counterparty": "改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改改超",
+    "owner": "改改改改改改改改改改改改改改改改改改改改超",
+    "dueDate": "2201-05-01",
+    "remindDays": "15"
+   },
+   "responseBody": {
+    "error": {
+     "code": "VALIDATION_FAILED",
+     "message": "不能保存：合同名称最多 100 字；对方单位最多 100 字；负责人最多 20 字。",
+     "fields": [
+      {
+       "field": "name",
+       "code": "TOO_LONG",
+       "max": 100
+      },
+      {
+       "field": "counterparty",
+       "code": "TOO_LONG",
+       "max": 100
+      },
+      {
+       "field": "owner",
+       "code": "TOO_LONG",
+       "max": 20
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

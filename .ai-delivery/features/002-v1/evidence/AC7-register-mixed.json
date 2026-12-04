@@ -1,0 +1,214 @@
+{
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "checks": [
+  {
+   "check": "名称只红字",
+   "pass": true
+  },
+  {
+   "check": "负责人“请填写负责人”且灰字可见",
+   "pass": true
+  },
+  {
+   "check": "对方单位未超长灰字可见",
+   "pass": true
+  },
+  {
+   "check": "未保存",
+   "pass": true
+  },
+  {
+   "check": "名称删回 100 字后红字消失、灰字恢复",
+   "pass": true
+  },
+  {
+   "afterSaveUrl": "/contracts.html",
+   "list": [
+    {
+     "id": 134,
+     "nameLen": 100,
+     "ownerLen": 20
+    }
+   ]
+  },
+  {
+   "check": "改到上限以内后可保存（100 字名称完整保存）",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "名称超长、负责人为空点保存",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 15,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "请填写负责人",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "请填写负责人",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  },
+  {
+   "step": "名称删回 100 字",
+   "state": {
+    "name": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 15,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "请填写负责人",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "请填写负责人",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  }
+ ],
+ "network": [
+  {
+   "method": "POST",
+   "url": "/api/contracts",
+   "status": 400,
+   "requestBody": {
+    "name": "VT002mx9gllgv混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混",
+    "counterparty": "VT002mx9gllgv公司",
+    "owner": "",
+    "dueDate": "2201-03-01",
+    "remindDays": "30"
+   },
+   "responseBody": {
+    "error": {
+     "code": "VALIDATION_FAILED",
+     "message": "不能保存：缺少 负责人；合同名称最多 100 字。",
+     "fields": [
+      {
+       "field": "name",
+       "code": "TOO_LONG",
+       "max": 100
+      },
+      {
+       "field": "owner",
+       "code": "REQUIRED"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "url": "/api/contracts",
+   "status": 201,
+   "requestBody": {
+    "name": "VT002mx9gllgv混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混混",
+    "counterparty": "VT002mx9gllgv公司",
+    "owner": "责责责责责责责责责责责责责责责责责责责责",
+    "dueDate": "2201-03-01",
+    "remindDays": "30"
+   },
+   "responseBody": null
+  }
+ ]
+}
