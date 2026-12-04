@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：登记/修改合同页三项超长时只显示红字上限提醒并隐藏灰字说明（含 aria-describedby 变化），补充新增端到端用例 form-hints.spec.ts 与冒烟集现状，其余部分保持原样。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
