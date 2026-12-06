@@ -1,0 +1,295 @@
+{
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "checks": [
+  {
+   "check": "刚打开 name 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "刚打开 counterparty 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "刚打开 owner 灰字原文可见",
+   "pass": true
+  },
+  {
+   "check": "name 红字“请填写合同名称”",
+   "pass": true
+  },
+  {
+   "check": "name 灰字照常可见",
+   "pass": true
+  },
+  {
+   "check": "counterparty 红字“请填写对方单位”",
+   "pass": true
+  },
+  {
+   "check": "counterparty 灰字照常可见",
+   "pass": true
+  },
+  {
+   "check": "owner 红字“请填写负责人”",
+   "pass": true
+  },
+  {
+   "check": "owner 灰字照常可见",
+   "pass": true
+  },
+  {
+   "check": "填写中 name：灰字可见、红字消失",
+   "pass": true
+  },
+  {
+   "check": "填写中 owner：灰字可见、红字消失",
+   "pass": true
+  },
+  {
+   "check": "对方单位仍空：灰字可见",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "刚打开",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  },
+  {
+   "step": "空表单点保存",
+   "state": {
+    "name": {
+     "valueLength": 0,
+     "msg": "请填写合同名称",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "请填写合同名称",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "请填写对方单位",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "请填写对方单位",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "请填写负责人",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "请填写负责人",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  },
+  {
+   "step": "填写中（名称 2 字、负责人 2 字）",
+   "state": {
+    "name": {
+     "valueLength": 2,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "请填写对方单位",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-msg",
+       "cls": "msg",
+       "text": "请填写对方单位",
+       "color": "rgb(245, 63, 63)"
+      },
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 2,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   },
+   "url": "/contract-form.html"
+  }
+ ],
+ "network": [
+  {
+   "method": "POST",
+   "url": "/api/contracts",
+   "status": 400,
+   "requestBody": {
+    "name": "",
+    "counterparty": "",
+    "owner": "",
+    "dueDate": "",
+    "remindDays": ""
+   },
+   "responseBody": {
+    "error": {
+     "code": "VALIDATION_FAILED",
+     "message": "不能保存：缺少 合同名称、对方单位、负责人、到期日期、提前提醒天数。",
+     "fields": [
+      {
+       "field": "name",
+       "code": "REQUIRED"
+      },
+      {
+       "field": "counterparty",
+       "code": "REQUIRED"
+      },
+      {
+       "field": "owner",
+       "code": "REQUIRED"
+      },
+      {
+       "field": "dueDate",
+       "code": "REQUIRED"
+      },
+      {
+       "field": "remindDays",
+       "code": "REQUIRED"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

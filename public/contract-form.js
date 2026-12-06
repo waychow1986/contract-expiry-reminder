@@ -1,4 +1,4 @@
-/* 登记/修改合同（FR-001～FR-010、LF-008） */
+/* 登记/修改合同（FR-001～FR-010、LF-008；002-v1 FR-001～FR-007：超长时只留红字上限提醒） */
 'use strict';
 (function () {
   var el = App.el;
@@ -18,11 +18,17 @@
   function input(k) { return document.getElementById(k); }
   function val(k) { return input(k).value.trim(); }
 
-  function setFieldError(k, msg) {
+  // tooLong：该项处于超长状态。有上限的三项超长时隐藏灰字说明，读屏描述也只引用红字（002-v1 FR-001～FR-003）
+  function setFieldError(k, msg, tooLong) {
     var i = input(k);
     i.classList.toggle('err', !!msg);
     if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
     document.getElementById(k + '-msg').textContent = msg || '';
+    if (MAX[k]) {
+      var over = !!tooLong;
+      document.getElementById(k + '-hint').hidden = over;
+      i.setAttribute('aria-describedby', over ? k + '-msg' : k + '-msg ' + k + '-hint');
+    }
   }
   function clearErrors() {
     FIELDS.forEach(function (k) { setFieldError(k, ''); });
@@ -101,7 +107,7 @@
         saving = false;
         document.getElementById('save').disabled = false;
         if (err.code === 'VALIDATION_FAILED') {
-          (err.body.fields || []).forEach(function (f) { setFieldError(f.field, fieldMessage(f)); });
+          (err.body.fields || []).forEach(function (f) { setFieldError(f.field, fieldMessage(f), f.code === 'TOO_LONG'); });
           topAlert('error', err.message);
           var first = (err.body.fields || [])[0];
           if (first) input(first.field).focus();
@@ -120,7 +126,8 @@
 
   FIELDS.forEach(function (k) {
     input(k).addEventListener('input', function () {
-      setFieldError(k, MAX[k] && Array.from(val(k)).length > MAX[k] ? LABELS[k] + '最多 ' + MAX[k] + ' 字' : '');
+      var over = !!MAX[k] && Array.from(val(k)).length > MAX[k];
+      setFieldError(k, over ? LABELS[k] + '最多 ' + MAX[k] + ' 字' : '', over);
       if (dupWarned) { dupWarned = false; App.clear(document.getElementById('topErr')); }
       preview();
     });

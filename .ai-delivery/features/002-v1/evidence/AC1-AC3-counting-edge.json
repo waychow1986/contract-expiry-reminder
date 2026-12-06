@@ -1,0 +1,316 @@
+{
+ "checks": [
+  {
+   "check": "100 个 emoji 按 100 字计：未超长，灰字可见",
+   "pass": true
+  },
+  {
+   "check": "101 个 emoji：只红字",
+   "pass": true
+  },
+  {
+   "check": "首尾空格不计：20 字未超长，灰字可见",
+   "pass": true
+  },
+  {
+   "check": "改其他项不影响负责人的超长显示",
+   "pass": true
+  },
+  {
+   "dueDateArea": {
+    "dueMsg": "",
+    "dueMsgColor": "rgb(245, 63, 63)",
+    "dueHint": "⚠ 到期日期早于今天，保存后该合同立即为“已过期”。",
+    "dueHintVisible": true,
+    "remindHint": "填 0–365 的整数；填 0 时只在到期当天及之后提醒",
+    "preview": "提醒预览：从 2025-12-02 起每天进入提醒清单，直到标记已处理。按今天（2026-12-05）计算，状态为 已过期（已过 338 天）。"
+   }
+  },
+  {
+   "check": "到期日期说明照常显示",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "名称 100 个 emoji（代理对字符）",
+   "state": {
+    "name": {
+     "valueLength": 100,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg name-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "name-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "名称 101 个 emoji",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "负责人 20 字 + 首尾空格",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 25,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg owner-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-hint",
+       "cls": "hint",
+       "text": "最多 20 字；只用于显示和群消息，不关联账号",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "负责人 21 字",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 0,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "负责人超长时修改对方单位",
+   "state": {
+    "name": {
+     "valueLength": 101,
+     "msg": "合同名称最多 100 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "name-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "name-msg",
+       "cls": "msg",
+       "text": "合同名称最多 100 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    },
+    "counterparty": {
+     "valueLength": 3,
+     "msg": "",
+     "hintVisible": true,
+     "hintHiddenAttr": false,
+     "hintText": "最多 100 字",
+     "ariaDescribedby": "counterparty-msg counterparty-hint",
+     "ariaInvalid": null,
+     "visibleLinesUnderField": [
+      {
+       "id": "counterparty-hint",
+       "cls": "hint",
+       "text": "最多 100 字",
+       "color": "rgb(134, 144, 156)"
+      }
+     ]
+    },
+    "owner": {
+     "valueLength": 21,
+     "msg": "负责人最多 20 字",
+     "hintVisible": false,
+     "hintHiddenAttr": true,
+     "hintText": "最多 20 字；只用于显示和群消息，不关联账号",
+     "ariaDescribedby": "owner-msg",
+     "ariaInvalid": "true",
+     "visibleLinesUnderField": [
+      {
+       "id": "owner-msg",
+       "cls": "msg",
+       "text": "负责人最多 20 字",
+       "color": "rgb(245, 63, 63)"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
