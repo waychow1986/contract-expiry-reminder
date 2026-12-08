@@ -1,4 +1,4 @@
-/* 合同列表（FR-014～FR-017、LF-006、LF-007、LF-010） */
+/* 合同列表（FR-014～FR-017、LF-006、LF-007、LF-010；003-v1 FR-001～FR-007：标题旁的合同总数） */
 'use strict';
 (function () {
   var el = App.el;
@@ -33,7 +33,12 @@
     syncUrl();
     return App.api('GET', '/api/contracts?' + p.toString()).then(
       function (r) { if (my === seq) render(r); },
-      function () { if (my === seq) App.errorState(document.getElementById('table'), load); },
+      function () {
+        if (my !== seq) return;
+        // 加载失败时不保留旧的总数，免得被当作当前筛选条件下的结果（003-v1 spec“错误与恢复行为”）
+        document.getElementById('count').textContent = '';
+        App.errorState(document.getElementById('table'), load);
+      },
     );
   }
 

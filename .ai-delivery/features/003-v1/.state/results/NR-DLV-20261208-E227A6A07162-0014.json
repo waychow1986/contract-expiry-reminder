@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按批准的计划实现：合同总数“共 n 份”从筛选栏移到合同列表页标题旁（保留原元素与 data-testid），加载失败时清空总数，新增端到端用例 e2e/list-count.spec.ts（L1–L5）。本次运行：lint、typecheck、build 均通过（各约 1–2 秒）；单元测试 51/51（约 1 秒）；集成测试 40/40（dev 数据库，约 8 秒）；本机 localhost 上 list-count.spec.ts 改前 0/5、改后 5/5（约 7 秒），附带 contracts.spec.ts 4/4。截图 LF-001（1366）、LF-002（390）已与原型对照，并按原型把间距从 10px 调到 8px，改了一轮。没有运行 daily.spec.ts、form-hints.spec.ts 等其余既有端到端用例，留给冒烟集；没有在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "public/contracts.html",
+    "public/contracts.js",
+    "public/style.css",
+    "e2e/list-count.spec.ts",
+    ".ai-delivery/features/003-v1/reports/implementation.md",
+    ".ai-delivery/features/003-v1/reports/screenshots/LF-001.png",
+    ".ai-delivery/features/003-v1/reports/screenshots/LF-002.png"
+  ]
+}
