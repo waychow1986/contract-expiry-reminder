@@ -7,13 +7,21 @@
     "source" : {
       "deliveryId" : "DLV-20261201-5A1ECA80BD2B"
     },
-    "lastSeconds" : 18
+    "lastSeconds" : 27
   }, {
     "id" : "SMK-002",
     "title" : "登记/修改合同页超长时只留红字提醒（form-hints.spec.ts）",
     "command" : "npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts form-hints.spec.ts",
     "source" : {
       "deliveryId" : "DLV-20261204-D8182F3F4B7F"
+    },
+    "lastSeconds" : 6
+  }, {
+    "id" : "SMK-003",
+    "title" : "合同列表页标题旁显示合同总数（list-count.spec.ts）",
+    "command" : "npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts list-count.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261208-E227A6A07162"
     },
     "lastSeconds" : null
   } ]
