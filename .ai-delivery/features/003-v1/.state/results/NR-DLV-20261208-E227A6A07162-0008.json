@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出合同列表页标题旁显示当前筛选条件下合同总数的产品规格：7 条功能需求、2 个观感检查点，AC1–AC6 均有覆盖，无需人决定的问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/003-v1/spec.md"]
+}
