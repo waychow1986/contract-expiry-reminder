@@ -3,6 +3,7 @@
 > 本文只记录仓库代码中已有的事实，每条注明出处（仓库相对路径与行号或段落）。
 > 依据：交付 DLV-20261201-5A1ECA80BD2B V1 分支上的代码（本次交付新建了全部应用代码；交付开始前仓库只有 `README.md` 与 `.ai-delivery/constitution.md`，出处：`git show 13c58d8`、`git show cdc6a2d`）。
 > 更新：交付 DLV-20261204-D8182F3F4B7F V1（Feature `002-v1`，登记/修改合同页超长时只留红字提醒）发布后的样子；本次只改了 `public/contract-form.js`，新增 `e2e/form-hints.spec.ts`，接口、数据模型、依赖与配置不变（出处：`git diff 2e8dbd4 HEAD -- . ':!.ai-delivery'`）。
+> 更新：交付 DLV-20261208-E227A6A07162 V1（Feature `003-v1`，合同列表页标题旁显示当前筛选条件下的合同总数）发布后的样子；本次只改了 `public/contracts.html`、`public/contracts.js`、`public/style.css`，新增 `e2e/list-count.spec.ts`，接口、数据模型、依赖与配置不变（出处：`git diff 6ba9b20 HEAD -- . ':!.ai-delivery'`）。
 
 ## 1. 系统概况
 
@@ -169,13 +170,17 @@
 | 页面 | 内容 | 出处 |
 | --- | --- | --- |
 | `/`（`index.html`） | 今日提醒：当天清单、发送状态（待检查 / 已生成清单，正在发送到企业微信群 / 已发送到企业微信群 / 今日无提醒，未发送群消息 / 无需发送 / 发送失败，等待自动重试 / 发送失败，今天不再重试）、标记与撤销已处理 | `public/index.html`；`public/index.js:9-45` |
-| `/contracts.html` | 合同列表：关键字搜索、状态筛选、分页，查看/修改/标记/撤销/删除 | `public/contracts.html`；`public/contracts.js` |
+| `/contracts.html` | 合同列表：标题“合同列表”旁显示当前筛选条件下的合同总数“共 n 份”（见下）；关键字搜索、状态筛选、分页，查看/修改/标记/撤销/删除 | `public/contracts.html`；`public/contracts.js` |
 | `/contract-detail.html?id=` | 合同详情：修改、标记/撤销已处理、删除 | `public/contract-detail.html`；`public/contract-detail.js` |
 | `/contract-form.html[?id=]` | 登记或修改；疑似重复时可确认后继续保存；输入超长时即时提示（超长项只显示红字上限提醒、隐藏灰字说明，见下） | `public/contract-form.html`；`public/contract-form.js` |
 
 - 登记/修改合同页的字段提示（登记与修改模式相同）：每项下方有红字提示 `#{k}-msg` 与灰字说明 `#{k}-hint`；合同名称、对方单位、负责人的灰字分别为“最多 100 字”“最多 100 字”“最多 20 字；只用于显示和群消息，不关联账号”。出处：`public/contract-form.html:20-34`。
   - 这三项（`MAX = { name: 100, counterparty: 100, owner: 20 }`）超长时（输入时去首尾空格按码点计数超过上限，或点“保存”被服务端以 `TOO_LONG` 拒绝），红字为“合同名称最多 100 字”/“对方单位最多 100 字”/“负责人最多 20 字”，同时给灰字说明加 `hidden`（整行不显示），输入框 `aria-describedby` 改为只引用 `{k}-msg`；不超长时（包括删回上限以内、为空、“请填写……”等其他提示）去掉 `hidden`、灰字原文照常显示，`aria-describedby` 恢复为 `{k}-msg {k}-hint`。超长内容不截断、不能保存。出处：`public/contract-form.js:8,21-32,110,127-131`。
   - 到期日期、提前提醒天数的说明与提醒不受上述规则影响，由 `preview()` 维护。出处：`public/contract-form.js:27,43`。
+- 合同列表页的合同总数：只在标题旁显示一处——标题行 `.title-line` 内 `<h1>合同列表</h1>` 后的 `<span id="count" class="sub title-count" data-testid="contract-count" aria-live="polite">`；筛选栏（搜索框、状态下拉、“重置”一行）不再有总数。出处：`public/contracts.html:15,22-32`。
+  - 每次列表加载成功后由 `render()` 写入“共 ' + r.total + ' 份”，`total` 为 `GET /api/contracts` 在当前关键字 `q` 与状态 `status` 下所有页的合计（不是当前页条数），无结果时为“共 0 份”。搜索（输入后 300 ms）、状态筛选、重置/清除筛选、翻页、标记/撤销已处理与删除后都经 `load()` 重新加载。出处：`public/contracts.js:27-35,44-56,76,124,129-130,145-147`。
+  - 只采用最后一次发出的请求的结果（`seq` 序号），先发后到的旧结果不覆盖；加载失败时清空总数（不保留旧数字），同时显示表格区的错误与重试。出处：`public/contracts.js:8,28,35-41`。
+  - 样式：标题与总数同行、按基线对齐、窄屏可换行；总数不折行，内容为空时不显示（`.title-count:empty{display:none}`）。出处：`public/style.css:22-23`。
 - 页面的“今天”取服务端 `/api/clock`，不用浏览器本地时间；用户文字一律以 `textContent`/`createElement` 写入，不拼接 HTML。出处：`public/common.js:1-2,68-72`。
 
 ## 11. 安全与日志约定
@@ -189,5 +194,5 @@
 
 - 单元测试：北京日历日、合同状态、群消息格式与拆分、重试时刻、输入校验、发送结果归类。出处：`test/unit/*.test.ts`。
 - 集成测试（真实 PostgreSQL 与 dev 群机器人，每文件独立 schema）：合同接口、列表搜索筛选、每日检查、日志隐私、测试钩子、企业微信发送。出处：`test/integration/*.test.ts`；`test/integration/helpers.ts`。
-- 端到端（Playwright，经测试钩子冻结时间；自造合同名以 `E2E-<编号>-` 开头，模拟日期取 2200 年以后）：登记、超长、修改与删除、搜索筛选、到点生成清单、群消息与页面一致、标记已处理与改日期、同日不重复、失败重试；登记/修改页超长时只留红字、灰字说明的隐藏与恢复、超长时点“保存”不保存不截断（`e2e/form-hints.spec.ts`，单独运行：`npx playwright test -c e2e/playwright.config.ts form-hints.spec.ts`）。出处：`e2e/contracts.spec.ts`；`e2e/daily.spec.ts`；`e2e/form-hints.spec.ts`；`e2e/support.ts:8-30`；`.ai-delivery/features/002-v1/runtime/deployment.json` `functionalTests`。
-- 冒烟集：`SMK-001`“合同到期提醒 V1 端到端用例”，命令 `npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts`（运行 `e2e/` 下全部用例，含 `form-hints.spec.ts`）。出处：`.ai-delivery/smoke/index.json`。
+- 端到端（Playwright，经测试钩子冻结时间；自造合同名以 `E2E-<编号>-` 开头，模拟日期取 2200 年以后）：登记、超长、修改与删除、搜索筛选、到点生成清单、群消息与页面一致、标记已处理与改日期、同日不重复、失败重试；登记/修改页超长时只留红字、灰字说明的隐藏与恢复、超长时点“保存”不保存不截断（`e2e/form-hints.spec.ts`，单独运行：`npx playwright test -c e2e/playwright.config.ts form-hints.spec.ts`）；合同列表页标题旁的总数：不加筛选、多页合计与翻页不变、关键字/状态/两者同时/重置/清除筛选/无结果、标记/撤销/删除后更新、页面只有一处总数、旧结果不覆盖新结果与加载失败时不显示数字（`e2e/list-count.spec.ts` L1–L5，单独运行：`npx playwright test -c e2e/playwright.config.ts list-count.spec.ts`）。出处：`e2e/contracts.spec.ts`；`e2e/daily.spec.ts`；`e2e/form-hints.spec.ts`；`e2e/list-count.spec.ts:62-192`；`.ai-delivery/features/003-v1/runtime/deployment.json` `functionalTests`；`e2e/support.ts:8-30`；`.ai-delivery/features/002-v1/runtime/deployment.json` `functionalTests`。
+- 冒烟集：`SMK-001`“合同到期提醒 V1 端到端用例”，命令 `npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts`（运行 `e2e/` 下全部用例，含 `form-hints.spec.ts`、`list-count.spec.ts`）；`SMK-002`“登记/修改合同页超长时只留红字提醒”，命令 `npm ci --no-audit --no-fund && npx playwright test -c e2e/playwright.config.ts form-hints.spec.ts`。本分支的冒烟集中还没有单独针对 `list-count.spec.ts` 的条目。出处：`.ai-delivery/smoke/index.json`；`e2e/` 目录。
