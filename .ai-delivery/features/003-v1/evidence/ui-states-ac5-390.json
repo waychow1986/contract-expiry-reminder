@@ -1,0 +1,196 @@
+[
+ {
+  "step": "状态=已过期，操作前",
+  "shot": "evidence/AC5-before-overdue-390.png",
+  "count": "共 29 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 29 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "状态=已过期，标记 VT003-甲-overdue-04 已处理后",
+  "shot": "evidence/AC5-after-mark-overdue-390.png",
+  "count": "共 28 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 28 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "api": {
+   "overdue": 28,
+   "handled": 2
+  }
+ },
+ {
+  "step": "切到状态=已处理",
+  "shot": "evidence/AC5-handled-filter-390.png",
+  "count": "共 2 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 2 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 2,
+  "url": "?status=handled",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "状态=已处理，撤销后",
+  "shot": "evidence/AC5-after-undo-handled-390.png",
+  "count": "共 1 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 1 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 1,
+  "url": "?status=handled",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "api": {
+   "handled": 1
+  }
+ },
+ {
+  "step": "回到状态=已过期",
+  "shot": "evidence/AC5-overdue-again-390.png",
+  "count": "共 29 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 29 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "状态=已过期，删除 VT003-甲-overdue-03 后",
+  "shot": "evidence/AC5-after-delete-overdue-390.png",
+  "count": "共 28 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 28 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "api": {
+   "overdue": 28,
+   "all": 42
+  }
+ },
+ {
+  "step": "不筛选，删除前",
+  "shot": "evidence/AC5-all-before-delete-390.png",
+  "count": "共 42 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 42 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "不筛选，删除第一行后",
+  "shot": "evidence/AC5-all-after-delete-390.png",
+  "count": "共 41 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 41 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "关键字 甲，标记前",
+  "shot": "evidence/AC5-kw-before-mark-390.png",
+  "count": "共 6 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 6 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 6,
+  "url": "?q=%E7%94%B2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "关键字 甲，标记已处理后（仍符合关键字筛选）",
+  "shot": "evidence/AC5-kw-after-mark-390.png",
+  "count": "共 6 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 6 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 6,
+  "url": "?q=%E7%94%B2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "api": {
+   "all": 41,
+   "jia": 6,
+   "handled": 1
+  }
+ }
+]
