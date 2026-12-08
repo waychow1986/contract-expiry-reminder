@@ -1,0 +1,10 @@
+{
+  "deliveryId": "DLV-20261208-E227A6A07162",
+  "title": "列表页显示记录总数",
+  "requirement": "在合同列表页的标题旁显示当前筛选条件下的合同总数。",
+  "note": "在合同列表页的标题旁显示当前筛选条件下的合同总数。",
+  "materials": [ ],
+  "scope": null,
+  "changeRequest": null,
+  "requestedBy": "e2e-delegate"
+}
