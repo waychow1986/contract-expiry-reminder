@@ -19,6 +19,8 @@ h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 12px}
 .sub{color:#86909c;font-size:13px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
 .page-head{margin-bottom:16px}
+.title-line{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-bottom:4px}.title-line h1{margin:0}
+.title-count{white-space:nowrap}.title-count:empty{display:none}
 .crumb{margin-bottom:8px}
 .btn{display:inline-block;border:1px solid #c9cdd4;background:#fff;color:#1f2329;border-radius:4px;padding:5px 14px;cursor:pointer;font-size:14px;line-height:20px;font-family:inherit;white-space:nowrap}
 .btn:hover{border-color:#1f6fd1;color:#1f6fd1;text-decoration:none}

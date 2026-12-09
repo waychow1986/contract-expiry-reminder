@@ -1,0 +1,54 @@
+[
+ {
+  "step": "正常加载",
+  "count": "共 41 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 41 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "浏览器侧中断列表请求后选择已过期（模拟加载失败）",
+  "shot": "evidence/OBS-load-fail-1440.png",
+  "count": "",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 0,
+  "url": "?status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "⚠️ | 加载失败，请稍后重试 | 重新加载",
+  "tableText": "⚠️\n加载失败，请稍后重试\n重新加载"
+ },
+ {
+  "retryBtn": "重新加载"
+ },
+ {
+  "step": "恢复后点重试",
+  "shot": "evidence/OBS-load-retry-1440.png",
+  "count": "共 27 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 27 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "1 | 2 | ›"
+ }
+]

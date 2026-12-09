@@ -1,0 +1,542 @@
+[
+ {
+  "step": "1440: 打开列表页不加筛选",
+  "shot": "evidence/AC1-default-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "LF-001 计算样式与位置",
+  "h1": {
+   "fontSize": "20px",
+   "fontWeight": "700",
+   "color": "rgb(31, 35, 41)",
+   "top": 76,
+   "bottom": 108,
+   "left": 144,
+   "right": 224
+  },
+  "count": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "color": "rgb(134, 144, 156)",
+   "top": 85,
+   "bottom": 105.796875,
+   "left": 232,
+   "right": 279.6875
+  },
+  "otherSub": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "color": "rgb(134, 144, 156)",
+   "top": 112,
+   "bottom": 132.796875,
+   "left": 144,
+   "right": 625
+  }
+ },
+ {
+  "step": "1440: 翻到第 2 页",
+  "shot": "evidence/AC2-page2-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?page=2",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "1440: 翻到第 3 页（最后一页）",
+  "shot": "evidence/AC2-page3-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 5,
+  "url": "?page=3",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "1440: 点上一页回第 2 页",
+  "shot": "evidence/AC2-prev-to-page2-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?page=2",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "1440: 输入关键字 甲",
+  "shot": "evidence/AC3-kw-jia-1440.png",
+  "count": "共 10 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 10 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 10,
+  "url": "?q=%E7%94%B2",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "1440: 关键字 甲 + 状态 已过期",
+  "shot": "evidence/AC3-kw-jia-overdue-1440.png",
+  "count": "共 7 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 7 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 7,
+  "url": "?q=%E7%94%B2&status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "1440: 点重置",
+  "shot": "evidence/AC3-reset-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "1440: 只选状态 已过期",
+  "shot": "evidence/AC3-overdue-1440.png",
+  "count": "共 32 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 32 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "1440: 状态已过期翻到第 2 页",
+  "shot": "evidence/AC2-overdue-page2-1440.png",
+  "count": "共 32 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 32 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 12,
+  "url": "?status=overdue&page=2",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "1440: 改选状态 快到期",
+  "shot": "evidence/AC3-due-soon-1440.png",
+  "count": "共 8 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 8 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 8,
+  "url": "?status=due_soon",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "1440: 关键字 丙 + 已过期，无结果",
+  "shot": "evidence/AC4-nomatch-1440.png",
+  "count": "共 0 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 0 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 0,
+  "url": "?q=%E4%B8%99&status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "🔍 | 没有符合条件的合同 | 换个关键字或状态试试，或 清除筛选"
+ },
+ {
+  "step": "1440: 点清除筛选",
+  "shot": "evidence/AC3-clear-filters-1440.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "1440: 关键字无匹配",
+  "shot": "evidence/AC4-nomatch-kw-1440.png",
+  "count": "共 0 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 0 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 0,
+  "url": "?q=zzz-%E4%B8%8D%E5%AD%98%E5%9C%A8",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "🔍 | 没有符合条件的合同 | 换个关键字或状态试试，或 清除筛选"
+ },
+ {
+  "step": "1440: 快速连续改条件，最后为 丁 + 已过期",
+  "shot": "evidence/AC3-rapid-final-ding-overdue-1440.png",
+  "count": "共 20 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 20 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?q=%E4%B8%81&status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "1440: 带 q=甲&status=overdue 地址打开",
+  "shot": "evidence/AC3-url-restore-1440.png",
+  "count": "共 7 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 7 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 7,
+  "url": "?q=%E7%94%B2&status=overdue",
+  "scrollW": 1440,
+  "innerW": 1440,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "390: 打开列表页不加筛选",
+  "shot": "evidence/AC1-default-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 翻到第 2 页",
+  "shot": "evidence/AC2-page2-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?page=2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 翻到第 3 页（最后一页）",
+  "shot": "evidence/AC2-page3-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 5,
+  "url": "?page=3",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 点上一页回第 2 页",
+  "shot": "evidence/AC2-prev-to-page2-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?page=2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 输入关键字 甲",
+  "shot": "evidence/AC3-kw-jia-390.png",
+  "count": "共 10 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 10 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 10,
+  "url": "?q=%E7%94%B2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "390: 关键字 甲 + 状态 已过期",
+  "shot": "evidence/AC3-kw-jia-overdue-390.png",
+  "count": "共 7 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 7 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 7,
+  "url": "?q=%E7%94%B2&status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "390: 点重置",
+  "shot": "evidence/AC3-reset-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 只选状态 已过期",
+  "shot": "evidence/AC3-overdue-390.png",
+  "count": "共 32 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 32 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "390: 状态已过期翻到第 2 页",
+  "shot": "evidence/AC2-overdue-page2-390.png",
+  "count": "共 32 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 32 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 12,
+  "url": "?status=overdue&page=2",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "1 | 2 | ›"
+ },
+ {
+  "step": "390: 改选状态 快到期",
+  "shot": "evidence/AC3-due-soon-390.png",
+  "count": "共 8 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 8 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 8,
+  "url": "?status=due_soon",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "390: 关键字 丙 + 已过期，无结果",
+  "shot": "evidence/AC4-nomatch-390.png",
+  "count": "共 0 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 0 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 0,
+  "url": "?q=%E4%B8%99&status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "🔍 | 没有符合条件的合同 | 换个关键字或状态试试，或 清除筛选"
+ },
+ {
+  "step": "390: 点清除筛选",
+  "shot": "evidence/AC3-clear-filters-390.png",
+  "count": "共 45 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 45 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "2 | 3 | ›"
+ },
+ {
+  "step": "390: 关键字无匹配",
+  "shot": "evidence/AC4-nomatch-kw-390.png",
+  "count": "共 0 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 0 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 0,
+  "url": "?q=zzz-%E4%B8%8D%E5%AD%98%E5%9C%A8",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "🔍 | 没有符合条件的合同 | 换个关键字或状态试试，或 清除筛选"
+ },
+ {
+  "step": "390: 快速连续改条件，最后为 丁 + 已过期",
+  "shot": "evidence/AC3-rapid-final-ding-overdue-390.png",
+  "count": "共 20 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 20 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 20,
+  "url": "?q=%E4%B8%81&status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ },
+ {
+  "step": "390: 带 q=甲&status=overdue 地址打开",
+  "shot": "evidence/AC3-url-restore-390.png",
+  "count": "共 7 份",
+  "countParent": "title-line",
+  "prevSibling": "<h1>合同列表</h1>",
+  "totalHits": [
+   "count:共 7 份"
+  ],
+  "filtersText": "全部状态 未到提醒期 快到期 已过期 已处理 重置",
+  "filtersHasCount": false,
+  "rows": 7,
+  "url": "?q=%E7%94%B2&status=overdue",
+  "scrollW": 390,
+  "innerW": 390,
+  "pager": "‹ | 1 | ›"
+ }
+]

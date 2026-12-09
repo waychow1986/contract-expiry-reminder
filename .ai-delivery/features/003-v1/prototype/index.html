@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型：合同列表标题旁显示合同总数 - 合同到期提醒</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-bar">
+  <div class="row"><b>原型入口</b><span>本次只改合同列表页上合同总数的位置；数据写死、不连后端，“今天”固定为 2026-12-08。</span></div>
+</div>
+<header class="top">
+  <a class="logo" href="index.html">📅 合同到期提醒</a>
+  <nav aria-label="主导航"><a href="index.html">今日提醒</a><a href="contracts.html" class="active" aria-current="page">合同列表</a></nav>
+  <div class="right"><span class="long">公司内网 · 无需登录 · </span><span>今天 2026-12-08（周二）</span></div>
+</header>
+<main>
+  <div class="page-head">
+    <h1>合同列表：标题旁显示当前筛选条件下的合同总数</h1>
+    <div class="sub">点下方任一场景进入可操作的合同列表页；页面里可以搜索、选状态、点“重置”、翻页、标记/撤销已处理、删除。每个场景页顶部都可切换“改前（现状）/改后（本次）”对照。</div>
+  </div>
+
+  <div class="card">
+    <h2>一眼对比（不加筛选，共 47 份合同）</h2>
+    <div class="cmp">
+      <div class="card">
+        <div class="lbl"><b>改前（现状）</b>：总数在筛选栏最右侧，看标题时看不到</div>
+        <div class="mini-head"><h1>合同列表</h1></div>
+        <div class="mini-filters"><span class="fake">搜索合同名称 / 对方单位 / 负责人</span><span class="fake">全部状态</span><span class="fake">重置</span><span class="spacer"></span><span class="sub proto-legacy-count">共 47 份</span></div>
+      </div>
+      <div class="card">
+        <div class="lbl"><b>改后</b>：总数紧跟在标题“合同列表”旁，筛选栏右侧不再显示</div>
+        <div class="mini-head"><h1>合同列表<span class="h-count proto-mark">共 47 份</span></h1></div>
+        <div class="mini-filters"><span class="fake">搜索合同名称 / 对方单位 / 负责人</span><span class="fake">全部状态</span><span class="fake">重置</span><span class="spacer"></span></div>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:10px">写法沿用现有的“共 n 份”（意图假设 1），字号、颜色与原来筛选栏里的一致（灰色小字），只是位置换到标题旁。橙色虚线框只为标出改动位置。</div>
+  </div>
+
+  <div class="card">
+    <h2>可点击的场景</h2>
+    <ul class="sc-list">
+      <li><a href="contracts.html?s=default">默认 · 不加筛选，47 份分 3 页</a><span class="ac">AC1、AC2、AC6</span>
+        <span class="d">标题旁“共 47 份”；翻到第 2、3 页（第 3 页只有 7 条）数字不变。筛选栏右侧没有总数。</span></li>
+      <li><a href="contracts.html?s=default">默认 · 自己试搜索与筛选</a><span class="ac">AC3</span>
+        <span class="d">输入“王敏”或“华茂”、选“已过期”，或两者同时用：标题旁变为同时符合两者的数；点“重置”回到“共 47 份”。</span></li>
+      <li><a href="contracts.html?s=filter">已有筛选 · 关键字“华茂” + 状态“已过期”</a><span class="ac">AC3</span>
+        <span class="d">标题旁只算同时符合关键字和状态的合同。</span></li>
+      <li><a href="contracts.html?s=action">标记已处理 / 撤销 / 删除后列表刷新</a><span class="ac">AC5</span>
+        <span class="d">状态筛选为“快到期”：标记某份为已处理后它离开列表，标题旁的数随之减 1；删除同理。切到“已处理”后点“撤销已处理”也一样。</span></li>
+      <li><a href="contracts.html?s=nomatch">没有符合条件的合同</a><span class="ac">AC4</span>
+        <span class="d">标题旁“共 0 份”，列表处“没有符合条件的合同”；点“清除筛选”恢复为全部合同数（AC3）。</span></li>
+      <li><a href="contracts.html?s=empty">系统里还没有任何合同</a><span class="ac">AC1、AC4</span>
+        <span class="d">标题旁“共 0 份”，列表处是原有的“还没有登记任何合同”。</span></li>
+      <li><a href="contracts.html?s=many">数据很多 · 236 份、12 页</a><span class="ac">AC2</span>
+        <span class="d">标题旁“共 236 份”，是所有页的合计。</span></li>
+      <li><a href="contracts.html?s=loading">加载中</a><span class="ac">意图假设 3</span>
+        <span class="d">还没拿到数据时标题旁先不显示数字；之后的搜索、翻页刷新时保留上一次的数字，拿到新结果再更新（不闪烁）。</span></li>
+      <li><a href="contracts.html?s=error">加载失败</a><span class="ac">意图假设 3</span>
+        <span class="d">标题旁不显示数字（避免显示过时的数），列表处是原有的“加载失败，请稍后重试”；点“重新加载”后数字出现。</span></li>
+    </ul>
+    <div class="sub" style="margin-top:8px">窄屏（手机）下标题与总数同样在一行；把浏览器窗口拉窄即可查看。</div>
+  </div>
+
+  <div class="card">
+    <h2>不变的部分</h2>
+    <div class="sub">搜索、状态筛选、分页（每页 20 条）、按到期日期排序、查看/修改/标记/撤销/删除及其确认框和提示、空列表与出错时的提示、今日提醒页、合同详情页、登记/修改页、接口与企业微信群消息，都与现在一致。不按状态分别显示数量。</div>
+  </div>
+</main>
+<footer>合同到期提醒 · 内部系统 · 界面原型</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+import {chromium,U,E,state,settle} from './lib.mjs';
+import fs from 'fs';
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1440,height:900}}); const log=[];
+await p.goto(U+'/contracts.html'); await settle(p); log.push({step:'正常加载',...await state(p)});
+await p.route('**/api/contracts?**',r=>r.abort()); await p.route('**/api/contracts',r=>r.abort());
+await p.selectOption('#st','overdue'); await settle(p);
+await p.screenshot({path:`${E}/OBS-load-fail-1440.png`,fullPage:true}); log.push({step:'浏览器侧中断列表请求后选择已过期（模拟加载失败）',shot:'evidence/OBS-load-fail-1440.png',...await state(p), tableText:await p.locator('#table').innerText()});
+await p.unrouteAll(); const btn=p.locator('#table').getByRole('button').first(); log.push({retryBtn:await btn.textContent()}); await btn.click(); await settle(p);
+await p.screenshot({path:`${E}/OBS-load-retry-1440.png`,fullPage:true}); log.push({step:'恢复后点重试',shot:'evidence/OBS-load-retry-1440.png',...await state(p)});
+fs.writeFileSync(`${E}/ui-states-load-fail.json`,JSON.stringify(log,null,1)); console.log(JSON.stringify(log.map(l=>[l.step,l.count,l.tableText,l.retryBtn])));
+await b.close();

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 1 轮原型已完成，入口 prototype/index.html，在浏览器里直接打开即可（数据写死，“今天”固定为 2026-12-08）。\n\n改了什么：合同总数“共 n 份”从筛选栏最右侧移到标题“合同列表”旁（灰色小字，写法与原来一致），筛选栏右侧不再显示，页面上只有这一处总数。入口页有改前/改后并排对比和 9 个可点击场景：默认 47 份分 3 页（翻页数字不变）、关键字+状态筛选、标记/撤销/删除后刷新、没有符合条件的（共 0 份）、还没有任何合同（共 0 份）、数据很多（236 份）、加载中、加载失败。每个场景页顶部都能切到“改前（现状）”对照。列表页可以直接搜索、选状态、重置、翻页、标记/撤销已处理、删除。\n\n加载中和加载失败时按意图假设 3 画了惯例做法：首次加载和加载失败时标题旁先不显示数字，之后刷新时保留上一次的数，拿到新结果再更新。意图已把这部分交给实现，所以没有列为待定规则。\n\n原型里没有出现意图之外的新规则，本轮没有要您决定的问题。请看看位置和样子是否合适；有意见请直接告诉我，没有的话可以批准。",
+  "summary": "第 1 轮原型：合同列表页标题旁显示当前筛选条件下的“共 n 份”，筛选栏右侧不再显示，覆盖 AC1–AC6 及空、无结果、数据很多、加载中、加载失败等状态。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/003-v1/prototype/index.html",
+    ".ai-delivery/features/003-v1/prototype/contracts.html",
+    ".ai-delivery/features/003-v1/prototype/proto.js",
+    ".ai-delivery/features/003-v1/prototype/style.css",
+    ".ai-delivery/features/003-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 1,
+    "commitSha": null,
+    "newRules": []
+  }
+}

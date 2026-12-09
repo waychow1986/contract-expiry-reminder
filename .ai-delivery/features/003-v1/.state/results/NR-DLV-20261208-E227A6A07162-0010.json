@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：把合同列表页现有的总数元素从筛选栏移到标题“合同列表”旁（沿用接口 total 与原有灰色小字样式），加载失败时清空总数，新增端到端用例 e2e/list-count.spec.ts 覆盖 AC1–AC6 与 FR-007；接口、数据、依赖与部署声明不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/003-v1/plan.md",
+    ".ai-delivery/features/003-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "已按分支代码更新系统现状：合同列表页总数移到标题旁（public/contracts.html、contracts.js、style.css）、新增 e2e/list-count.spec.ts，并修正冒烟集说明；接口、数据模型、依赖与配置不变。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
