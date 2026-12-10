@@ -1,5 +1,6 @@
 import type { Pool } from '../db/pool.js';
 import { computeStatus, type ContractStatus } from '../domain/contract-status.js';
+import { nameSortKey } from '../domain/name-sort-key.js';
 import type { ContractInput } from '../domain/validate-contract.js';
 import { formatBeijing } from '../time/beijing.js';
 
@@ -10,6 +11,8 @@ export interface ContractRow {
   owner: string;
   due_date: string;
   remind_days: number;
+  /** 名称排序键（plan §2），只供列表排序，不出现在接口返回中 */
+  name_sort_key: string | null;
   handled: boolean;
   handled_at: Date | null;
   created_at: Date;
@@ -105,7 +108,7 @@ export class ContractsRepo {
     params.push(PAGE_SIZE, (opts.page - 1) * PAGE_SIZE);
     const rows = (
       await this.pool.query<ContractRow>(
-        `SELECT *, $1::date AS _t FROM contracts ${w} ORDER BY due_date ASC, id ASC LIMIT $${params.length - 1} OFFSET $${params.length}`,
+        `SELECT *, $1::date AS _t FROM contracts ${w} ORDER BY due_date ASC, name_sort_key ASC, id ASC LIMIT $${params.length - 1} OFFSET $${params.length}`,
         params,
       )
     ).rows;
@@ -122,9 +125,9 @@ export class ContractsRepo {
 
   async create(v: ContractInput, now: Date): Promise<ContractRow> {
     const r = await this.pool.query<ContractRow>(
-      `INSERT INTO contracts (name, counterparty, owner, due_date, remind_days, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $6) RETURNING *`,
-      [v.name, v.counterparty, v.owner, v.dueDate, v.remindDays, now],
+      `INSERT INTO contracts (name, counterparty, owner, due_date, remind_days, created_at, updated_at, name_sort_key)
+       VALUES ($1, $2, $3, $4, $5, $6, $6, $7) RETURNING *`,
+      [v.name, v.counterparty, v.owner, v.dueDate, v.remindDays, now, nameSortKey(v.name)],
     );
     return r.rows[0];
   }
@@ -132,14 +135,41 @@ export class ContractsRepo {
   /** 全量修改；到期日期变化时清除“已处理”（D-2、FR-009），只改天数时保留（SA2） */
   async update(id: number, v: ContractInput, now: Date): Promise<ContractRow | null> {
     const r = await this.pool.query<ContractRow>(
-      `UPDATE contracts SET name = $2, counterparty = $3, owner = $4, remind_days = $6, updated_at = $7,
+      `UPDATE contracts SET name = $2, counterparty = $3, owner = $4, remind_days = $6, updated_at = $7, name_sort_key = $8,
          handled = CASE WHEN due_date <> $5::date THEN false ELSE handled END,
          handled_at = CASE WHEN due_date <> $5::date THEN NULL ELSE handled_at END,
          due_date = $5::date
        WHERE id = $1 RETURNING *`,
-      [id, v.name, v.counterparty, v.owner, v.dueDate, v.remindDays, now],
+      [id, v.name, v.counterparty, v.owner, v.dueDate, v.remindDays, now, nameSortKey(v.name)],
     );
     return r.rows[0] ?? null;
+  }
+
+  /**
+   * 为排序键为空的合同补算 name_sort_key（迁移 002 之后、服务监听之前调用；plan §1）。
+   * 每批 500 条，只写派生列、不改 updated_at；名称在补算期间被改时跳过该行（WHERE name = $2），可重入。
+   * 返回补算条数。
+   */
+  async backfillNameSortKeys(): Promise<number> {
+    let count = 0;
+    let lastId = 0;
+    for (;;) {
+      const batch = (
+        await this.pool.query<{ id: number; name: string }>(
+          'SELECT id, name FROM contracts WHERE name_sort_key IS NULL AND id > $1 ORDER BY id LIMIT 500',
+          [lastId],
+        )
+      ).rows;
+      if (batch.length === 0) return count;
+      for (const r of batch) {
+        const u = await this.pool.query(
+          'UPDATE contracts SET name_sort_key = $3 WHERE id = $1 AND name = $2 AND name_sort_key IS NULL',
+          [r.id, r.name, nameSortKey(r.name)],
+        );
+        count += u.rowCount ?? 0;
+      }
+      lastId = batch[batch.length - 1].id;
+    }
   }
 
   async delete(id: number): Promise<boolean> {
