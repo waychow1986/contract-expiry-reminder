@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：合同列表排序改为到期日期→名称拼音排序键→id，新增 name_sort_key 列与索引（迁移 002）、nameSortKey 规则、启动补算与日志事件、pinyin-pro 3.29.5 依赖、新增测试与冒烟现状，并校正因代码行移动而变化的出处行号。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
