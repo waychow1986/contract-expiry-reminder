@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按编码计划实现合同列表同日按合同名称（拼音规则）排序：排序键 nameSortKey + pinyin-pro@3.29.5、迁移 002 新增 name_sort_key 列与索引、列表 ORDER BY due_date, name_sort_key, id、新增/修改写键、启动时补算；页面与接口契约不变。实际运行：lint/typecheck/build 通过（约 5s）；单元测试 61/61 通过（约 1s）；集成测试 48/48 通过（约 11s，新增 S1～S8，改动前 S2～S7 失败）；新增端到端 list-sort.spec.ts 在 localhost 5/5 通过（2.4s），对改动前构建 E2～E4 失败。未运行：既有端到端用例与冒烟集（由平台在测试环境执行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/domain/name-sort-key.ts",
+    "src/repo/contracts-repo.ts",
+    "src/server.ts",
+    "migrations/002_name_sort_key.sql",
+    "package.json",
+    "package-lock.json",
+    "test/unit/name-sort-key.test.ts",
+    "test/integration/contracts-sort.test.ts",
+    "e2e/list-sort.spec.ts",
+    ".ai-delivery/features/004-v1/reports/implementation.md",
+    ".ai-delivery/features/004-v1/reports/screenshots/LF-001.png",
+    ".ai-delivery/features/004-v1/reports/screenshots/LF-002.png",
+    ".ai-delivery/features/004-v1/runtime/deployment.json"
+  ]
+}

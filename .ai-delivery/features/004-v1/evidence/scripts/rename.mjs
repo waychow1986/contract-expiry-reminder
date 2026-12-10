@@ -1,0 +1,17 @@
+import { chromium } from '/usr/lib/node_modules/playwright/index.mjs';
+const B=process.env.AIDH_SERVICE_WEB_URL, E=process.argv[2];
+const browser=await chromium.launch(); const page=await (await browser.newContext({viewport:{width:1440,height:900}})).newPage();
+await page.goto(B+'/contracts.html'); await page.waitForSelector('tbody tr[data-contract-id]');
+const before=await page.$$eval('tbody tr[data-contract-id]',t=>t.map(r=>r.dataset.contractId+':'+r.cells[0].innerText));
+await page.locator('tr[data-contract-id="333"]').getByRole('link',{name:'修改'}).or(page.locator('tr[data-contract-id="333"]').getByRole('button',{name:'修改'})).first().click();
+await page.waitForLoadState('networkidle');
+const name=page.getByLabel('合同名称'); await name.waitFor(); await name.fill('2号采购合同');
+await page.screenshot({path:`${E}/fr006-edit-form.png`,fullPage:true});
+await page.getByRole('button',{name:'保存'}).click(); await page.waitForTimeout(2000);
+await page.screenshot({path:`${E}/fr006-after-save.png`,fullPage:true});
+console.log('url after save',page.url());
+await page.goto(B+'/contracts.html'); await page.waitForSelector('tbody tr[data-contract-id]'); await page.waitForTimeout(800);
+const after=await page.$$eval('tbody tr[data-contract-id]',t=>t.map(r=>r.dataset.contractId+':'+r.cells[0].innerText+':'+r.cells[3].innerText));
+await page.screenshot({path:`${E}/fr006-list-after-rename.png`,fullPage:true});
+(await import('fs')).writeFileSync(`${E}/fr006-rename.json`,JSON.stringify({before,after},null,1));
+console.log(after.join('\n')); await browser.close();

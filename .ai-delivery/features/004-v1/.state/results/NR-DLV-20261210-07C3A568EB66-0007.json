@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出合同列表排序规格：按到期日期从早到晚，同日按名称（拼音规则，人的答案 Q1），名称相同按登记先后；排序跨页连续并适用于搜索筛选，页面其他内容不变；AC1–AC5 均有覆盖，无新增问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/004-v1/spec.md"]
+}

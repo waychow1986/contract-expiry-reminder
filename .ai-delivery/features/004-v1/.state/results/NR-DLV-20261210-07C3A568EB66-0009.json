@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划：在应用中按拼音规则由合同名称算出排序键（pinyin-pro 逐字取常用读音），存入新列 name_sort_key（COLLATE \"C\"），列表改为按到期日期→排序键→id 排序，已有数据启动时补算；接口与页面不变，配单元、集成与端到端测试；A2 多音字取音作为规格风险提交技术负责人判断。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/004-v1/plan.md",
+    ".ai-delivery/features/004-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}
