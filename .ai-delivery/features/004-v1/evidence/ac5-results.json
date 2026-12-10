@@ -1,0 +1,285 @@
+{
+ "desktop": {
+  "title": "合同列表",
+  "count": "共 30 份",
+  "countElems": 1,
+  "search": [
+   {
+    "type": "search",
+    "ph": "搜索合同名称 / 对方单位 / 负责人",
+    "aria": "搜索合同名称、对方单位或负责人"
+   }
+  ],
+  "selectOptions": [
+   "=全部状态",
+   "not_due=未到提醒期",
+   "due_soon=快到期",
+   "overdue=已过期",
+   "handled=已处理"
+  ],
+  "buttonsOutsideTable": [
+   "跳到主要内容",
+   "📅 合同到期提醒",
+   "今日提醒",
+   "合同列表",
+   "+ 登记合同",
+   "重置",
+   "‹",
+   "1",
+   "2",
+   "›"
+  ],
+  "thead": [
+   {
+    "text": "合同名称",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "对方单位",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "负责人",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "到期日期 ↑",
+    "ariaSort": "ascending",
+    "title": "按到期日期从近到远排列",
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "提前提醒",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "状态",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "操作",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   }
+  ],
+  "firstRowActions": [
+   "已过期合同甲",
+   "查看",
+   "修改",
+   "标记已处理",
+   "删除"
+  ],
+  "pager": "今日提醒 合同列表",
+  "scrollW": 1440,
+  "clientW": 1440
+ },
+ "headerClickOrderUnchanged": true,
+ "empty": {
+  "count": "共 0 份",
+  "body": "跳到主要内容\n📅 合同到期提醒\n今日提醒\n合同列表\n公司内网 · 无需登录 · 今天 2026-12-10（周四）\n合同列表\n共 0 份\n登记、查看、修改、删除合同；修改到期日期或提前提醒天数后按新值重新计算提醒\n+ 登记合同\n全部状态\n未到提醒期\n快到期\n已过期\n已处理\n重置\n🔍\n没有符合条件的合同\n换个关键字或状态试试，或 清除筛选\n合同到期提醒 · 内部系统"
+ },
+ "afterReset": {
+  "count": "共 30 份",
+  "rows": 20
+ },
+ "mobile": {
+  "title": "合同列表",
+  "count": "共 30 份",
+  "countElems": 1,
+  "search": [
+   {
+    "type": "search",
+    "ph": "搜索合同名称 / 对方单位 / 负责人",
+    "aria": "搜索合同名称、对方单位或负责人"
+   }
+  ],
+  "selectOptions": [
+   "=全部状态",
+   "not_due=未到提醒期",
+   "due_soon=快到期",
+   "overdue=已过期",
+   "handled=已处理"
+  ],
+  "buttonsOutsideTable": [
+   "跳到主要内容",
+   "📅 合同到期提醒",
+   "今日提醒",
+   "合同列表",
+   "+ 登记合同",
+   "重置",
+   "‹",
+   "1",
+   "2",
+   "›"
+  ],
+  "thead": [
+   {
+    "text": "合同名称",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "对方单位",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "负责人",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "到期日期 ↑",
+    "ariaSort": "ascending",
+    "title": "按到期日期从近到远排列",
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "提前提醒",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "状态",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   },
+   {
+    "text": "操作",
+    "ariaSort": null,
+    "title": null,
+    "interactive": false,
+    "tabindex": null,
+    "role": null,
+    "cursor": "auto"
+   }
+  ],
+  "firstRowActions": [
+   "已过期合同甲",
+   "查看",
+   "修改",
+   "标记已处理",
+   "删除"
+  ],
+  "pager": "今日提醒 合同列表",
+  "scrollW": 390,
+  "clientW": 390
+ },
+ "api": {
+  "keys": [
+   "total",
+   "page",
+   "pageSize",
+   "items"
+  ],
+  "itemKeys": [
+   "id",
+   "name",
+   "counterparty",
+   "owner",
+   "dueDate",
+   "remindDays",
+   "remindStartDate",
+   "handled",
+   "handledAt",
+   "status",
+   "daysLeft",
+   "daysOverdue",
+   "statusText",
+   "createdAt",
+   "updatedAt"
+  ],
+  "total": 30,
+  "pageSize": 20,
+  "sortParamIgnoredOrRejected": {
+   "status": 200,
+   "sameOrder": true
+  },
+  "page0": {
+   "path": "/api/contracts?page=0",
+   "status": 400,
+   "body": {
+    "error": {
+     "code": "INVALID_QUERY",
+     "message": "页码参数不正确"
+    }
+   }
+  },
+  "badStatus": {
+   "path": "/api/contracts?status=xx",
+   "status": 400,
+   "body": {
+    "error": {
+     "code": "INVALID_QUERY",
+     "message": "状态参数不正确"
+    }
+   }
+  },
+  "page3": {
+   "path": "/api/contracts?page=3",
+   "status": 200,
+   "body": {
+    "total": 30,
+    "page": 3,
+    "pageSize": 20,
+    "items": []
+   }
+  },
+  "rawBaseContainsSortKey": false
+ }
+}

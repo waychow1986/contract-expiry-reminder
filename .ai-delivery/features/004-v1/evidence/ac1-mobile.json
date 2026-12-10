@@ -1,0 +1,820 @@
+{
+ "p1": {
+  "count": "共 26 份",
+  "head": [
+   {
+    "text": "合同名称",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "对方单位",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "负责人",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "到期日期 ↑",
+    "ariaSort": "ascending",
+    "title": "按到期日期从近到远排列"
+   },
+   {
+    "text": "提前提醒",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "状态",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "操作",
+    "ariaSort": null,
+    "title": null
+   }
+  ],
+  "rows": [
+   [
+    "331",
+    "已过期合同甲",
+    "测试对方单位0",
+    "测试员",
+    "2026-11-01",
+    "30 天",
+    "已过期（已过 39 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "332",
+    "丙合同",
+    "测试对方单位1",
+    "测试员",
+    "2026-12-12",
+    "30 天",
+    "快到期（还剩 2 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "339",
+    "-合同",
+    "测试对方单位8",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "快到期（还剩 10 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "338",
+    "2号合同",
+    "测试对方单位7",
+    "测试员",
+    "2026-12-20",
+    "5 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "337",
+    "A合同",
+    "测试对方单位6",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "快到期（还剩 10 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "340",
+    "Ａ合同",
+    "测试对方单位9",
+    "测试员",
+    "2026-12-20",
+    "5 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "343",
+    "阿里合同",
+    "测试对方单位12",
+    "测试员",
+    "2026-12-20",
+    "5 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "334",
+    "安徽服务合同",
+    "测试对方单位3",
+    "测试员",
+    "2026-12-20",
+    "5 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "341",
+    "安徽服务合同",
+    "测试对方单位10",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "已处理",
+    "查看 修改 撤销已处理 删除"
+   ],
+   [
+    "333",
+    "北京采购合同",
+    "测试对方单位2",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "快到期（还剩 10 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "336",
+    "Contract a",
+    "测试对方单位5",
+    "测试员",
+    "2026-12-20",
+    "5 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "335",
+    "contract B",
+    "测试对方单位4",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "快到期（还剩 10 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "342",
+    "重庆合同",
+    "测试对方单位11",
+    "测试员",
+    "2026-12-20",
+    "30 天",
+    "快到期（还剩 10 天）",
+    "查看 修改 标记已处理 删除"
+   ],
+   [
+    "346",
+    "Beta合同",
+    "测试对方单位15",
+    "测试员",
+    "2027-01-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "345",
+    "采购合同",
+    "测试对方单位14",
+    "测试员",
+    "2027-01-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "344",
+    "物流合同",
+    "测试对方单位13",
+    "测试员",
+    "2027-01-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "347",
+    "租赁合同",
+    "测试对方单位16",
+    "测试员",
+    "2027-01-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "353",
+    "高家合同",
+    "测试对方单位22",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "352",
+    "何家合同",
+    "测试对方单位21",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "351",
+    "李家合同",
+    "测试对方单位20",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ]
+  ],
+  "sw": {
+   "scrollW": 390,
+   "clientW": 390
+  }
+ },
+ "p2": {
+  "count": "共 26 份",
+  "head": [
+   {
+    "text": "合同名称",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "对方单位",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "负责人",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "到期日期 ↑",
+    "ariaSort": "ascending",
+    "title": "按到期日期从近到远排列"
+   },
+   {
+    "text": "提前提醒",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "状态",
+    "ariaSort": null,
+    "title": null
+   },
+   {
+    "text": "操作",
+    "ariaSort": null,
+    "title": null
+   }
+  ],
+  "rows": [
+   [
+    "350",
+    "王府合同",
+    "测试对方单位19",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "349",
+    "张家合同",
+    "测试对方单位18",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "348",
+    "钟表合同",
+    "测试对方单位17",
+    "测试员",
+    "2027-01-15",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "355",
+    "后续合同二",
+    "测试对方单位24",
+    "测试员",
+    "2028-06-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "356",
+    "后续合同三",
+    "测试对方单位25",
+    "测试员",
+    "2028-06-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ],
+   [
+    "354",
+    "后续合同一",
+    "测试对方单位23",
+    "测试员",
+    "2028-06-01",
+    "0 天",
+    "未到提醒期",
+    "查看 修改 删除"
+   ]
+  ],
+  "sw": {
+   "scrollW": 390,
+   "clientW": 390
+  }
+ },
+ "apis": [
+  {
+   "url": "/api/contracts?page=1",
+   "status": 200,
+   "body": {
+    "total": 26,
+    "page": 1,
+    "pageSize": 20,
+    "items": [
+     {
+      "id": 331,
+      "name": "已过期合同甲",
+      "counterparty": "测试对方单位0",
+      "owner": "测试员",
+      "dueDate": "2026-11-01",
+      "remindDays": 30,
+      "remindStartDate": "2026-10-02",
+      "handled": false,
+      "handledAt": null,
+      "status": "overdue",
+      "daysLeft": null,
+      "daysOverdue": 39,
+      "statusText": "已过期（已过 39 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 332,
+      "name": "丙合同",
+      "counterparty": "测试对方单位1",
+      "owner": "测试员",
+      "dueDate": "2026-12-12",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-12",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 2,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 2 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 339,
+      "name": "-合同",
+      "counterparty": "测试对方单位8",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 10,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 10 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 338,
+      "name": "2号合同",
+      "counterparty": "测试对方单位7",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 5,
+      "remindStartDate": "2026-12-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 337,
+      "name": "A合同",
+      "counterparty": "测试对方单位6",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 10,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 10 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 340,
+      "name": "Ａ合同",
+      "counterparty": "测试对方单位9",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 5,
+      "remindStartDate": "2026-12-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 343,
+      "name": "阿里合同",
+      "counterparty": "测试对方单位12",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 5,
+      "remindStartDate": "2026-12-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 334,
+      "name": "安徽服务合同",
+      "counterparty": "测试对方单位3",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 5,
+      "remindStartDate": "2026-12-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 341,
+      "name": "安徽服务合同",
+      "counterparty": "测试对方单位10",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": true,
+      "handledAt": "2026-12-10T15:38:19+08:00",
+      "status": "handled",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "已处理",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:19+08:00"
+     },
+     {
+      "id": 333,
+      "name": "北京采购合同",
+      "counterparty": "测试对方单位2",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 10,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 10 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 336,
+      "name": "Contract a",
+      "counterparty": "测试对方单位5",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 5,
+      "remindStartDate": "2026-12-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 335,
+      "name": "contract B",
+      "counterparty": "测试对方单位4",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 10,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 10 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 342,
+      "name": "重庆合同",
+      "counterparty": "测试对方单位11",
+      "owner": "测试员",
+      "dueDate": "2026-12-20",
+      "remindDays": 30,
+      "remindStartDate": "2026-11-20",
+      "handled": false,
+      "handledAt": null,
+      "status": "due_soon",
+      "daysLeft": 10,
+      "daysOverdue": null,
+      "statusText": "快到期（还剩 10 天）",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 346,
+      "name": "Beta合同",
+      "counterparty": "测试对方单位15",
+      "owner": "测试员",
+      "dueDate": "2027-01-01",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 345,
+      "name": "采购合同",
+      "counterparty": "测试对方单位14",
+      "owner": "测试员",
+      "dueDate": "2027-01-01",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 344,
+      "name": "物流合同",
+      "counterparty": "测试对方单位13",
+      "owner": "测试员",
+      "dueDate": "2027-01-01",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 347,
+      "name": "租赁合同",
+      "counterparty": "测试对方单位16",
+      "owner": "测试员",
+      "dueDate": "2027-01-01",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 353,
+      "name": "高家合同",
+      "counterparty": "测试对方单位22",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 352,
+      "name": "何家合同",
+      "counterparty": "测试对方单位21",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 351,
+      "name": "李家合同",
+      "counterparty": "测试对方单位20",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     }
+    ]
+   }
+  },
+  {
+   "url": "/api/contracts?page=2",
+   "status": 200,
+   "body": {
+    "total": 26,
+    "page": 2,
+    "pageSize": 20,
+    "items": [
+     {
+      "id": 350,
+      "name": "王府合同",
+      "counterparty": "测试对方单位19",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 349,
+      "name": "张家合同",
+      "counterparty": "测试对方单位18",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 348,
+      "name": "钟表合同",
+      "counterparty": "测试对方单位17",
+      "owner": "测试员",
+      "dueDate": "2027-01-15",
+      "remindDays": 0,
+      "remindStartDate": "2027-01-15",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 355,
+      "name": "后续合同二",
+      "counterparty": "测试对方单位24",
+      "owner": "测试员",
+      "dueDate": "2028-06-01",
+      "remindDays": 0,
+      "remindStartDate": "2028-06-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 356,
+      "name": "后续合同三",
+      "counterparty": "测试对方单位25",
+      "owner": "测试员",
+      "dueDate": "2028-06-01",
+      "remindDays": 0,
+      "remindStartDate": "2028-06-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     },
+     {
+      "id": 354,
+      "name": "后续合同一",
+      "counterparty": "测试对方单位23",
+      "owner": "测试员",
+      "dueDate": "2028-06-01",
+      "remindDays": 0,
+      "remindStartDate": "2028-06-01",
+      "handled": false,
+      "handledAt": null,
+      "status": "not_due",
+      "daysLeft": null,
+      "daysOverdue": null,
+      "statusText": "未到提醒期",
+      "createdAt": "2026-12-10T15:38:07+08:00",
+      "updatedAt": "2026-12-10T15:38:07+08:00"
+     }
+    ]
+   }
+  }
+ ]
+}
